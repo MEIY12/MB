@@ -1,0 +1,55 @@
+/**
+ * Prose Theming for Accent Backgrounds
+ *
+ * Overrides Tailwind Typography plugin colors when prose content appears
+ * inside elements with .group.dark or .group.light classes.
+ *
+ * Uses --neutral-light and --neutral-dark from globals.css for consistency.
+ *
+ * USAGE:
+ *   <div class="group dark" style="background-color: #1770e5">
+ *     <div class="prose">
+ *       <!-- Content automatically gets light text -->
+ *     </div>
+ *   </div>
+ */
+
+/* Dark background - light text for prose content */
+.group.dark .prose {
+  --tw-prose-body: oklch(from var(--neutral-light) l c h / 0.8);
+  --tw-prose-headings: var(--neutral-light);
+  --tw-prose-lead: oklch(from var(--neutral-light) l c h / 0.8);
+  --tw-prose-links: var(--neutral-light);
+  --tw-prose-bold: var(--neutral-light);
+  --tw-prose-counters: oklch(from var(--neutral-light) l c h / 0.6);
+  --tw-prose-bullets: oklch(from var(--neutral-light) l c h / 0.4);
+  --tw-prose-hr: oklch(from var(--neutral-light) l c h / 0.2);
+  --tw-prose-quotes: var(--neutral-light);
+  --tw-prose-quote-borders: oklch(from var(--neutral-light) l c h / 0.3);
+  --tw-prose-captions: oklch(from var(--neutral-light) l c h / 0.6);
+  --tw-prose-code: var(--neutral-light);
+  --tw-prose-pre-code: oklch(from var(--neutral-light) l c h / 0.8);
+  --tw-prose-pre-bg: oklch(from var(--neutral-dark) l c h / 0.3);
+  --tw-prose-th-borders: oklch(from var(--neutral-light) l c h / 0.3);
+  --tw-prose-td-borders: oklch(from var(--neutral-light) l c h / 0.2);
+}
+
+/* Light background - dark text for prose content (explicit override) */
+.group.light .prose {
+  --tw-prose-body: oklch(from var(--neutral-dark) l c h / 0.7);
+  --tw-prose-headings: var(--neutral-dark);
+  --tw-prose-lead: oklch(from var(--neutral-dark) l c h / 0.7);
+  --tw-prose-links: var(--neutral-dark);
+  --tw-prose-bold: var(--neutral-dark);
+  --tw-prose-counters: oklch(from var(--neutral-dark) l c h / 0.6);
+  --tw-prose-bullets: oklch(from var(--neutral-dark) l c h / 0.4);
+  --tw-prose-hr: oklch(from var(--neutral-dark) l c h / 0.2);
+  --tw-prose-quotes: var(--neutral-dark);
+  --tw-prose-quote-borders: oklch(from var(--neutral-dark) l c h / 0.3);
+  --tw-prose-captions: oklch(from var(--neutral-dark) l c h / 0.6);
+  --tw-prose-code: var(--neutral-dark);
+  --tw-prose-pre-code: oklch(from var(--neutral-dark) l c h / 0.8);
+  --tw-prose-pre-bg: oklch(from var(--neutral-dark) l c h / 0.05);
+  --tw-prose-th-borders: oklch(from var(--neutral-dark) l c h / 0.3);
+  --tw-prose-td-borders: oklch(from var(--neutral-dark) l c h / 0.2);
+}

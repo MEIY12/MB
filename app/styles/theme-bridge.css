@@ -1,0 +1,82 @@
+/**
+ * Tailwind Theme Bridge
+ *
+ * This file registers CSS variables with Tailwind's theme system.
+ * It acts as a BRIDGE between the design tokens (defined in globals.css)
+ * and Tailwind utility classes.
+ *
+ * HOW IT WORKS:
+ *   globals.css defines:  --primary: #1770e5
+ *   This file maps:       --color-primary: var(--primary)
+ *   You can use:          class="bg-primary text-primary-foreground"
+ *
+ * IMPORTANT: Don't edit VALUES here - edit them in globals.css :root/.dark
+ *
+ * NAMING CONVENTION (required by Tailwind v4):
+ *   - Colors use --color-* prefix
+ *   - Border radius uses --radius-* prefix
+ *   - Fonts use --font-* prefix
+ *
+ * NOTE: Font variables (--font-geist-sans, --font-geist-mono) are injected by
+ * Next.js in app/layout.tsx via the next/font package, not defined in :root.
+ */
+@theme inline {
+  /* Typography - fonts injected by Next.js (see app/layout.tsx) */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Core colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Component backgrounds */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Brand colors */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  /* UI state colors */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+
+  /* Form & border colors */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Chart colors */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar colors */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Border radius scale (based on --radius from :root) */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+}

@@ -1,0 +1,42 @@
+.header {
+  border-bottom: 1px solid var(--border);
+  margin-block-end: 2rem;
+  padding-block: 1rem;
+}
+
+.heading {
+  font-size: 1.875rem;
+  font-weight: 700;
+  padding-block: 1rem;
+}
+
+.description {
+  font-size: 0.875rem;
+  color: var(--muted-foreground);
+}
+
+.layoutControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.layoutLabel {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.layoutSelect {
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  background: var(--background);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+
+.layoutSelect:focus {
+  border-color: var(--ring);
+  outline: none;
+}

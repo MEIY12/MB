@@ -1,0 +1,400 @@
+/* =============================================================================
+ * GLOBAL STYLES - Design Tokens
+ * =============================================================================
+ * This file defines the DESIGN TOKENS for the application.
+ * Edit color values HERE in :root and .dark sections.
+ *
+ * FILE STRUCTURE:
+ *   1. Imports & Plugins         - Tailwind and third-party CSS
+ *   2. HTML Base Styles          - Global resets (scroll behavior, etc.)
+ *   3. Design Tokens             - :root and .dark define actual color VALUES
+ *   4. Base Layer                - Apply defaults using Tailwind utilities
+ *   5. Custom Utilities          - Container overrides, shared layout helpers
+ *   6. Component Styles          - Prose/typography customizations
+ *
+ * RELATED FILES (auto-derived from tokens above):
+ *   - styles/theme-bridge.css    - Registers tokens with Tailwind (@theme)
+ *   - styles/prose-theming.css   - Prose colors for accent backgrounds
+ * ============================================================================= */
+
+/* =============================================================================
+ * 1. IMPORTS & PLUGINS
+ * ============================================================================= */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/theme-bridge.css";
+@import "./styles/prose-theming.css";
+
+@custom-variant dark (&:is(.dark *));
+@plugin "@tailwindcss/typography";
+
+/* =============================================================================
+ * 2. HTML BASE STYLES
+ * ============================================================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Offset anchor scroll position to account for fixed navbar */
+:target {
+  scroll-margin-top: 6rem;
+}
+
+/* =============================================================================
+ * 3. DESIGN TOKENS - LIGHT MODE (Layer 1: Source of Truth)
+ * =============================================================================
+ * This is where you EDIT color values.
+ *
+ * These variables are consumed by @theme (below) which makes them available
+ * as Tailwind utility classes like bg-primary, text-muted-foreground, etc.
+ *
+ * COLOR FORMAT: oklch(lightness chroma hue) - a perceptually uniform color space
+ *   - lightness: 0 (black) to 1 (white)
+ *   - chroma: 0 (gray) to ~0.4 (vivid)
+ *   - hue: 0-360 degrees on the color wheel
+ * ============================================================================= */
+:root {
+  /* Base radius for rounded corners */
+  --radius: 0.65rem;
+
+  /* -----------------------------------------------------------------------------
+   * Base neutral colors - Single source of truth for black/white values
+   * These are referenced by theme variables and prose theming alike
+   * ----------------------------------------------------------------------------- */
+  --neutral-light: oklch(0.985 0 0); /* near-white */
+  --neutral-dark: oklch(0.141 0.005 285.823); /* near-black */
+
+  /* Page backgrounds */
+  --background: oklch(1 0 0); /* white */
+  --foreground: var(--neutral-dark);
+
+  /* Card component */
+  --card: oklch(1 0 0);
+  --card-foreground: var(--neutral-dark);
+
+  /* Popover/dropdown component */
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--neutral-dark);
+
+  /* Primary brand color (buttons, links, focus rings) */
+  --primary: #1770e5;
+  --primary-hover: #125dc0;
+  --primary-foreground: oklch(0.97 0.014 254.604);
+
+  /* Secondary actions */
+  --secondary: oklch(0.967 0.001 286.375);
+  --secondary-foreground: oklch(0.21 0.006 285.885);
+
+  /* Muted/subtle backgrounds and text */
+  --muted: oklch(0.967 0.001 286.375);
+  --muted-foreground: oklch(0.552 0.016 285.938);
+
+  /* Accent highlights */
+  --accent: oklch(0.967 0.001 286.375);
+  --accent-foreground: oklch(0.21 0.006 285.885);
+
+  /* Error/danger states */
+  --destructive: oklch(0.577 0.245 27.325);
+
+  /* Borders and form inputs */
+  --border: oklch(0.92 0.004 286.32);
+  --input: oklch(0.92 0.004 286.32);
+  --ring: oklch(0.708 0 0);
+
+  /* Data visualization colors */
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --chart-4: oklch(0.488 0.243 264.376);
+  --chart-5: oklch(0.424 0.199 265.638);
+
+  /* Sidebar-specific colors */
+  --sidebar: var(--neutral-light);
+  --sidebar-foreground: var(--neutral-dark);
+  --sidebar-primary: oklch(0.546 0.245 262.881);
+  --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
+  --sidebar-accent: oklch(0.967 0.001 286.375);
+  --sidebar-accent-foreground: oklch(0.21 0.006 285.885);
+  --sidebar-border: oklch(0.92 0.004 286.32);
+  --sidebar-ring: oklch(0.708 0 0);
+
+  /* Typography plugin overrides (used by @tailwindcss/typography) */
+  --tw-prose-links: var(--primary);
+  --tw-prose-links-hover: var(--primary-hover);
+
+  /* Shared layout spacing (used by .container/.stack/.pageBody below) */
+  --page-max-width: 80rem;
+  --page-padding-x: 1.5rem;
+  --page-gap: 2rem;
+}
+
+/* =============================================================================
+ * 3b. DESIGN TOKENS - DARK MODE (Layer 1: Overrides)
+ * =============================================================================
+ * Dark mode overrides. Activated when .dark class is on an ancestor element.
+ * Only variables that differ from light mode need to be listed here.
+ * ============================================================================= */
+.dark {
+  /* Page backgrounds - inverted */
+  --background: var(--neutral-dark);
+  --foreground: var(--neutral-light);
+
+  /* Card component */
+  --card: oklch(0.21 0.006 285.885);
+  --card-foreground: var(--neutral-light);
+
+  /* Popover/dropdown component */
+  --popover: oklch(0.21 0.006 285.885);
+  --popover-foreground: var(--neutral-light);
+
+  /* Primary brand - same hue, lighter hover for dark bg */
+  --primary: #1770e5;
+  --primary-hover: #4090f5; /* lighter on dark bg */
+  --primary-foreground: oklch(0.97 0.014 254.604);
+
+  /* Secondary actions */
+  --secondary: oklch(0.274 0.006 286.033);
+  --secondary-foreground: var(--neutral-light);
+
+  /* Muted/subtle backgrounds and text */
+  --muted: oklch(0.274 0.006 286.033);
+  --muted-foreground: oklch(0.705 0.015 286.067);
+
+  /* Accent highlights */
+  --accent: oklch(0.274 0.006 286.033);
+  --accent-foreground: var(--neutral-light);
+
+  /* Error/danger - slightly lighter for dark mode visibility */
+  --destructive: oklch(0.704 0.191 22.216);
+
+  /* Borders and form inputs - semi-transparent for dark mode */
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+
+  /* Data visualization colors (same in dark mode) */
+  --chart-1: oklch(0.809 0.105 251.813);
+  --chart-2: oklch(0.623 0.214 259.815);
+  --chart-3: oklch(0.546 0.245 262.881);
+  --chart-4: oklch(0.488 0.243 264.376);
+  --chart-5: oklch(0.424 0.199 265.638);
+
+  /* Sidebar-specific colors */
+  --sidebar: oklch(0.21 0.006 285.885);
+  --sidebar-foreground: var(--neutral-light);
+  --sidebar-primary: oklch(0.623 0.214 259.815);
+  --sidebar-primary-foreground: oklch(0.97 0.014 254.604);
+  --sidebar-accent: oklch(0.274 0.006 286.033);
+  --sidebar-accent-foreground: var(--neutral-light);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.439 0 0);
+
+  /* Typography plugin overrides */
+  --tw-prose-links: var(--primary);
+  --tw-prose-links-hover: var(--primary-hover);
+}
+
+/* =============================================================================
+ * 4. BASE LAYER
+ * =============================================================================
+ * Apply default styles to elements using Tailwind utilities.
+ * ============================================================================= */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  section {
+    /* Create "vertical rhythm" by adding margin to the section, if it has a background color remove the margin and allow the section to manage via padding. */
+    @apply relative my-24 has-[>_[class*='bg-']]:my-0;
+  }
+}
+
+/* =============================================================================
+ * 5. CUSTOM UTILITIES
+ * ============================================================================= */
+
+/* Customize the container class */
+@utility container {
+  @apply mx-auto px-4;
+
+  /* Nested containers within another container should not have padding */
+  /* Exception: containers inside carousel items should keep their padding */
+  .container:not([data-variant="single"] *) {
+    /* .container { */
+    @apply px-0;
+    &.px-4 {
+      @apply px-4;
+    }
+  }
+}
+
+/*
+ * Full-bleed: breaks out of `.container` to span 100vw.
+ * Opt-in only — apply this class directly to hero bands / carousels that need
+ * to escape the centered content column. Collections stay within `.container`.
+ */
+.fullBleed {
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+}
+
+/* Section padding when full-bleed is inside a <section> */
+section .fullBleed {
+  padding: 2rem;
+}
+
+/* Vertical stack — flex column with consistent gap between children */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--page-gap);
+  min-width: 0;
+}
+
+/*
+ * Long-form page body — sidebar + reading column (blog, support, …).
+ * Pair with `.container`. Sidebar width caps at 250px from 768px up.
+ */
+.pageBody {
+  display: grid;
+  gap: var(--page-gap);
+  padding-block: 3rem;
+}
+
+@media (min-width: 768px) {
+  .pageBody {
+    grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+  }
+}
+
+/* Allow sidebar stacks to shrink below their content's intrinsic widths */
+.sidebarColumn {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Secondary section titles under the body (authors, FAQ, related, …) */
+.sectionHeading {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-block-end: 2rem;
+}
+
+/*
+ * Long-form page body copy — opt in from page components only (blog, support,
+ * case study, person, …). Prose sits in a centered measure column; embedded
+ * entries (collections, CTAs, …) span the full available width.
+ *
+ * Uses a 3-column grid (not per-element max-width) so nested paragraphs in
+ * lists/blockquotes aren't constrained separately from their parent block.
+ */
+.readingMeasure {
+  --reading-measure: 48rem;
+  display: grid;
+  grid-template-columns: 1fr min(var(--reading-measure), 100%) 1fr;
+}
+
+.readingMeasure > * {
+  grid-column: 2;
+}
+
+.readingMeasure > [data-component] {
+  grid-column: 1 / -1;
+}
+
+/* Hide alongside SectionNav on small screens (e.g. divider before TOC) */
+@media (max-width: 767px) {
+  .desktopOnly {
+    display: none;
+  }
+}
+
+/* Organization avatar logo — contain within parent avatar box */
+.organizationAvatarLogo {
+  max-height: 100%;
+  max-width: 100%;
+}
+
+/* Collection section header (basic / curated / dynamic) */
+.collectionHeaderButtons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+@media (max-width: 767px) {
+  .collectionHeaderButtons {
+    flex-direction: column;
+  }
+}
+
+.collectionIntro {
+  margin-block-end: 1.5rem;
+}
+
+/* FlexFragment CTA row */
+.flexFragmentButtons {
+  display: flex;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+
+/* Screen-reader only */
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* =============================================================================
+ * 6. COMPONENT STYLES
+ * ============================================================================= */
+
+.prose {
+  /* Remove default left border from blockquotes in prose */
+  blockquote {
+    @apply border-l-0 pl-0 not-italic;
+  }
+
+  /* Prose table customizations */
+  table {
+    @apply border-border border-separate border-spacing-0 overflow-hidden rounded-lg border;
+  }
+  thead {
+    @apply bg-primary text-primary-foreground;
+  }
+  th {
+    @apply font-semibold;
+  }
+  th,
+  td {
+    @apply px-2;
+  }
+  tr:nth-child(odd) {
+    @apply bg-muted/50;
+  }
+  tr:nth-child(even) {
+    @apply bg-background;
+  }
+  td p {
+    @apply my-0;
+  }
+}
+
+/* Constrain heights inside carousel items */
+[data-component="curated-collection"]
+  [data-layout="carousel"]
+  [data-component="media-wrapper"][data-variant="cover"],
+[data-component="curated-collection"] [data-layout="carousel"] [data-slot="card"] {
+  max-height: 500px;
+}

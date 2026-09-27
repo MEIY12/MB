@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "skills": {
+    "contentful-api": {
+      "source": "contentful/skills",
+      "sourceType": "github",
+      "skillPath": "skills/contentful-api/SKILL.md",
+      "computedHash": "b7c808ab4f1e3afcf49b2228f8ade7ef2466daab785abcc7dc86bcd3defdce8c"
+    },
+    "contentful-custom-app-enhancement": {
+      "source": "contentful/skills",
+      "sourceType": "github",
+      "skillPath": "skills/contentful-apps/contentful-custom-app-enhancement/SKILL.md",
+      "computedHash": "27a1e56aef246d07069c79a4292fd0923f4e8013a80a70c2ce4a206b9d0e5ced"
+    },
+    "contentful-custom-app-from-scratch": {
+      "source": "contentful/skills",
+      "sourceType": "github",
+      "skillPath": "skills/contentful-apps/contentful-custom-app-from-scratch/SKILL.md",
+      "computedHash": "0355e839b6d1169f9a24510d37d8ba7e0ca6cef9431b8326d1a0ccec8f005365"
+    },
+    "contentful-guide": {
+      "source": "contentful/skills",
+      "sourceType": "github",
+      "skillPath": "skills/contentful-guide/SKILL.md",
+      "computedHash": "1ab7170ce7551f30dca18aec078a0511e3d961aad999f55e6d24bf885ce771ab"
+    },
+    "contentful-migration": {
+      "source": "contentful/skills",
+      "sourceType": "github",
+      "skillPath": "skills/contentful-migration/SKILL.md",
+      "computedHash": "d8ee6cf17c2c5547c5ee8255ff5ceab17fdd75892b7fd8097f856c8325792eb9"
+    },
+    "contentful-nextjs": {
+      "source": "contentful/skills",
+      "sourceType": "github",
+      "skillPath": "skills/contentful-nextjs/SKILL.md",
+      "computedHash": "7a1b657851d8db344c1a60b41ac09aa580a5c7d8bf11ebb9b6f38d65133f39cb"
+    },
+    "contentful-personalization": {
+      "source": "contentful/skills",
+      "sourceType": "github",
+      "skillPath": "skills/contentful-personalization/SKILL.md",
+      "computedHash": "4f9351f5b6940100d7e2ca8fda747972fa7208e6b90bed645e31d349dd65496e"
+    }
+  }
+}

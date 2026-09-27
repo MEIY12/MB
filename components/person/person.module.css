@@ -1,0 +1,23 @@
+.bio {
+  margin-inline: auto;
+  margin-block: 3rem;
+  max-width: 42rem;
+  text-align: center;
+}
+
+.socialLinks {
+  margin-block-start: 1.5rem;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.socialLink {
+  color: var(--muted-foreground);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+.socialLink:hover {
+  color: var(--foreground);
+}
