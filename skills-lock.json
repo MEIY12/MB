@@ -5,7 +5,7 @@
       "source": "contentful/skills",
       "sourceType": "github",
       "skillPath": "skills/contentful-api/SKILL.md",
-      "computedHash": "b7c808ab4f1e3afcf49b2228f8ade7ef2466daab785abcc7dc86bcd3defdce8c"
+      "computedHash": "274a5fe6f227beac5f8ba07dfdfe558aa8d68b5013af1a6f9c0259d2a0f12914"
     },
     "contentful-custom-app-enhancement": {
       "source": "contentful/skills",
@@ -17,31 +17,31 @@
       "source": "contentful/skills",
       "sourceType": "github",
       "skillPath": "skills/contentful-apps/contentful-custom-app-from-scratch/SKILL.md",
-      "computedHash": "0355e839b6d1169f9a24510d37d8ba7e0ca6cef9431b8326d1a0ccec8f005365"
+      "computedHash": "2300d9b6d4bb66b536ed78713344124e6e49b2edc9839ceb694bb62d95aeb0bc"
     },
     "contentful-guide": {
       "source": "contentful/skills",
       "sourceType": "github",
       "skillPath": "skills/contentful-guide/SKILL.md",
-      "computedHash": "1ab7170ce7551f30dca18aec078a0511e3d961aad999f55e6d24bf885ce771ab"
+      "computedHash": "c9cc7d0cfae509a3aede59db9cc3ba5b6a25650aa3809f35425e29e590991d2c"
     },
     "contentful-migration": {
       "source": "contentful/skills",
       "sourceType": "github",
       "skillPath": "skills/contentful-migration/SKILL.md",
-      "computedHash": "d8ee6cf17c2c5547c5ee8255ff5ceab17fdd75892b7fd8097f856c8325792eb9"
+      "computedHash": "7b28bf2a4fb56e7b0cff746d5f1a720dabb8aaf4a4819b62862dcaaa69e785d7"
     },
     "contentful-nextjs": {
       "source": "contentful/skills",
       "sourceType": "github",
       "skillPath": "skills/contentful-nextjs/SKILL.md",
-      "computedHash": "7a1b657851d8db344c1a60b41ac09aa580a5c7d8bf11ebb9b6f38d65133f39cb"
+      "computedHash": "03282cd58f2a5c5d0c22025e02203b8d98a7a06c7d7759f6859532ee38b6598f"
     },
     "contentful-personalization": {
       "source": "contentful/skills",
       "sourceType": "github",
       "skillPath": "skills/contentful-personalization/SKILL.md",
-      "computedHash": "4f9351f5b6940100d7e2ca8fda747972fa7208e6b90bed645e31d349dd65496e"
+      "computedHash": "c63a6ff9b3b1068186aac4afd0b4d2f4335d227199a2e44c1086cfb012eb8221"
     }
   }
 }
