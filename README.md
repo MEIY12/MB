@@ -1,13 +1,8 @@
 # project-kernel
 
-A **seed codebase** for spinning up Contentful + Next.js + TypeScript demos. Solutions Engineers fork this repo as a starting point and prompt AI tools to customize it toward a specific prospect's needs. The core features below are already built and working — the heavy commenting exists so both humans and AI agents can understand the _why_ behind each decision before changing it.
+![project-kernel](./public/kernel.jpg)
 
-**Key design choices:**
-
-- **Always-fresh content** — `force-dynamic` + React `cache()` for request-time deduplication. No `generateStaticParams`, no rebuild needed when content changes. See [Caching](./docs/contentful/caching.md).
-- **Type-safe throughout** — generated TypeScript types from the Contentful content model, with a hand-written type layer on top.
-- **Documented patterns** — every architectural decision has a doc. Start with [docs/README.md](./docs/README.md) for the recommended reading order.
-- **AI-tooling ready** — [`AGENTS.md`](./AGENTS.md) provides cross-vendor AI agent instructions covering architecture, patterns, and anti-patterns.
+A **seed codebase** for spinning up Contentful + Next.js + TypeScript demos. Solutions Engineers fork this repo per prospect, then prompt AI tools to customize it.
 
 ## Prerequisites
 
@@ -16,69 +11,71 @@ A **seed codebase** for spinning up Contentful + Next.js + TypeScript demos. Sol
 
 ## Setup
 
-### 1. Create a Contentful Space
+### 1. Fork This Repo
 
-Create a [Contentful](https://www.contentful.com/) account if you don't have one, then create a new space. An empty space is preferred as the setup script will populate it with the required content model and example content.
+This is a seed codebase — fork it into a new repo per prospect/demo (via your Git host's "Fork" or "Use this template" button, or `git clone` + push to a new remote), then clone your fork.
 
-### 2. Install Contentful Apps
-
-Install the following apps from the Contentful Marketplace into your space:
-
-- [Color Picker](https://www.contentful.com/marketplace/color-picker/) - For selecting theme colors. Configure the app with predefined color values that editors can select from.
-- [Closing Time](https://www.contentful.com/marketplace/app/closing-time/) - For scheduling content. No configuration required.
-- [Phosphor Icons](https://www.contentful.com/marketplace/app/phosphor-icons/) - For icon selection. Configure which icon weights and positions are available to editors. This project uses positions `start` and `end`.
-- @TODO: [Focal Point](https://www.contentful.com/marketplace/image-focal-point/) - Need this app to be updated so it does NOT create content type on install.
-
-Installing these apps first ensures they are available when the content types are created.
-
-### 3. Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 bun install
 ```
 
-### 4. Configure Environment Variables
+### 3. Provide Your Org ID and Management Token
 
-Copy `.env.example` to `.env` and fill in your Contentful credentials. Most values can be found or created by following [Contentful's authentication docs](https://www.contentful.com/developers/docs/references/authentication/). The preview secret can be any random string — it prevents unauthorized preview access.
+You need two Contentful values to get started — everything else is provisioned for you:
+
+- **Org ID** — Contentful web app → Organization settings → General settings.
+- **Management API token (CMA token)** — Organization settings → CMA tokens, or Space settings → API keys → Content management tokens if you're reusing an existing space's key.
+
+Have these ready for the next step — the `setup-demo-space` skill (below) creates `.env` from [`.env.example`](./.env.example) and writes them in for you. If you'd rather do it by hand:
 
 ```bash
 cp .env.example .env
+# then fill in CONTENTFUL_ORG_ID and CONTENTFUL_MANAGEMENT_API_TOKEN
 ```
 
 | Variable                          | Purpose                             |
 | --------------------------------- | ----------------------------------- |
+| `CONTENTFUL_ORG_ID`               | Organization identifier             |
 | `CONTENTFUL_SPACE_ID`             | Space identifier                    |
 | `CONTENTFUL_ENVIRONMENT_ID`       | Environment ID (usually `master`)   |
 | `CONTENTFUL_DELIVERY_API_TOKEN`   | CDA token (published content)       |
 | `CONTENTFUL_PREVIEW_API_TOKEN`    | CPA token (draft content)           |
 | `CONTENTFUL_MANAGEMENT_API_TOKEN` | CMA token (setup + type generation) |
 | `CONTENTFUL_PREVIEW_SECRET`       | Secret for `/api/enable-draft`      |
+| `ENABLE_CONTENTFUL_P13N`          | Personalization (Ninetailed) flag   |
 
-See [`.env.example`](./.env.example) for the full template and inline comments.
+### 4. Run the `setup-demo-space` Skill
 
-### 5. Run the Setup Script
+With an AI coding assistant that supports skills (this repo's skills live in `.claude/skills/` — see [step 6](#6-install-ai-agent-skills-optional) for other tools), invoke the **`setup-demo-space`** skill — in Claude Code, `/setup-demo-space`, or just ask it to "set up this project."
 
-```bash
-bun run setup
-```
+It asks a few questions up front — org ID/management token if not already set, a space name (or reuse an existing one), content model only vs. plus example content, and whether to set up Contentful Personalization — then runs the rest unattended, in order:
 
-This will create the content model and seed initial content in your Contentful space.
+| #   | Skill                           | What it does                                                                                | Run standalone                                                                                                                                                                                            |
+| --- | ------------------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | `create-space`                  | Creates the space, environments, an API key, and a preview secret; writes it all to `.env`. | `bun run .claude/skills/create-space/create-space.ts --name="Some Space Name"`                                                                                                                            |
+| 2   | `import-content-model`          | Imports the content model (and content, unless content-model-only) via `contentful-cli`.    | `bun run .claude/skills/import-content-model/import-content-model.ts [--content-model-only]` (requires [`contentful-cli`](https://github.com/contentful/contentful-cli): `npm install -g contentful-cli`) |
+| 3   | `setup-apps`                    | Installs the marketplace apps this project needs.                                           | `bun run .claude/skills/setup-apps/setup-apps.ts`                                                                                                                                                         |
+| 3   | `setup-content-timeline`        | Enables scheduled Releases + Timeline preview.                                              | `bun run .claude/skills/setup-content-timeline/setup-content-timeline.ts`                                                                                                                                 |
+| 3   | `setup-content-preview`         | Configures preview URLs so entries open in draft mode.                                      | `bun run .claude/skills/setup-content-preview/setup-content-preview.ts`                                                                                                                                   |
+| 3   | `setup-content-personalization` | Provisions Contentful Personalization (Ninetailed) — only if you opted in.                  | `bun run .claude/skills/setup-content-personalization/setup-content-personalization.ts`                                                                                                                   |
 
-### 6. Start the Development Server
+Steps 1 and 2 run in order; the four step-3 skills run one after another once step 2 finishes. Each skill also works standalone — run any of them individually if you only need one piece, or if you're setting up a space that already partly exists.
+
+If you'd rather create the space and install apps by hand through the Contentful web app, you can — every skill above is just automation over the same Management API calls.
+
+### 5. Start the Development Server
 
 ```bash
 bun run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser to see the result. If you ran any setup skill while `bun run dev` was already running, restart it — Next.js doesn't hot-reload `.env` changes.
 
-### 7. Configure Content Preview (Optional)
+Once the space has content, run `bun run generate:types` to generate TypeScript types for the content model (re-run this any time the content model changes).
 
-To enable the "Open Preview" button in Contentful, you'll need to configure preview URLs for each content type in your Contentful space. This allows editors to preview unpublished content.
-
-Go to **Settings → Content preview** in Contentful and follow the instructions in [Content Preview](./docs/contentful/content-preview.md) to set up the preview URLs.
-
-### 8. Install AI Agent Skills (Optional)
+### 6. Install AI Agent Skills (Optional)
 
 The app runs without this step. Agent skills teach AI coding assistants domain-specific workflows. They are **not** required to build or run the project.
 
@@ -108,7 +105,6 @@ Repo-specific patterns for _this_ codebase (queries, URL helpers, anti-patterns)
 
 | Script                   | Description                                                  |
 | ------------------------ | ------------------------------------------------------------ |
-| `bun run setup`          | Set up content model and seed content                        |
 | `bun run dev`            | Start the development server                                 |
 | `bun run build`          | Build for production                                         |
 | `bun run lint:fix`       | Auto-fix ESLint issues                                       |
@@ -127,6 +123,15 @@ Quick links:
 - [Contentful integration](./docs/contentful/overview.md)
 - [Content preview setup](./docs/contentful/content-preview.md)
 - [Adding components](./docs/components/adding-components.md)
+
+## Key Design Choices
+
+The core features of this codebase are already built and working — the heavy commenting throughout exists so both humans and AI agents can understand the _why_ behind each decision before changing it.
+
+- **Always-fresh content** — `force-dynamic` + React `cache()` for request-time deduplication. No `generateStaticParams`, no rebuild needed when content changes. See [Caching](./docs/contentful/caching.md).
+- **Type-safe throughout** — generated TypeScript types from the Contentful content model, with a hand-written type layer on top.
+- **Documented patterns** — every architectural decision has a doc. Start with [docs/README.md](./docs/README.md) for the recommended reading order.
+- **AI-tooling ready** — [`AGENTS.md`](./AGENTS.md) provides cross-vendor AI agent instructions covering architecture, patterns, and anti-patterns.
 
 ## Learn More
 
