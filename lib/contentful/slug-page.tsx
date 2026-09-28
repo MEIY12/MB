@@ -29,12 +29,14 @@ export type ContentSlugPageContext = {
   slug: string;
   locale: string;
   preview: boolean;
+  /** Contentful Timeline preview token for a scheduled Release, if present. */
+  timeline?: string;
 };
 
 /** Params available before the primary slug fetch completes. */
 export type ContentSlugPagePrefetchContext = Pick<
   ContentSlugPageContext,
-  "slug" | "locale" | "preview"
+  "slug" | "locale" | "preview" | "timeline"
 >;
 
 export type ContentSlugPageOptions = {
@@ -42,6 +44,8 @@ export type ContentSlugPageOptions = {
   slug: string;
   locale: string;
   preview: boolean;
+  /** Contentful Timeline preview token for a scheduled Release, if present. */
+  timeline?: string;
   /**
    * Optional fetch that runs in parallel with the slug lookup.
    * Use when extra data does not depend on the entry body (e.g. upcoming events list).
@@ -109,14 +113,15 @@ export async function ContentSlugPage({
   slug,
   locale,
   preview,
+  timeline,
   prefetchExtraProps,
   resolveExtraProps,
 }: ContentSlugPageOptions) {
-  const prefetchContext: ContentSlugPagePrefetchContext = { slug, locale, preview };
+  const prefetchContext: ContentSlugPagePrefetchContext = { slug, locale, preview, timeline };
 
   // 1. Fetch the content entry and any prefetched props in parallel
   const [data, prefetched] = await Promise.all([
-    getContentBySlug(contentType, slug, locale, preview),
+    getContentBySlug(contentType, slug, locale, preview, timeline),
     prefetchExtraProps ? Promise.resolve(prefetchExtraProps(prefetchContext)) : Promise.resolve({}),
   ]);
 
@@ -125,7 +130,7 @@ export async function ContentSlugPage({
     notFound();
   }
 
-  const ctx: ContentSlugPageContext = { data, slug, locale, preview };
+  const ctx: ContentSlugPageContext = { data, slug, locale, preview, timeline };
 
   // 3. Resolve route-specific extra props when provided
   const resolved = resolveExtraProps ? await resolveExtraProps({ ...ctx, prefetched }) : prefetched;

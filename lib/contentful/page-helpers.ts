@@ -138,6 +138,7 @@ function buildMetadataFromEntry(
  * @param slug - The entry's slug
  * @param locale - The locale code
  * @param preview - Whether to use preview/draft mode
+ * @param timeline - Optional Contentful Timeline preview token for a scheduled Release
  * @param options - Optional configuration for title field and settings name
  * @returns A Next.js Metadata object
  *
@@ -165,13 +166,14 @@ export async function buildContentPageMetadata(
   slug: string,
   locale: string,
   preview: boolean,
-  options: ContentPageMetadataOptions = {}
+  options: ContentPageMetadataOptions = {},
+  timeline?: string
 ): Promise<Metadata> {
   const { titleField = "title", settingsName = DEFAULT_SETTINGS_NAME } = options;
 
   const [data, settings] = await Promise.all([
-    getContentBySlug(contentType, slug, locale, preview),
-    getSettingsByName(settingsName, locale, preview),
+    getContentBySlug(contentType, slug, locale, preview, timeline),
+    getSettingsByName(settingsName, locale, preview, timeline),
   ]);
 
   if (!data) {
@@ -190,6 +192,7 @@ export async function buildContentPageMetadata(
  * @param locale - The locale code
  * @param preview - Whether to use preview/draft mode
  * @param options - Optional configuration for settings name
+ * @param timeline - Optional Contentful Timeline preview token for a scheduled Release
  * @returns A Next.js Metadata object, or `{}` when no page matches the path
  *
  * @example
@@ -207,13 +210,14 @@ export async function buildPageByPathMetadata(
   pathSegments: string[],
   locale: string,
   preview: boolean,
-  options: Pick<ContentPageMetadataOptions, "settingsName"> = {}
+  options: Pick<ContentPageMetadataOptions, "settingsName"> = {},
+  timeline?: string
 ): Promise<Metadata> {
   const { settingsName = DEFAULT_SETTINGS_NAME } = options;
 
   const [result, settings] = await Promise.all([
-    getPageByPath(pathSegments, locale, preview),
-    getSettingsByName(settingsName, locale, preview),
+    getPageByPath(pathSegments, locale, preview, timeline),
+    getSettingsByName(settingsName, locale, preview, timeline),
   ]);
 
   const entryTitle = result

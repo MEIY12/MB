@@ -4,8 +4,8 @@
  * Enables Next.js draft mode for previewing unpublished Contentful content.
  * This is called by Contentful's "Open Preview" button.
  *
- * Route: GET /api/enable-draft?secret=...&slug=...&locale=...&ctype=...
- *        GET /api/enable-draft?secret=...&id=...&locale=...&ctype=...
+ * Route: GET /api/enable-draft?secret=...&slug=...&locale=...&ctype=...&timeline=...
+ *        GET /api/enable-draft?secret=...&id=...&locale=...&ctype=...&timeline=...
  *
  * Query Parameters:
  * - secret: Must match CONTENTFUL_PREVIEW_SECRET env var
@@ -13,6 +13,7 @@
  * - id: The entry ID to preview (for components without prefixes)
  * - locale: The locale to preview (defaults to en-US)
  * - ctype: The content type (uniquePage, blogPost, etc.)
+ * - timeline: Optional Contentful Timeline preview token for a scheduled Release
  */
 import type { Entry } from "contentful";
 import { cookies, draftMode } from "next/headers";
@@ -37,6 +38,7 @@ export async function GET(request: Request) {
   const locale = searchParams.get("locale") ?? DEFAULT_LOCALE;
   const bypass = searchParams.get("x-vercel-protection-bypass") ?? "";
   const contentType = searchParams.get("ctype");
+  const timeline = searchParams.get("timeline") ?? undefined;
 
   // 2. Validate required parameters
   if (!secret || !locale || !contentType) {
@@ -69,10 +71,10 @@ export async function GET(request: Request) {
   let path: string;
 
   if (isEmbedded) {
-    entry = await getContentById(id!, locale, true);
+    entry = await getContentById(id!, locale, true, timeline);
     path = id!; // Use the entry ID as the path
   } else {
-    entry = await getContentBySlug(contentType, slug!, locale, true);
+    entry = await getContentBySlug(contentType, slug!, locale, true, timeline);
 
     // 5. Build the path based on content type
     // For uniquePage, traverse the parent chain to get the full path
@@ -100,10 +102,14 @@ export async function GET(request: Request) {
   const draft = await draftMode();
   draft.enable();
 
-  // 7. Build redirect URL with Vercel bypass params
+  // 7. Build redirect URL with Vercel bypass params, forwarding the timeline
+  // token so proxy.ts can re-set x-contentful-timeline on the redirected request.
   const params = new URLSearchParams();
   params.set("x-vercel-protection-bypass", bypass);
   params.set("x-vercel-set-bypass-cookie", "samesitenone");
+  if (timeline) {
+    params.set("timeline", timeline);
+  }
 
   const queryString = params.toString();
   const origin = new URL(request.url).origin;

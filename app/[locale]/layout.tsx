@@ -21,6 +21,9 @@ import {
   getSettingsByName,
   isP13nEnabled,
 } from "@/lib/contentful";
+// Not re-exported from the barrel — it reads next/headers, which the barrel's
+// client-reachable exports (ContentSlugPage → ComponentResolver) can't carry.
+import { getTimelineFromRequest } from "@/lib/contentful/timeline";
 import type { TypeGlobalSettings, TypeMicrocopy } from "@/types/contentful";
 
 // =============================================================================
@@ -61,9 +64,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   // 3. Fetch settings, microcopy, and (draft-mode only) preview panel entries in parallel
   const p13nEnabled = isP13nEnabled();
   const showPreviewPanel = p13nEnabled && isEnabled;
+  const timeline = await getTimelineFromRequest();
   const [settings, microcopy, previewEntries] = await Promise.all([
-    getSettingsByName(DEFAULT_SETTINGS_NAME, locale, isEnabled),
-    getMicrocopy(locale, isEnabled),
+    getSettingsByName(DEFAULT_SETTINGS_NAME, locale, isEnabled, timeline),
+    getMicrocopy(locale, isEnabled, timeline),
     // Preview panel is draft-mode only (see components/optimization/preview-panel.tsx)
     // — skip the fetch entirely for published-mode page loads.
     showPreviewPanel ? getOptimizationPreviewEntries(isEnabled) : Promise.resolve(null),

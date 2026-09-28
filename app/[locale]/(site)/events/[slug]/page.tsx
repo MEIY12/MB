@@ -14,6 +14,9 @@ import {
   getRecentEntriesByContentType,
   isContentfulEntry,
 } from "@/lib/contentful";
+// Not re-exported from the barrel — it reads next/headers, which the barrel's
+// client-reachable exports (ContentSlugPage → ComponentResolver) can't carry.
+import { getTimelineFromRequest } from "@/lib/contentful/timeline";
 import { reverseGeocode } from "@/lib/geocoding";
 import type { TypeEvent, TypeLocation, TypeSeo } from "@/types/contentful";
 
@@ -28,7 +31,8 @@ type PageProps = {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params;
   const { isEnabled } = await draftMode();
-  return buildContentPageMetadata("event", slug, locale, isEnabled);
+  const timeline = await getTimelineFromRequest();
+  return buildContentPageMetadata("event", slug, locale, isEnabled, {}, timeline);
 }
 
 export default async function EventRoute({ params }: PageProps) {
@@ -37,6 +41,7 @@ export default async function EventRoute({ params }: PageProps) {
 
   // 2. Check if we're in preview mode
   const { isEnabled: isPreview } = await draftMode();
+  const timeline = await getTimelineFromRequest();
 
   // 3. Render the content, prefetching upcoming events and reverse-geocoding the event location
   return (
@@ -45,6 +50,7 @@ export default async function EventRoute({ params }: PageProps) {
       slug={slug}
       locale={locale}
       preview={isPreview}
+      timeline={timeline}
       prefetchExtraProps={({ slug, locale, preview }) =>
         getRecentEntriesByContentType({
           contentType: "event",

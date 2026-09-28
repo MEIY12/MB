@@ -5,6 +5,7 @@
  * Validates env vars, resolves links with `.withoutUnresolvableLinks`, and
  * enables Content Source Maps in preview mode for inspector mode.
  */
+import { parseTimelinePreviewToken } from "@contentful/timeline-preview";
 import { ContentfulClientApi, CreateClientParams, createClient } from "contentful";
 
 import {
@@ -45,13 +46,63 @@ function createConfiguredClient(
 }
 
 /**
- * Returns a singleton Contentful client per mode (CDA vs CPA).
+ * Builds a one-off Preview API client scoped to a Timeline preview token
+ * (a scheduled Contentful Release). Always uses the Preview API — a Release's
+ * scheduled content is inherently unpublished, regardless of `preview`.
+ *
+ * Returns null when the token fails to parse, so callers can fall back to the
+ * normal cached client.
+ *
+ * // ponytail: bypasses the getClient() singleton cache — the token is
+ * // per-request, so it can't be memoized the way host/accessToken are.
+ */
+function createTimelineClient(
+  timeline: string
+): ContentfulClientApi<"WITHOUT_UNRESOLVABLE_LINKS"> | null {
+  let releaseId: string | undefined;
+  let timestamp: string | undefined;
+  try {
+    ({ releaseId, timestamp } = parseTimelinePreviewToken(timeline));
+  } catch {
+    return null;
+  }
+  if (!releaseId && !timestamp) return null;
+
+  assertContentfulEnv(true);
+
+  const timelinePreview =
+    releaseId && timestamp
+      ? { release: { lte: releaseId }, timestamp: { lte: timestamp } }
+      : releaseId
+        ? { release: { lte: releaseId } }
+        : { timestamp: { lte: timestamp! } };
+
+  return createClient({
+    space: getSpaceId(),
+    accessToken: getPreviewToken(),
+    environment: getEnvironment(),
+    host: "preview.contentful.com",
+    includeContentSourceMaps: true,
+    timelinePreview,
+  }).withoutUnresolvableLinks;
+}
+
+/**
+ * Returns a Contentful client for the given mode, optionally scoped to a
+ * Timeline preview token.
  *
  * @param preview - Whether to use the Preview API (for draft content)
+ * @param timeline - Optional Contentful Timeline preview token (see `lib/contentful/timeline.ts`)
  */
 export function getClient(
-  preview: boolean = false
+  preview: boolean = false,
+  timeline?: string
 ): ContentfulClientApi<"WITHOUT_UNRESOLVABLE_LINKS"> {
+  if (timeline) {
+    const timelineClient = createTimelineClient(timeline);
+    if (timelineClient) return timelineClient;
+  }
+
   if (preview) return (previewClient ??= createConfiguredClient(true));
   return (deliveryClient ??= createConfiguredClient(false));
 }

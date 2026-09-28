@@ -12,6 +12,7 @@
         "@contentful/rich-text-plain-text-renderer": "^17.2.1",
         "@contentful/rich-text-react-renderer": "^16.2.1",
         "@contentful/rich-text-types": "^17.2.7",
+        "@contentful/timeline-preview": "^1.1.1",
         "@phosphor-icons/react": "^2.1.10",
         "class-variance-authority": "^0.7.1",
         "clsx": "^2.1.1",
@@ -104,6 +105,8 @@
     "@contentful/rich-text-react-renderer": ["@contentful/rich-text-react-renderer@16.2.2", "", { "dependencies": { "@contentful/rich-text-types": "^17.2.7" }, "peerDependencies": { "react": "^16.8.6 || ^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^16.8.6 || ^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-3hwKp+tYHRxKyzYTjFpwpI+laczYO1VS0sldSEVqPXfLcQnQabfUmYAL4dGtA35r2ce0+Wp4XVy9u4c7jxH20Q=="],
 
     "@contentful/rich-text-types": ["@contentful/rich-text-types@17.2.7", "", {}, "sha512-aIdozk8vk5gsYcallOrwEiL6+GSlMXZorDOmiVELfpbVaXMJPJPlf2CBw3LUzviAqCw0UPQcKHHCwG7SdY7u5w=="],
+
+    "@contentful/timeline-preview": ["@contentful/timeline-preview@1.1.1", "", {}, "sha512-jLbbeQYdb2Hv6p/R2rzFGmiDj06m538u3sqj1dMVFJKidT8hrIjzlfVcwiabvWIILWPCf1fpiCYyHlStm43nHg=="],
 
     "@discoveryjs/json-ext": ["@discoveryjs/json-ext@0.6.3", "", {}, "sha512-4B4OijXeVNOPZlYA2oEwWOTkzyltLao+xbotHQeqN++Rv27Y6s818+n2Qkp8q+Fxhn0t/5lA5X1Mxktud8eayQ=="],
 

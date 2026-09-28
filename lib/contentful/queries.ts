@@ -193,6 +193,7 @@ export const getLocales = cache(async (): Promise<string[]> => {
  * @param slug - The slug field value to match
  * @param locale - Locale code (defaults to en-US)
  * @param preview - Whether to use preview API for draft content
+ * @param timeline - Optional Contentful Timeline preview token for a scheduled Release
  * @returns The matching entry or null if not found
  *
  * @example
@@ -205,10 +206,11 @@ export const getContentBySlug = cache(
     contentType: string,
     slug: string,
     locale: string = DEFAULT_LOCALE,
-    preview: boolean = false
+    preview: boolean = false,
+    timeline?: string
   ): Promise<ContentfulEntry | null> => {
     try {
-      const client = getClient(preview);
+      const client = getClient(preview, timeline);
 
       const entries = await client.getEntries({
         content_type: contentType,
@@ -239,6 +241,7 @@ export const getContentBySlug = cache(
  * @param locale - Locale code (defaults to en-US)
  * @param preview - Whether to use preview API for draft content
  * @param limit - Maximum entries to return (defaults to 100)
+ * @param timeline - Optional Contentful Timeline preview token for a scheduled Release
  * @returns Array of matching entries
  *
  * @example
@@ -253,10 +256,11 @@ export const getEntriesBySlug = cache(
     slug: string,
     locale: string = DEFAULT_LOCALE,
     preview: boolean = false,
-    limit: number = 100
+    limit: number = 100,
+    timeline?: string
   ): Promise<ContentfulEntry[]> => {
     try {
-      const client = getClient(preview);
+      const client = getClient(preview, timeline);
 
       const entries = await client.getEntries({
         content_type: contentType,
@@ -281,6 +285,7 @@ export const getEntriesBySlug = cache(
  * @param id - The Contentful system ID (sys.id)
  * @param locale - Locale code (defaults to en-US)
  * @param preview - Whether to use preview API for draft content
+ * @param timeline - Optional Contentful Timeline preview token for a scheduled Release
  * @returns The matching entry or null if not found
  *
  * @example
@@ -292,10 +297,11 @@ export const getContentById = cache(
   async (
     id: string,
     locale: string = DEFAULT_LOCALE,
-    preview: boolean = false
+    preview: boolean = false,
+    timeline?: string
   ): Promise<ContentfulEntry | null> => {
     try {
-      const client = getClient(preview);
+      const client = getClient(preview, timeline);
 
       const entries = await client.getEntries({
         "sys.id": id,
@@ -326,6 +332,7 @@ export const getContentById = cache(
  * @param siteName - The site name to match
  * @param locale - Locale code (defaults to en-US)
  * @param preview - Whether to use preview API for draft content
+ * @param timeline - Optional Contentful Timeline preview token for a scheduled Release
  * @returns The matching settings entry or null if not found
  *
  * @example
@@ -337,10 +344,11 @@ export const getSettingsByName = cache(
   async (
     siteName: string,
     locale: string = DEFAULT_LOCALE,
-    preview: boolean = false
+    preview: boolean = false,
+    timeline?: string
   ): Promise<ContentfulEntry | null> => {
     try {
-      const client = getClient(preview);
+      const client = getClient(preview, timeline);
 
       const entries = await client.getEntries({
         content_type: "globalSettings",
@@ -365,6 +373,7 @@ export const getSettingsByName = cache(
  *
  * @param locale - Locale code (defaults to en-US)
  * @param preview - Whether to use preview API for draft content
+ * @param timeline - Optional Contentful Timeline preview token for a scheduled Release
  * @returns Array of microcopy entries
  *
  * @example
@@ -373,9 +382,13 @@ export const getSettingsByName = cache(
  * ```
  */
 export const getMicrocopy = cache(
-  async (locale: string = DEFAULT_LOCALE, preview: boolean = false): Promise<ContentfulEntry[]> => {
+  async (
+    locale: string = DEFAULT_LOCALE,
+    preview: boolean = false,
+    timeline?: string
+  ): Promise<ContentfulEntry[]> => {
     try {
-      const client = getClient(preview);
+      const client = getClient(preview, timeline);
 
       const entries = await client.getEntries({
         content_type: "microcopy",
@@ -405,6 +418,7 @@ export const getMicrocopy = cache(
  * @param pathSegments - Array of URL path segments (e.g., ["products", "featured"])
  * @param locale - Locale code (defaults to en-US)
  * @param preview - Whether to use preview API for draft content
+ * @param timeline - Optional Contentful Timeline preview token for a scheduled Release
  * @returns The matching entry or null if not found
  *
  * @example
@@ -420,7 +434,8 @@ export const getUniquePageByPath = cache(
   async (
     pathSegments: string[],
     locale: string = DEFAULT_LOCALE,
-    preview: boolean = false
+    preview: boolean = false,
+    timeline?: string
   ): Promise<ContentfulEntry | null> => {
     try {
       if (pathSegments.length === 0) {
@@ -429,7 +444,14 @@ export const getUniquePageByPath = cache(
 
       // Query by the final slug segment, getting all matches
       const finalSlug = pathSegments[pathSegments.length - 1];
-      const entries = await getEntriesBySlug("uniquePage", finalSlug, locale, preview);
+      const entries = await getEntriesBySlug(
+        "uniquePage",
+        finalSlug,
+        locale,
+        preview,
+        100,
+        timeline
+      );
 
       if (entries.length === 0) {
         return null;
@@ -465,6 +487,7 @@ export const getUniquePageByPath = cache(
  * @param pathSegments - Array of URL path segments (e.g., ["products", "featured"])
  * @param locale - Locale code (defaults to en-US)
  * @param preview - Whether to use preview API for draft content
+ * @param timeline - Optional Contentful Timeline preview token for a scheduled Release
  * @returns Object with entry and contentType, or null if not found
  *
  * @example
@@ -481,7 +504,8 @@ export const getPageByPath = cache(
   async (
     pathSegments: string[],
     locale: string = DEFAULT_LOCALE,
-    preview: boolean = false
+    preview: boolean = false,
+    timeline?: string
   ): Promise<PageByPathResult> => {
     try {
       if (pathSegments.length === 0) {
@@ -492,8 +516,8 @@ export const getPageByPath = cache(
       const finalSlug = pathSegments[pathSegments.length - 1];
 
       const [uniquePageEntries, contentHubEntries] = await Promise.all([
-        getEntriesBySlug("uniquePage", finalSlug, locale, preview),
-        getEntriesBySlug("contentHub", finalSlug, locale, preview),
+        getEntriesBySlug("uniquePage", finalSlug, locale, preview, 100, timeline),
+        getEntriesBySlug("contentHub", finalSlug, locale, preview, 100, timeline),
       ]);
 
       // Find matching entries by parent chain verification

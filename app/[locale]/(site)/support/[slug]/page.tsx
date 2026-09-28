@@ -9,6 +9,9 @@ import type { Metadata } from "next";
 import { draftMode } from "next/headers";
 
 import { ContentSlugPage, buildContentPageMetadata } from "@/lib/contentful";
+// Not re-exported from the barrel — it reads next/headers, which the barrel's
+// client-reachable exports (ContentSlugPage → ComponentResolver) can't carry.
+import { getTimelineFromRequest } from "@/lib/contentful/timeline";
 
 type PageProps = {
   params: Promise<{ locale: string; slug: string }>;
@@ -17,7 +20,8 @@ type PageProps = {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params;
   const { isEnabled } = await draftMode();
-  return buildContentPageMetadata("supportArticle", slug, locale, isEnabled);
+  const timeline = await getTimelineFromRequest();
+  return buildContentPageMetadata("supportArticle", slug, locale, isEnabled, {}, timeline);
 }
 
 export default async function SupportArticleRoute({ params }: PageProps) {
@@ -26,9 +30,16 @@ export default async function SupportArticleRoute({ params }: PageProps) {
 
   // 2. Check if we're in preview mode
   const { isEnabled: isPreview } = await draftMode();
+  const timeline = await getTimelineFromRequest();
 
   // 3. Render the content
   return (
-    <ContentSlugPage contentType="supportArticle" slug={slug} locale={locale} preview={isPreview} />
+    <ContentSlugPage
+      contentType="supportArticle"
+      slug={slug}
+      locale={locale}
+      preview={isPreview}
+      timeline={timeline}
+    />
   );
 }

@@ -49,7 +49,7 @@ Examples by file type:
  *
  * Enables Next.js draft mode for previewing unpublished Contentful content.
  *
- * Route: GET /api/enable-draft?secret=...&slug=...
+ * Route: GET /api/enable-draft?secret=...&slug=...&timeline=...
  */
 ```
 

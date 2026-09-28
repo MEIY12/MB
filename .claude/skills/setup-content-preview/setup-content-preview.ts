@@ -84,8 +84,8 @@ type PreviewEnvironmentConfiguration = {
 // so every content type in a routing group shares one identical URL string —
 // this is what lets Contentful's UI group them into a single "N selected" row,
 // matching Settings → Content preview.
-const SLUG_BASED_URL = `${LOCAL_BASE_URL}/api/enable-draft?ctype={entry.sys.contentType.sys.id}&slug={entry.fields.slug[{locale}]}&locale={locale}&secret=${previewSecret}`;
-const ID_BASED_URL = `${LOCAL_BASE_URL}/api/enable-draft?ctype={entry.sys.contentType.sys.id}&id={entry.sys.id}&locale={locale}&secret=${previewSecret}`;
+const SLUG_BASED_URL = `${LOCAL_BASE_URL}/api/enable-draft?ctype={entry.sys.contentType.sys.id}&slug={entry.fields.slug[{locale}]}&locale={locale}&secret=${previewSecret}&timeline={timeline}`;
+const ID_BASED_URL = `${LOCAL_BASE_URL}/api/enable-draft?ctype={entry.sys.contentType.sys.id}&id={entry.sys.id}&locale={locale}&secret=${previewSecret}&timeline={timeline}`;
 
 /** Picks the shared preview URL for one content type, per its routing style. */
 function buildPreviewUrl(contentTypeId: string): string {

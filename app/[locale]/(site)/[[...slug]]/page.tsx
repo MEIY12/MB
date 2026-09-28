@@ -25,6 +25,9 @@ import {
   getPageByPath,
   toContentTypeId,
 } from "@/lib/contentful";
+// Not re-exported from the barrel — it reads next/headers, which the barrel's
+// client-reachable exports (ComponentResolver) can't carry.
+import { getTimelineFromRequest } from "@/lib/contentful/timeline";
 import type { TypeContentHub } from "@/types/contentful";
 import type { TypeDisclaimerSkeleton } from "@/types/contentful/TypeDisclaimer";
 import type { TypeDynamicCollectionSkeleton } from "@/types/contentful/TypeDynamicCollection";
@@ -37,7 +40,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { locale, slug } = await params;
   const pathSegments = slug && slug.length > 0 ? slug : ["home"];
   const { isEnabled } = await draftMode();
-  return buildPageByPathMetadata(pathSegments, locale, isEnabled);
+  const timeline = await getTimelineFromRequest();
+  return buildPageByPathMetadata(pathSegments, locale, isEnabled, {}, timeline);
 }
 
 // =============================================================================
@@ -51,9 +55,10 @@ export default async function PageRoute({ params }: PageProps) {
 
   // 2. Check if we're in preview mode
   const { isEnabled: isPreview } = await draftMode();
+  const timeline = await getTimelineFromRequest();
 
   // 3. Fetch the content (uniquePage or contentHub) using parent chain verification
-  const result = await getPageByPath(pathSegments, locale, isPreview);
+  const result = await getPageByPath(pathSegments, locale, isPreview, timeline);
 
   if (!result) {
     return notFound();

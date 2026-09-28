@@ -22,6 +22,9 @@ import {
   getListingContent,
   toContentTypeId,
 } from "@/lib/contentful";
+// Not re-exported from the barrel — it reads next/headers, which the barrel's
+// client-reachable exports (ComponentResolver) can't carry.
+import { getTimelineFromRequest } from "@/lib/contentful/timeline";
 import type { TypeDisclaimerSkeleton } from "@/types/contentful/TypeDisclaimer";
 import type { TypeDynamicCollectionSkeleton } from "@/types/contentful/TypeDynamicCollection";
 
@@ -51,7 +54,8 @@ export default async function ComponentPreviewRoute({ params }: PageProps) {
   }
 
   // 3. Fetch the content
-  const data = await getContentById(id, locale, isPreview);
+  const timeline = await getTimelineFromRequest();
+  const data = await getContentById(id, locale, isPreview, timeline);
 
   if (!data) {
     return notFound();

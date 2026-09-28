@@ -41,13 +41,13 @@ You only need **two URL patterns**. The `ctype` parameter must be the entry's re
 For content types with their own URL on the site, use `slug={entry.fields.slug}`:
 
 ```
-https://YOUR-DOMAIN.com/api/enable-draft?ctype={entry.sys.contentType.sys.id}&slug={entry.fields.slug}&locale={locale}&secret=YOUR-SECRET
+https://YOUR-DOMAIN.com/api/enable-draft?ctype={entry.sys.contentType.sys.id}&slug={entry.fields.slug}&locale={locale}&secret=YOUR-SECRET&timeline={timeline}
 ```
 
 **Example (blogPost):**
 
 ```
-https://mysite.com/api/enable-draft?ctype={entry.sys.contentType.sys.id}&slug={entry.fields.slug}&locale={locale}&secret=my-preview-secret-123
+https://mysite.com/api/enable-draft?ctype={entry.sys.contentType.sys.id}&slug={entry.fields.slug}&locale={locale}&secret=my-preview-secret-123&timeline={timeline}
 ```
 
 Use this same pattern for every **routed** type:
@@ -70,13 +70,13 @@ Route prefixes live in [`lib/contentful/config.ts`](../../lib/contentful/config.
 For entries that do not have a standalone route — they normally render inside pages — use `id={entry.sys.id}`. This also powers the **component preview** route at `/[locale]/component/[id]`, which renders a single entry in isolation so editors can preview a block (e.g. a CTA or collection) without finding the page it lives on:
 
 ```
-https://YOUR-DOMAIN.com/api/enable-draft?ctype={entry.sys.contentType.sys.id}&id={entry.sys.id}&locale={locale}&secret=YOUR-SECRET
+https://YOUR-DOMAIN.com/api/enable-draft?ctype={entry.sys.contentType.sys.id}&id={entry.sys.id}&locale={locale}&secret=YOUR-SECRET&timeline={timeline}
 ```
 
 **Example (callToAction):**
 
 ```
-https://mysite.com/api/enable-draft?ctype={entry.sys.contentType.sys.id}&id={entry.sys.id}&locale={locale}&secret=my-preview-secret-123
+https://mysite.com/api/enable-draft?ctype={entry.sys.contentType.sys.id}&id={entry.sys.id}&locale={locale}&secret=my-preview-secret-123&timeline={timeline}
 ```
 
 The route redirects to `/[locale]/component/[id]`. That page is **draft-only** (returns 404 when draft mode is off).
@@ -120,13 +120,14 @@ In Contentful, add a preview URL for each content type. Pick Pattern A or Patter
 
 ### Query Parameters
 
-| Parameter | Required           | Description                            |
-| --------- | ------------------ | -------------------------------------- |
-| `secret`  | Yes                | Must match `CONTENTFUL_PREVIEW_SECRET` |
-| `ctype`   | Yes                | Content type ID (e.g. `blogPost`)      |
-| `slug`    | For routed types   | The entry's slug field                 |
-| `id`      | For embedded types | The entry's system ID                  |
-| `locale`  | No                 | Defaults to `en-US`                    |
+| Parameter  | Required           | Description                                               |
+| ---------- | ------------------ | --------------------------------------------------------- |
+| `secret`   | Yes                | Must match `CONTENTFUL_PREVIEW_SECRET`                    |
+| `ctype`    | Yes                | Content type ID (e.g. `blogPost`)                         |
+| `slug`     | For routed types   | The entry's slug field                                    |
+| `id`       | For embedded types | The entry's system ID                                     |
+| `locale`   | No                 | Defaults to `en-US`                                       |
+| `timeline` | No                 | Contentful Timeline preview token for a scheduled Release |
 
 ### Path Resolution
 
@@ -158,7 +159,7 @@ Content Source Maps tag text, rich text, lists of short text, and asset title/de
 ## Local Development
 
 ```
-http://localhost:3000/api/enable-draft?ctype={entry.sys.contentType.sys.id}&slug={entry.fields.slug}&locale={locale}&secret=your-local-secret
+http://localhost:3000/api/enable-draft?ctype={entry.sys.contentType.sys.id}&slug={entry.fields.slug}&locale={locale}&secret=your-local-secret&timeline={timeline}
 ```
 
 Configure multiple preview environments in Contentful (local, staging, production).
