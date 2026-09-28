@@ -17,11 +17,11 @@ Runs `.claude/skills/setup-content-personalization/setup-content-personalization
 2. Resolves the Ninetailed organization tied to `CONTENTFUL_ORG_ID`.
 3. Creates (or reuses) a Ninetailed data bucket named and slugged after this space.
 4. Connects this space/environment to that data bucket.
-5. Writes `ENABLE_CONTENTFUL_P13N=true`, `CONTENTFUL_P13N_CLIENT_ID`, and `CONTENTFUL_P13N_ENVIRONMENT_ID` into your local `.env`, replacing only those three lines.
+5. Writes `ENABLE_CONTENTFUL_P13N=true` into your local `.env`, replacing only that line. The Optimization SDK reuses your existing `CONTENTFUL_SPACE_ID`/`CONTENTFUL_ENVIRONMENT_ID` — nothing else to write.
 
-Safe to re-run any time — it finds the already-installed app, the already-existing data bucket, and the already-existing connection, and rewrites `.env` with the same values.
+Safe to re-run any time — it finds the already-installed app, the already-existing data bucket, and the already-existing connection, and rewrites `.env` with the same value.
 
-Unlike `setup-content-preview`, which only makes API calls, this script also edits your local `.env` file directly — it upserts three keys in place and does not touch anything else in the file.
+Unlike `setup-content-preview`, which only makes API calls, this script also edits your local `.env` file directly — it upserts one key in place and does not touch anything else in the file.
 
 ## Prerequisites
 

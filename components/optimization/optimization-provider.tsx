@@ -9,7 +9,7 @@
  *
  * `isEnabled`/`spaceId`/`environmentId` are passed in as props, computed
  * server-side by the caller (see `app/[locale]/layout.tsx`) from
- * `ENABLE_CONTENTFUL_P13N`/`CONTENTFUL_P13N_CLIENT_ID`/`CONTENTFUL_P13N_ENVIRONMENT_ID`.
+ * `ENABLE_CONTENTFUL_P13N`/`CONTENTFUL_SPACE_ID`/`CONTENTFUL_ENVIRONMENT_ID`.
  * Reading those env vars directly inside this "use client" component would
  * cause a hydration mismatch: unlike `NEXT_PUBLIC_*` vars, they aren't
  * inlined into the browser bundle, so `process.env` would see them on the

@@ -196,11 +196,10 @@ async function main() {
     connectionResult.status === 409 ? "✓ Connection already exists" : "✓ Connection created"
   );
 
-  // 5. Write the resolved values into .env.
+  // 5. Flip the feature flag on. The Optimization SDK reuses the existing
+  // CONTENTFUL_SPACE_ID/CONTENTFUL_ENVIRONMENT_ID — nothing else to write.
   await updateEnvFile({
     ENABLE_CONTENTFUL_P13N: "true",
-    CONTENTFUL_P13N_CLIENT_ID: ntOrgId,
-    CONTENTFUL_P13N_ENVIRONMENT_ID: bucketSlug,
   });
   console.log("✓ .env updated");
 

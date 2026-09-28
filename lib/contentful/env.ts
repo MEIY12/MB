@@ -40,14 +40,14 @@ export function getPreviewToken(): string {
   return process.env.CONTENTFUL_PREVIEW_API_TOKEN ?? "";
 }
 
-/** Optimization SDK space identifier (Organization settings → Optimization → SDK keys → Client ID). */
+/** Optimization SDK space identifier — reuses the main Contentful space ID. */
 export function getP13nClientId(): string {
-  return process.env.CONTENTFUL_P13N_CLIENT_ID ?? "";
+  return getSpaceId();
 }
 
-/** Optimization SDK environment slug (aka data bucket). */
+/** Optimization SDK environment slug — reuses the main Contentful environment ID. */
 export function getP13nEnvironmentId(): string {
-  return process.env.CONTENTFUL_P13N_ENVIRONMENT_ID ?? "";
+  return getEnvironment();
 }
 
 /** Whether the Contentful Optimization SDK should be active. */

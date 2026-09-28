@@ -18,17 +18,17 @@ This is a deliberate extension of the existing "ComponentResolver as a central i
 ```bash
 # .env
 ENABLE_CONTENTFUL_P13N=true
-CONTENTFUL_P13N_CLIENT_ID=your-org-id
-CONTENTFUL_P13N_ENVIRONMENT_ID=your-data-bucket-slug
+CONTENTFUL_SPACE_ID=your-space-id
+CONTENTFUL_ENVIRONMENT_ID=your-environment-id
 ```
 
-| Variable                         | Description                                                                                                                            |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `ENABLE_CONTENTFUL_P13N`         | Feature flag. Everything below is a no-op unless this is exactly `"true"`.                                                             |
-| `CONTENTFUL_P13N_CLIENT_ID`      | The Optimization SDK's `spaceId` config value. Get it from Organization settings → Optimization → Data sources and metrics → SDK keys. |
-| `CONTENTFUL_P13N_ENVIRONMENT_ID` | The connected data bucket slug (an Optimization-side concept, distinct from the Contentful `master` environment).                      |
+| Variable                    | Description                                                                                   |
+| ---------------------------- | ----------------------------------------------------------------------------------------------- |
+| `ENABLE_CONTENTFUL_P13N`    | Feature flag. Everything below is a no-op unless this is exactly `"true"`.                      |
+| `CONTENTFUL_SPACE_ID`       | The Optimization SDK's `spaceId` config value — the same Contentful space ID used elsewhere.    |
+| `CONTENTFUL_ENVIRONMENT_ID` | The Optimization SDK's environment slug — the same Contentful environment ID used elsewhere.    |
 
-`.claude/skills/setup-content-personalization` provisions the Contentful Personalization app and data bucket via the Management API and writes these three values into `.env` for you. See that skill's `SKILL.md` for prerequisites.
+`getP13nClientId()`/`getP13nEnvironmentId()` (`lib/contentful/env.ts`) now delegate to `getSpaceId()`/`getEnvironment()` — the Optimization SDK reuses the main Contentful space/environment credentials instead of separate ones.
 
 This is a client-only setup: the SDK resolves variants and fires analytics in the browser, after hydration. There is no server-side/edge preflight call, so there's no middleware, cookie handling, or SSR-specific code to maintain — this trades a brief flash of baseline content on first paint for a much smaller integration surface, which is the right tradeoff for a demo seed. If a specific demo needs SSR-personalized first paint, see the [`@contentful/optimization` SSR guide](https://www.contentful.com/developers/docs/personalization/optimization-sdk/) before adding `@contentful/optimization-nextjs`.
 
