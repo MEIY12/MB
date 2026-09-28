@@ -149,7 +149,7 @@ export function ContentHub({
           data-variant="page-hero"
         >
           {editorialThumbnail && (
-            <div className="relative aspect-video w-full max-w-2xl overflow-hidden rounded-lg *:absolute *:inset-0 *:h-full">
+            <div className="relative aspect-video w-full max-w-2xl overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full">
               <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
             </div>
           )}

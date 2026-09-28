@@ -5,6 +5,7 @@
  * embedded-entry routing through `ComponentResolver`.
  */
 "use client";
+import { isMergeTagEntry } from "@contentful/optimization-react-web/api-schemas";
 import { documentToReactComponents } from "@contentful/rich-text-react-renderer";
 import {
   BLOCKS,
@@ -15,6 +16,7 @@ import {
 } from "@contentful/rich-text-types";
 import type { ReactNode } from "react";
 
+import { MergeTag, useIsP13nEnabled } from "@/components/optimization";
 import { ComponentResolver } from "@/components/rendering";
 import { type Slugger, cn, createSlugger } from "@/lib/utils";
 
@@ -73,6 +75,8 @@ interface ContentfulRichTextProps {
  * ```
  */
 export function ContentfulRichText({ document, className }: ContentfulRichTextProps) {
+  const isP13nEnabled = useIsP13nEnabled();
+
   if (!document) {
     return null;
   }
@@ -93,9 +97,20 @@ export function ContentfulRichText({ document, className }: ContentfulRichTextPr
       [BLOCKS.EMBEDDED_ENTRY]: (node: Block | Inline) => {
         return <ComponentResolver data={node.data.target} layoutType="embedded-block" />;
       },
-      // Addresses inline entries and use ComponentResolver to render the content
+      // Inline entries: `nt_mergetag` entries render visitor-specific text via the
+      // Optimization SDK (falling back to `nt_fallback` when disabled/unresolved);
+      // everything else routes through ComponentResolver as usual.
       [INLINES.EMBEDDED_ENTRY]: (node: Block | Inline) => {
-        return <ComponentResolver data={node.data.target} layoutType="inline-block" />;
+        const entry = node.data.target;
+
+        if (isMergeTagEntry(entry)) {
+          if (!isP13nEnabled) {
+            return <>{entry.fields.nt_fallback}</>;
+          }
+          return <MergeTag entry={entry} />;
+        }
+
+        return <ComponentResolver data={entry} layoutType="inline-block" />;
       },
     },
   };

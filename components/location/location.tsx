@@ -225,7 +225,7 @@ export function Location({ fields, address, locale = "en-US", className }: Locat
           </div>
         </div>
         {editorialThumbnail && (
-          <div className="*:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2">
+          <div className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2">
             <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
           </div>
         )}

@@ -93,7 +93,7 @@ function CardThumbnail({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="card-thumbnail"
       className={cn(
-        "relative aspect-2/1 h-full overflow-hidden *:absolute *:inset-0 *:h-full @lg:aspect-auto",
+        "relative aspect-2/1 h-full overflow-hidden **:absolute **:inset-0 **:h-full @lg:aspect-auto",
         className
       )}
       {...props}

@@ -30,6 +30,7 @@ export {
   DYNAMIC_CONTENT_TYPE_MAP,
   ITEMS_PER_PAGE,
 } from "./config";
+export { getP13nClientId, getP13nEnvironmentId, isP13nEnabled } from "./env";
 
 // =============================================================================
 // Queries
@@ -45,6 +46,7 @@ export {
   getListingContent,
   getLocales,
   getMicrocopy,
+  getOptimizationPreviewEntries,
   getPageByPath,
   getRecentEntriesByContentType,
   getSettingsByName,
@@ -54,7 +56,13 @@ export {
   paginateContentful,
   toContentTypeId,
 } from "./queries";
-export type { HumanSitemapEntry, PageByPathResult, SitemapEntry, SitemapSeoData } from "./queries";
+export type {
+  HumanSitemapEntry,
+  OptimizationPreviewEntries,
+  PageByPathResult,
+  SitemapEntry,
+  SitemapSeoData,
+} from "./queries";
 
 // =============================================================================
 // Entry Utilities

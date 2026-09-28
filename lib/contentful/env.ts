@@ -20,6 +20,11 @@ export function getSpaceId(): string {
   return process.env.CONTENTFUL_SPACE_ID ?? "";
 }
 
+/** Contentful organization ID from env (empty string if unset). */
+export function getOrgId(): string {
+  return process.env.CONTENTFUL_ORG_ID ?? "";
+}
+
 /** Environment ID (usually `master`). */
 export function getEnvironment(): string {
   return process.env.CONTENTFUL_ENVIRONMENT_ID ?? "master";
@@ -33,6 +38,25 @@ export function getDeliveryToken(): string {
 /** CPA token for draft content. */
 export function getPreviewToken(): string {
   return process.env.CONTENTFUL_PREVIEW_API_TOKEN ?? "";
+}
+
+/** Optimization SDK space identifier (Organization settings → Optimization → SDK keys → Client ID). */
+export function getP13nClientId(): string {
+  return process.env.CONTENTFUL_P13N_CLIENT_ID ?? "";
+}
+
+/** Optimization SDK environment slug (aka data bucket). */
+export function getP13nEnvironmentId(): string {
+  return process.env.CONTENTFUL_P13N_ENVIRONMENT_ID ?? "";
+}
+
+/** Whether the Contentful Optimization SDK should be active. */
+export function isP13nEnabled(): boolean {
+  return (
+    process.env.ENABLE_CONTENTFUL_P13N === "true" &&
+    getP13nClientId() !== "" &&
+    getP13nEnvironmentId() !== ""
+  );
 }
 
 /**

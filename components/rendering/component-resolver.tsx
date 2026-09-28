@@ -11,6 +11,7 @@ import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 import { Debug } from "@/components/debug";
 import { ComponentErrorFallback, ErrorBoundary } from "@/components/error-boundary";
+import { OptimizedEntryWrapper } from "@/components/optimization";
 import { useDraftMode } from "@/components/preview";
 
 import { type LayoutType, resolveComponent } from "./component-registry";
@@ -80,9 +81,9 @@ export function ComponentResolver({
 
   return (
     <ErrorBoundary fallback={<ComponentErrorFallback />}>
-      {/* Dynamic component from registry - ESLint rule doesn't apply to registry patterns */}
-      {/* eslint-disable-next-line react-hooks/static-components -- registry lookup */}
-      <Component {...liveData} {...extraProps} />
+      <OptimizedEntryWrapper data={liveData} as={layoutType === "inline-block" ? "span" : "div"}>
+        {(resolvedEntry) => <Component {...resolvedEntry} {...extraProps} />}
+      </OptimizedEntryWrapper>
     </ErrorBoundary>
   );
 }

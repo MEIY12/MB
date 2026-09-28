@@ -10,8 +10,17 @@
 import { draftMode } from "next/headers";
 
 import { GlobalSettingsProvider } from "@/components/global-settings";
+import { OptimizationProvider } from "@/components/optimization";
 import { LivePreviewProvider, PreviewBar } from "@/components/preview";
-import { DEFAULT_SETTINGS_NAME, getMicrocopy, getSettingsByName } from "@/lib/contentful";
+import {
+  DEFAULT_SETTINGS_NAME,
+  getMicrocopy,
+  getOptimizationPreviewEntries,
+  getP13nClientId,
+  getP13nEnvironmentId,
+  getSettingsByName,
+  isP13nEnabled,
+} from "@/lib/contentful";
 import type { TypeGlobalSettings, TypeMicrocopy } from "@/types/contentful";
 
 // =============================================================================
@@ -49,10 +58,15 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   // 2. Check if we're in preview mode
   const { isEnabled } = await draftMode();
 
-  // 3. Fetch settings and microcopy in parallel
-  const [settings, microcopy] = await Promise.all([
+  // 3. Fetch settings, microcopy, and (draft-mode only) preview panel entries in parallel
+  const p13nEnabled = isP13nEnabled();
+  const showPreviewPanel = p13nEnabled && isEnabled;
+  const [settings, microcopy, previewEntries] = await Promise.all([
     getSettingsByName(DEFAULT_SETTINGS_NAME, locale, isEnabled),
     getMicrocopy(locale, isEnabled),
+    // Preview panel is draft-mode only (see components/optimization/preview-panel.tsx)
+    // — skip the fetch entirely for published-mode page loads.
+    showPreviewPanel ? getOptimizationPreviewEntries(isEnabled) : Promise.resolve(null),
   ]);
 
   // 4. Cast settings to the proper type for access
@@ -60,14 +74,23 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
 
   // 5. Render provider tree
   return (
-    <LivePreviewProvider locale={locale} isEnabled={isEnabled}>
-      <GlobalSettingsProvider
-        settings={typedSettings}
-        microcopy={microcopy as TypeMicrocopy<undefined, string>[]}
-      >
-        {isEnabled && <PreviewBar />}
-        {children}
-      </GlobalSettingsProvider>
-    </LivePreviewProvider>
+    <OptimizationProvider
+      locale={locale}
+      isEnabled={p13nEnabled}
+      spaceId={getP13nClientId()}
+      environmentId={getP13nEnvironmentId()}
+      showPreviewPanel={showPreviewPanel}
+      previewEntries={previewEntries}
+    >
+      <LivePreviewProvider locale={locale} isEnabled={isEnabled}>
+        <GlobalSettingsProvider
+          settings={typedSettings}
+          microcopy={microcopy as TypeMicrocopy<undefined, string>[]}
+        >
+          {isEnabled && <PreviewBar />}
+          {children}
+        </GlobalSettingsProvider>
+      </LivePreviewProvider>
+    </OptimizationProvider>
   );
 }

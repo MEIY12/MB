@@ -13,6 +13,7 @@ import type { TypeEventSkeleton } from "./TypeEvent";
 import type { TypeLinkSkeleton } from "./TypeLink";
 import type { TypeLocationSkeleton } from "./TypeLocation";
 import type { TypeMediaWrapperSkeleton } from "./TypeMediaWrapper";
+import type { TypeNt_experienceSkeleton } from "./TypeNt_experience";
 import type { TypePersonSkeleton } from "./TypePerson";
 import type { TypeSupportArticleSkeleton } from "./TypeSupportArticle";
 import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
@@ -36,6 +37,7 @@ export interface TypeCallToActionFields {
       | TypeUniquePageSkeleton
     >
   >;
+  nt_experiences?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeNt_experienceSkeleton>>;
 }
 
 export type TypeCallToActionSkeleton = EntrySkeletonType<TypeCallToActionFields, "callToAction">;

@@ -45,6 +45,9 @@
  * 9. AUTHOR CONTENT
  *    - getBlogPostsByAuthor()            Fetch blog posts by author ID
  *
+ * 10. OPTIMIZATION PREVIEW PANEL
+ *    - getOptimizationPreviewEntries()   Fetch nt_audience/nt_experience entries for the preview panel
+ *
  * =============================================================================
  * INCLUDE DEPTH GUIDE
  * =============================================================================
@@ -64,6 +67,7 @@
  */
 // @TODO: Fix import to @contentful/live-preview when bug is fixed.
 import { splitEncoding } from "@contentful/content-source-maps";
+import type { EntryCollection, EntrySkeletonType } from "contentful";
 import { cache } from "react";
 
 import { getClient } from "./client";
@@ -1257,6 +1261,60 @@ export const getHumanSitemapEntries = cache(
         `fetch human sitemap entries for locale "${locale}"`,
         []
       );
+    }
+  }
+);
+
+// =============================================================================
+// Optimization Preview Panel
+// =============================================================================
+
+/** `nt_audience` + `nt_experience` entry collections for the Optimization preview panel. */
+export type OptimizationPreviewEntries = {
+  audiences: EntryCollection<EntrySkeletonType>;
+  experiences: EntryCollection<EntrySkeletonType>;
+};
+
+/**
+ * Fetches `nt_audience` and `nt_experience` entries for the Contentful Optimization
+ * SDK's preview panel (`components/optimization/preview-panel.tsx`).
+ *
+ * Returns the raw `EntryCollection` for each (not just `.items`) so the SDK's
+ * `includes.Entry` can resolve linked variant entries for display names — see
+ * `docs/patterns/optimization.md`. The SDK's response objects have `sys` fields
+ * with a `null` prototype (not `Object.prototype`), which Next.js refuses to
+ * pass from a Server Component to a Client Component ("Only plain objects can
+ * be passed..."), so each collection is round-tripped through `JSON` to produce
+ * genuinely plain objects before returning — safe here since Contentful field
+ * values are already JSON-serializable (dates are plain ISO strings in this
+ * SDK version, per its migration notes).
+ *
+ * @param preview - Whether to use preview API for draft content
+ *
+ * @example
+ * ```ts
+ * const { audiences, experiences } = await getOptimizationPreviewEntries(true);
+ * ```
+ */
+export const getOptimizationPreviewEntries = cache(
+  async (preview: boolean = false): Promise<OptimizationPreviewEntries> => {
+    try {
+      const client = getClient(preview);
+
+      const [audiences, experiences] = await Promise.all([
+        client.getEntries({ content_type: "nt_audience", limit: 1000 }),
+        client.getEntries({ content_type: "nt_experience", include: 2, limit: 1000 }),
+      ]);
+
+      return {
+        audiences: JSON.parse(JSON.stringify(audiences)),
+        experiences: JSON.parse(JSON.stringify(experiences)),
+      };
+    } catch (error) {
+      return handleQueryError(error, preview, "fetch optimization preview panel entries", {
+        audiences: { items: [], limit: 1000, skip: 0, total: 0 },
+        experiences: { items: [], limit: 1000, skip: 0, total: 0 },
+      });
     }
   }
 );

@@ -14,6 +14,7 @@ import type { TypeEventSkeleton } from "./TypeEvent";
 import type { TypeLinkSkeleton } from "./TypeLink";
 import type { TypeLocationSkeleton } from "./TypeLocation";
 import type { TypeMediaWrapperSkeleton } from "./TypeMediaWrapper";
+import type { TypeNt_experienceSkeleton } from "./TypeNt_experience";
 import type { TypeOrganizationSkeleton } from "./TypeOrganization";
 import type { TypePersonSkeleton } from "./TypePerson";
 import type { TypeQuoteSkeleton } from "./TypeQuote";
@@ -47,6 +48,7 @@ export interface TypeCuratedCollectionFields {
   layout: EntryFieldTypes.Symbol<
     "Alternating Stack" | "Analogous" | "Carousel" | "Default" | "Stack"
   >;
+  nt_experiences?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeNt_experienceSkeleton>>;
 }
 
 export type TypeCuratedCollectionSkeleton = EntrySkeletonType<

@@ -50,6 +50,7 @@ Common patterns and utilities used throughout the codebase.
 | [Locales and Routing](./patterns/locales-and-routing.md) | Internationalization and URL structure              |
 | [Utilities](./patterns/utilities.md)                     | Helper functions for styling, dates, URLs, and more |
 | [Styling](./patterns/styling.md)                         | Design tokens and CSS Modules customization         |
+| [Optimization](./patterns/optimization.md)               | Personalization + analytics via ComponentResolver   |
 
 ## Recommended Reading Order
 
@@ -112,6 +113,7 @@ Here's a quick reference to the most important files in the codebase:
 | `components/rendering/layout-registry.ts`     | Maps layout names to layout components  |
 | `components/rendering/layout-resolver.tsx`    | Renders collections in layouts          |
 | `components/global-settings/`                 | Global settings and microcopy providers |
+| `components/optimization/`                    | Personalization + analytics providers   |
 
 ### Routing and Preview
 

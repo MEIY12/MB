@@ -45,7 +45,7 @@ export function BlogPostHero(props: BlogPostHeroProps) {
       data-variant="hero"
     >
       {editorialThumbnail && (
-        <div className="relative aspect-video overflow-hidden rounded-lg *:absolute *:inset-0 *:h-full">
+        <div className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full">
           <ComponentResolver data={editorialThumbnail} />
         </div>
       )}

@@ -90,7 +90,7 @@ export function UniquePage({ fields, dynamicCollectionData, className }: UniqueP
           </div>
 
           {editorialThumbnail && (
-            <div className="absolute inset-0 z-0 h-full w-full *:h-full" aria-hidden>
+            <div className="absolute inset-0 z-0 h-full w-full **:h-full" aria-hidden>
               <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
             </div>
           )}

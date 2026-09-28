@@ -30,6 +30,8 @@
   "dependencies": {
     "@contentful/content-source-maps": "^0.12.2",
     "@contentful/live-preview": "4.10.20",
+    "@contentful/optimization-react-web": "^2.0.1",
+    "@contentful/optimization-web-preview-panel": "^2.0.1",
     "@contentful/rich-text-plain-text-renderer": "^17.2.1",
     "@contentful/rich-text-react-renderer": "^16.2.1",
     "@contentful/rich-text-types": "^17.2.7",

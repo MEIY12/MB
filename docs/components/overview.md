@@ -348,18 +348,19 @@ return (
 
 If you need to add behavior to all components (analytics, feature flags, A/B testing), the ComponentResolver is the place to do it. This is a key architectural pattern - by routing all content through one point, you get a single place to add application-wide behavior.
 
-For example, if you wanted to add view tracking:
+This isn't hypothetical — it's exactly how personalization and analytics are wired in via `OptimizedEntryWrapper`, which every resolved entry passes through:
 
-```typescript
-export function ComponentResolver({ data, layoutType }) {
-  const liveData = useContentfulLiveUpdates(data);
-
-  // Track component views (hypothetical)
-  useViewTracking(liveData.sys.id, contentType);
-
-  // ... rest of the logic
-}
+```tsx
+return (
+  <ErrorBoundary fallback={<ComponentErrorFallback />}>
+    <OptimizedEntryWrapper data={liveData} as={layoutType === "inline-block" ? "span" : "div"}>
+      {(resolvedEntry) => <Component {...resolvedEntry} {...extraProps} />}
+    </OptimizedEntryWrapper>
+  </ErrorBoundary>
+);
 ```
+
+Because it lives here rather than per-content-type, any component you register through the normal config flow gets analytics tracking and personalization for free — no extra step. See [Optimization](../patterns/optimization.md) for the full picture.
 
 ## Common Pitfalls
 
@@ -485,3 +486,4 @@ You can also use these attributes for debugging styles:
 - [Adding Components](./adding-components.md) - Step-by-step guide to creating new components
 - [Layout System](./layouts.md) - Learn how to arrange collections with LayoutResolver
 - [Queries](../contentful/queries.md) - Learn how components get their data
+- [Optimization](../patterns/optimization.md) - Personalization + analytics wired into ComponentResolver

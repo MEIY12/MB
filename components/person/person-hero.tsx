@@ -47,7 +47,7 @@ export function PersonHero(props: PersonHeroProps) {
       data-variant="hero"
     >
       {avatar && (
-        <div className="relative aspect-video overflow-hidden rounded-lg *:absolute *:inset-0 *:h-full">
+        <div className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full">
           <ComponentResolver data={avatar} layoutType="avatar" />
         </div>
       )}
