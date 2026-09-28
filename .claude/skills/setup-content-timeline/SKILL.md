@@ -19,6 +19,10 @@ Runs `.claude/skills/setup-content-timeline/setup-content-timeline.ts`, which:
 
 Safe to re-run any time — re-enabling an already-enabled Timeline is a no-op PUT with the same payload.
 
+## Known gotcha: fresh environments
+
+On a just-created space/environment (e.g. immediately after `create-space`), the CMA can 404 on `GET .../ui_config` with `"UIConfig does not exist"` — the resource is created lazily and isn't there yet. The script retries this fetch up to 5 times with a 5s delay before giving up. If it still fails after retries, wait a bit longer and re-run the script standalone; no need to redo anything else.
+
 ## Prerequisites
 
 `.env` must have:

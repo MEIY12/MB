@@ -62,10 +62,38 @@ type UIConfigSys = { version: number };
 // typed loosely here rather than pulled from `contentful-management`'s UIConfigProps.
 type UIConfig = { sys: UIConfigSys } & Record<string, unknown>;
 
+const UI_CONFIG_READY_RETRIES = 5;
+const UI_CONFIG_READY_RETRY_DELAY_MS = 5000;
+
+/**
+ * On a just-created environment, UIConfig doesn't exist yet — the CMA 404s
+ * with "UIConfig does not exist" until something (another API call, or a
+ * visit to the space in the web app) lazily creates it. Retry with a fixed
+ * delay rather than failing immediately, since this settles within ~30s in
+ * practice (e.g. by the time create-space's other setup steps finish).
+ */
+async function fetchUiConfigWhenReady(): Promise<UIConfig> {
+  for (let attempt = 1; attempt <= UI_CONFIG_READY_RETRIES; attempt++) {
+    try {
+      return await cma<UIConfig>(UI_CONFIG_PATH);
+    } catch (error) {
+      const isNotFound = (error as Error).message.includes("UIConfig does not exist");
+      if (!isNotFound || attempt === UI_CONFIG_READY_RETRIES) {
+        throw error;
+      }
+      console.log(
+        `… UIConfig not ready yet on a fresh environment, retrying (${attempt}/${UI_CONFIG_READY_RETRIES})`
+      );
+      await new Promise((r) => setTimeout(r, UI_CONFIG_READY_RETRY_DELAY_MS));
+    }
+  }
+  throw new Error("unreachable");
+}
+
 async function main() {
   // 1. Fetch the current UI Config — the PUT below must round-trip every
   // existing field (homeViews, entryListViews, etc.) or Contentful will drop them.
-  const uiConfig = await cma<UIConfig>(UI_CONFIG_PATH);
+  const uiConfig = await fetchUiConfigWhenReady();
 
   // 2. Merge in the timeline field and PUT it back, versioned via the sys header
   // (same pattern the CMA uses for every other space-level config resource).

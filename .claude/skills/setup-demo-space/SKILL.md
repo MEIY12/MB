@@ -40,6 +40,8 @@ Then, in the same up-front round — ask all of the below together (e.g. via `As
 
 Run each step with `Bash`, exactly as a user would run it manually. If a step fails, keep going with the remaining independent steps (steps 3's four scripts don't depend on each other) rather than aborting the whole run, but report the failure clearly.
 
+`setup-content-timeline` already retries internally if it hits a fresh-environment race (see its SKILL.md), but on a newly created space that race can still occasionally outlast those retries. If it fails right after a fresh `create-space`, retry it once more standalone before reporting it as failed.
+
 ## At the end
 
 Report a summary of what succeeded, failed, or was skipped (e.g. personalization skipped by choice, or content-model-only chosen so no entries were imported). Remind the user to restart `bun run dev` if it was already running, since `.env` changes aren't hot-reloaded.
