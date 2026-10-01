@@ -7,6 +7,11 @@
  * `OptimizationRoot` ancestor, so this component checks `useIsP13nEnabled()`
  * first and falls back to rendering `children(data)` directly — a no-op pass
  * through to the original entry — when the SDK isn't mounted.
+ *
+ * `liveUpdates` is tied to draft mode: `<OptimizedEntry>` caches its resolved
+ * entry by `sys.id` once `liveUpdates` is falsy, so without this, Live
+ * Preview's field patches (same entry id, new field values) would be
+ * silently dropped after the first resolution.
  */
 
 "use client";
@@ -15,6 +20,7 @@ import { OptimizedEntry } from "@contentful/optimization-react-web";
 import type { ReactNode } from "react";
 
 import type { ContentfulEntry } from "@/components/rendering";
+import { useDraftMode } from "@/components/preview";
 
 import { useIsP13nEnabled } from "./optimization-provider";
 
@@ -45,13 +51,14 @@ type OptimizedEntryWrapperProps = {
  */
 export function OptimizedEntryWrapper({ data, children, as }: OptimizedEntryWrapperProps) {
   const isP13nEnabled = useIsP13nEnabled();
+  const isDraftMode = useDraftMode();
 
   if (!isP13nEnabled) {
     return children(data);
   }
 
   return (
-    <OptimizedEntry baselineEntry={data} as={as}>
+    <OptimizedEntry baselineEntry={data} as={as} liveUpdates={isDraftMode}>
       {(resolvedEntry) => children(resolvedEntry as ContentfulEntry)}
     </OptimizedEntry>
   );

@@ -98,7 +98,12 @@ export function OptimizationProvider({
   }
 
   return (
-    <OptimizationRoot spaceId={spaceId} environment={environmentId} locale={locale}>
+    <OptimizationRoot
+      spaceId={spaceId}
+      environment={environmentId}
+      locale={locale}
+      defaults={{ consent: true }}
+    >
       <NextAppAutoPageTracker />
       <P13nEnabledContext.Provider value={true}>
         {showPreviewPanel && previewEntries && (
