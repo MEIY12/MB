@@ -113,6 +113,8 @@ export async function generateMetadata({ params }) {
 }
 ```
 
+**Note:** `app/[locale]/(site)/[[...slug]]/page.tsx` itself is the one sanctioned exception to the "use `ContentSlugPage`" rule below — it serves two content types (`uniquePage`, `contentHub`) and handles `contentHub`'s dynamic-collection hydration, which `ContentSlugPage` doesn't support. Don't "fix" it into using `ContentSlugPage`.
+
 ### URL building
 
 Never manually construct URLs. Use utilities:
@@ -228,6 +230,14 @@ const blogPostConfig: ContentTypeRenderConfig<TypeBlogPostSkeleton> = {
 
 export default blogPostConfig;
 ```
+
+### Collection layouts
+
+`ComponentResolver` (above) renders one entry. A second, separate registry — `LayoutResolver` / `components/rendering/layout-registry.ts` — renders a _collection_ of entries (curatedCollection, basicCollection, contentHub, etc.) as a grid, carousel, accordion, or tabs.
+
+- `CollectionLayoutType` (`"Default" | "Grid" | "Carousel" | "Accordion" | "Tabs"`) is a **different type** from the per-entry `LayoutType` (`page`/`generic`/`card`/`hero`/`editorial`/specialty) used above — don't conflate them.
+- The `CollectionLayoutType` string keys in `layoutRegistry` must match the Contentful dropdown field's option values **exactly**. There's no compile-time link between the CMS field and this registry — a mismatched or renamed dropdown option fails silently (falls through to the default case in `resolveItemLayoutType`) rather than a build error.
+- `resolveItemLayoutType(layout, itemCount, { isCurated })` maps a collection layout to the per-entry `LayoutType` its items should render with (e.g. `Carousel` → `editorial`, `Accordion` → `accordion`). See the resolution table in `layout-registry.ts`'s JSDoc for the full mapping.
 
 ### Styling
 

@@ -67,7 +67,7 @@
  */
 // @TODO: Fix import to @contentful/live-preview when bug is fixed.
 import { splitEncoding } from "@contentful/content-source-maps";
-import type { EntryCollection, EntrySkeletonType } from "contentful";
+import type { ContentfulClientApi, EntryCollection, EntrySkeletonType } from "contentful";
 import { cache } from "react";
 
 import { getClient } from "./client";
@@ -1063,6 +1063,49 @@ export type HumanSitemapEntry = {
  * // Returns entries organized for hierarchical display
  * ```
  */
+/** Fields every human-sitemap-eligible content type has, regardless of title shape. */
+type SitemapEligibleFields = {
+  slug?: string;
+  seoMetadata?: { fields?: { sitemap?: boolean } };
+};
+
+/**
+ * Fetches one content type's sitemap-eligible entries (`seoMetadata.sitemap === true`)
+ * and maps each to a `HumanSitemapEntry` via `toEntry`. Shared by every branch of
+ * `getHumanSitemapEntries` — only the `select`/`include` shape and title extraction
+ * differ per content type.
+ */
+async function fetchHumanSitemapBatch<TFields extends SitemapEligibleFields>(
+  client: ContentfulClientApi<"WITHOUT_UNRESOLVABLE_LINKS">,
+  contentType: string,
+  locale: string,
+  include: number,
+  select: string[],
+  toEntry: (fields: TFields, entry: ContentfulEntry) => HumanSitemapEntry | null
+): Promise<HumanSitemapEntry[]> {
+  return paginateContentful(async (limit, skip) => {
+    const entries = await client.getEntries({
+      content_type: contentType,
+      locale,
+      // The SDK narrows `include`/`select` to literal unions per-call; these vary
+      // by content type here, so we accept the loose params and cast once.
+      include: include as 1 | 2 | 10,
+      limit,
+      skip,
+      select: select as ["fields.slug"],
+    });
+
+    const batch: HumanSitemapEntry[] = [];
+    for (const entry of entries.items) {
+      const fields = entry.fields as TFields;
+      if (fields.seoMetadata?.fields?.sitemap !== true) continue;
+      const result = toEntry(fields, entry as ContentfulEntry);
+      if (result) batch.push(result);
+    }
+    return batch;
+  });
+}
+
 export const getHumanSitemapEntries = cache(
   async (
     locale: string = DEFAULT_LOCALE,
@@ -1072,210 +1115,102 @@ export const getHumanSitemapEntries = cache(
       const client = getClient(preview);
       const results: HumanSitemapEntry[] = [];
 
-      // Fetch pages (uniquePage and contentHub) with parent chain
+      // Pages (uniquePage, contentHub) — parent chain determines path + hierarchy
       for (const contentType of ["uniquePage", "contentHub"] as const) {
-        const pageEntries = await paginateContentful(async (limit, skip) => {
-          const entries = await client.getEntries({
-            content_type: contentType,
+        type PageFields = SitemapEligibleFields & { title?: string; parent?: ContentfulEntry };
+
+        results.push(
+          ...(await fetchHumanSitemapBatch<PageFields>(
+            client,
+            contentType,
             locale,
-            include: 10, // Deep include for parent chain + seoMetadata
-            limit,
-            skip,
-            select: ["fields.slug", "fields.title", "fields.parent", "fields.seoMetadata"],
-          });
-
-          const batch: HumanSitemapEntry[] = [];
-
-          for (const entry of entries.items) {
-            const fields = entry.fields as {
-              slug?: string;
-              title?: string;
-              parent?: ContentfulEntry;
-              seoMetadata?: {
-                fields?: {
-                  sitemap?: boolean;
-                };
-              };
-            };
-
-            if (fields.seoMetadata?.fields?.sitemap !== true) {
-              continue;
-            }
-
-            if (fields.slug && fields.title) {
-              const path = buildPathFromParentChain(entry as ContentfulEntry);
-              let parentPath: string | null = null;
-              if (fields.parent) {
-                parentPath = buildPathFromParentChain(fields.parent as ContentfulEntry);
-              }
-
-              batch.push({
+            10, // Deep include for parent chain + seoMetadata
+            ["fields.slug", "fields.title", "fields.parent", "fields.seoMetadata"],
+            (fields, entry) => {
+              if (!fields.slug || !fields.title) return null;
+              return {
                 locale,
                 title: fields.title,
-                path,
+                path: buildPathFromParentChain(entry),
                 contentType,
-                parentPath,
-              });
+                parentPath: fields.parent ? buildPathFromParentChain(fields.parent) : null,
+              };
             }
-          }
-
-          return batch;
-        });
-
-        results.push(...pageEntries);
+          ))
+        );
       }
 
-      // Fetch dynamic content types with title field (blogPost, caseStudy, etc.)
+      // Dynamic content types with a standard `title` field (blogPost, caseStudy, etc.)
       for (const contentType of HUMAN_SITEMAP_TITLE_CONTENT_TYPES) {
         const prefix = CONTENT_TYPES[contentType]?.prefix || "";
+        type TitleFields = SitemapEligibleFields & { title?: string };
 
-        const titleEntries = await paginateContentful(async (limit, skip) => {
-          const entries = await client.getEntries({
-            content_type: contentType,
+        results.push(
+          ...(await fetchHumanSitemapBatch<TitleFields>(
+            client,
+            contentType,
             locale,
-            include: 2, // Include seoMetadata
-            limit,
-            skip,
-            select: ["fields.slug", "fields.title", "fields.seoMetadata"],
-          });
-
-          const batch: HumanSitemapEntry[] = [];
-
-          for (const entry of entries.items) {
-            const fields = entry.fields as {
-              slug?: string;
-              title?: string;
-              seoMetadata?: {
-                fields?: {
-                  sitemap?: boolean;
-                };
-              };
-            };
-
-            if (fields.seoMetadata?.fields?.sitemap !== true) {
-              continue;
-            }
-
-            if (fields.slug) {
-              const path = `${prefix}/${fields.slug}`.replace(/^\//, "");
-
-              batch.push({
+            2, // Include seoMetadata
+            ["fields.slug", "fields.title", "fields.seoMetadata"],
+            (fields) => {
+              if (!fields.slug) return null;
+              return {
                 locale,
                 title: fields.title || fields.slug,
-                path,
+                path: `${prefix}/${fields.slug}`.replace(/^\//, ""),
                 contentType,
                 parentPath: null,
-              });
-            }
-          }
-
-          return batch;
-        });
-
-        results.push(...titleEntries);
-      }
-
-      // location and person use non-standard title fields — kept separate from HUMAN_SITEMAP_TITLE_CONTENT_TYPES
-      // Fetch location entries separately (uses locationName instead of title)
-      {
-        const prefix = CONTENT_TYPES.location?.prefix || "";
-
-        const locationEntries = await paginateContentful(async (limit, skip) => {
-          const entries = await client.getEntries({
-            content_type: "location",
-            locale,
-            include: 2, // Include seoMetadata
-            limit,
-            skip,
-            select: ["fields.slug", "fields.locationName", "fields.seoMetadata"],
-          });
-
-          const batch: HumanSitemapEntry[] = [];
-
-          for (const entry of entries.items) {
-            const fields = entry.fields as {
-              slug?: string;
-              locationName?: string;
-              seoMetadata?: {
-                fields?: {
-                  sitemap?: boolean;
-                };
               };
-            };
-
-            if (fields.seoMetadata?.fields?.sitemap !== true) {
-              continue;
             }
-
-            if (fields.slug) {
-              const path = `${prefix}/${fields.slug}`.replace(/^\//, "");
-
-              batch.push({
-                locale,
-                title: fields.locationName || fields.slug,
-                path,
-                contentType: "location",
-                parentPath: null,
-              });
-            }
-          }
-
-          return batch;
-        });
-
-        results.push(...locationEntries);
+          ))
+        );
       }
 
-      // Fetch person entries separately (uses firstName/lastName instead of title)
-      {
-        const prefix = CONTENT_TYPES.person?.prefix || "";
-
-        const personEntries = await paginateContentful(async (limit, skip) => {
-          const entries = await client.getEntries({
-            content_type: "person",
-            locale,
-            include: 2, // Include seoMetadata
-            limit,
-            skip,
-            select: ["fields.slug", "fields.firstName", "fields.lastName", "fields.seoMetadata"],
-          });
-
-          const batch: HumanSitemapEntry[] = [];
-
-          for (const entry of entries.items) {
-            const fields = entry.fields as {
-              slug?: string;
-              firstName?: string;
-              lastName?: string;
-              seoMetadata?: {
-                fields?: {
-                  sitemap?: boolean;
-                };
-              };
+      // location and person use non-standard title fields — handled separately from
+      // HUMAN_SITEMAP_TITLE_CONTENT_TYPES, but still through the shared batch helper
+      type LocationFields = SitemapEligibleFields & { locationName?: string };
+      const locationPrefix = CONTENT_TYPES.location?.prefix || "";
+      results.push(
+        ...(await fetchHumanSitemapBatch<LocationFields>(
+          client,
+          "location",
+          locale,
+          2,
+          ["fields.slug", "fields.locationName", "fields.seoMetadata"],
+          (fields) => {
+            if (!fields.slug) return null;
+            return {
+              locale,
+              title: fields.locationName || fields.slug,
+              path: `${locationPrefix}/${fields.slug}`.replace(/^\//, ""),
+              contentType: "location",
+              parentPath: null,
             };
-
-            if (fields.seoMetadata?.fields?.sitemap !== true) {
-              continue;
-            }
-
-            if (fields.slug && fields.firstName && fields.lastName) {
-              const path = `${prefix}/${fields.slug}`.replace(/^\//, "");
-
-              batch.push({
-                locale,
-                title: `${fields.firstName} ${fields.lastName}`,
-                path,
-                contentType: "person",
-                parentPath: null,
-              });
-            }
           }
+        ))
+      );
 
-          return batch;
-        });
-
-        results.push(...personEntries);
-      }
+      type PersonFields = SitemapEligibleFields & { firstName?: string; lastName?: string };
+      const personPrefix = CONTENT_TYPES.person?.prefix || "";
+      results.push(
+        ...(await fetchHumanSitemapBatch<PersonFields>(
+          client,
+          "person",
+          locale,
+          2,
+          ["fields.slug", "fields.firstName", "fields.lastName", "fields.seoMetadata"],
+          (fields) => {
+            if (!fields.slug || !fields.firstName || !fields.lastName) return null;
+            return {
+              locale,
+              title: `${fields.firstName} ${fields.lastName}`,
+              path: `${personPrefix}/${fields.slug}`.replace(/^\//, ""),
+              contentType: "person",
+              parentPath: null,
+            };
+          }
+        ))
+      );
 
       return results;
     } catch (error) {
