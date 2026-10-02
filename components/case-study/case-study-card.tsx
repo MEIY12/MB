@@ -8,6 +8,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { Card, CardFooter, CardHeader, CardThumbnail, CardTitle } from "@/components/ui/card";
@@ -34,7 +35,9 @@ type CaseStudyCardProps = WithClassName<TypedEntry<TypeCaseStudySkeleton>>;
  * ```
  */
 export function CaseStudyCard(props: CaseStudyCardProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, customer } = fields;
   const { getByKey } = useMicrocopy();
 
@@ -49,7 +52,7 @@ export function CaseStudyCard(props: CaseStudyCardProps) {
         data-variant="card"
       >
         {editorialThumbnail && (
-          <CardThumbnail className="rounded-lg">
+          <CardThumbnail className="rounded-lg" {...getProps("editorialThumbnail")}>
             {firstCustomer && (
               <div className="absolute top-0 left-0 z-10 max-w-1/3 p-4">
                 <ComponentResolver
@@ -63,7 +66,7 @@ export function CaseStudyCard(props: CaseStudyCardProps) {
           </CardThumbnail>
         )}
         <CardHeader className="p-0">
-          <CardTitle>{title}</CardTitle>
+          <CardTitle {...getProps("title")}>{title}</CardTitle>
         </CardHeader>
         <CardFooter className="mt-auto p-0">
           <Button variant="default" size="responsive" asChild>

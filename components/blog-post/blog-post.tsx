@@ -5,6 +5,7 @@
  * Used automatically by ComponentResolver for "blogPost" content type.
  */
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import {
   CollectionItem,
   ComponentResolver,
@@ -34,7 +35,9 @@ type BlogPostProps = WithClassName<TypedEntry<TypeBlogPostSkeleton>> & {
  * Renders a full blog post page: hero, sidebar attribution, body richtext, and related posts.
  */
 export function BlogPost(props: BlogPostProps) {
-  const { fields, relatedContent, className } = props;
+  const { sys, fields, relatedContent, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, publishDate, author, body } = fields;
   const { getByKey } = useMicrocopy();
 
@@ -49,7 +52,12 @@ export function BlogPost(props: BlogPostProps) {
         <div className="relative container grid gap-8 py-12 md:grid-cols-2 md:py-24">
           <div className="flex flex-col justify-center">
             <Breadcrumb items={[{ label: blogLabel, href: CONTENT_TYPES.blogPost.prefix }]} />
-            <h1 className="mb-6 text-4xl leading-tight font-bold md:text-5xl">{title}</h1>
+            <h1
+              className="mb-6 text-4xl leading-tight font-bold md:text-5xl"
+              {...getProps("title")}
+            >
+              {title}
+            </h1>
             {publishDate && (
               <p className="text-muted-foreground text-sm">
                 {getByKey("blog.publishedLabel", "Published on")} {formatPublishDate(publishDate)}
@@ -58,7 +66,10 @@ export function BlogPost(props: BlogPostProps) {
           </div>
         </div>
         {editorialThumbnail && (
-          <div className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2">
+          <div
+            className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2"
+            {...getProps("editorialThumbnail")}
+          >
             <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
           </div>
         )}
@@ -96,7 +107,7 @@ export function BlogPost(props: BlogPostProps) {
           )}
           <SectionNav headings={headings} />
         </aside>
-        <ContentfulRichText document={body} className="readingMeasure" />
+        <ContentfulRichText document={body} className="readingMeasure" {...getProps("body")} />
       </section>
       <div className="stack container">
         {hasAuthors && (

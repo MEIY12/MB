@@ -52,7 +52,7 @@ function createHeadingRenderer(Tag: "h1" | "h2" | "h3" | "h4" | "h5" | "h6", slu
 // Types
 // =============================================================================
 
-interface ContentfulRichTextProps {
+interface ContentfulRichTextProps extends React.HTMLAttributes<HTMLDivElement> {
   document: Document | undefined;
   className?: string;
 }
@@ -74,7 +74,7 @@ interface ContentfulRichTextProps {
  * <ContentfulRichText document={blogPost.fields.body} />
  * ```
  */
-export function ContentfulRichText({ document, className }: ContentfulRichTextProps) {
+export function ContentfulRichText({ document, className, ...props }: ContentfulRichTextProps) {
   const isP13nEnabled = useIsP13nEnabled();
 
   if (!document) {
@@ -115,7 +115,8 @@ export function ContentfulRichText({ document, className }: ContentfulRichTextPr
     },
   };
   return (
-    <div className={cn("prose max-w-none", className)}>
+    // `...props` lets callers spread inspector-mode tags (`usePreviewProps`) onto the root.
+    <div className={cn("prose max-w-none", className)} {...props}>
       {documentToReactComponents(document, options)}
     </div>
   );

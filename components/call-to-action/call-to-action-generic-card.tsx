@@ -5,6 +5,7 @@
  */
 import Link from "next/link";
 
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { ContentfulPlainText } from "@/components/rich-text";
 import { Button } from "@/components/ui/button";
@@ -34,7 +35,9 @@ type CallToActionGenericCardProps = WithClassName<TypedEntry<TypeCallToActionSke
  * Renders a CTA as a uniform card tile; click-through link renders as a button.
  */
 export function CallToActionGenericCard(props: CallToActionGenericCardProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { heading, body, editorialThumbnail, link } = fields;
   const firstButton = extractClickThroughButtons(link)[0];
 
@@ -46,14 +49,14 @@ export function CallToActionGenericCard(props: CallToActionGenericCardProps) {
       data-variant="generic"
     >
       {editorialThumbnail && (
-        <CardThumbnail>
+        <CardThumbnail {...getProps("editorialThumbnail")}>
           <ComponentResolver data={editorialThumbnail} />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">
-        <CardTitle>{heading}</CardTitle>
+        <CardTitle {...getProps("heading")}>{heading}</CardTitle>
         {body && (
-          <CardDescription>
+          <CardDescription {...getProps("body")}>
             <ContentfulPlainText document={body} />
           </CardDescription>
         )}

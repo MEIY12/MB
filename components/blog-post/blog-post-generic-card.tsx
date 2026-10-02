@@ -5,6 +5,7 @@
  */
 import type { Entry } from "contentful";
 
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import {
   CardAction,
@@ -32,7 +33,9 @@ type BlogPostGenericCardProps = WithClassName<TypedEntry<TypeBlogPostSkeleton>>;
  * Renders a blog post as a uniform card tile with publish-date supertitle.
  */
 export function BlogPostGenericCard(props: BlogPostGenericCardProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, teaser, publishDate } = fields;
 
   return (
@@ -43,7 +46,7 @@ export function BlogPostGenericCard(props: BlogPostGenericCardProps) {
       data-variant="generic"
     >
       {editorialThumbnail && (
-        <CardThumbnail>
+        <CardThumbnail {...getProps("editorialThumbnail")}>
           <ComponentResolver data={editorialThumbnail} />
         </CardThumbnail>
       )}
@@ -51,8 +54,8 @@ export function BlogPostGenericCard(props: BlogPostGenericCardProps) {
         {publishDate && (
           <CardAction className="text-sm">{formatPublishDate(publishDate)}</CardAction>
         )}
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{teaser}</CardDescription>
+        <CardTitle {...getProps("title")}>{title}</CardTitle>
+        <CardDescription {...getProps("teaser")}>{teaser}</CardDescription>
       </CardHeader>
     </CardLink>
   );

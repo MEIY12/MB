@@ -9,6 +9,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { CONTENT_TYPES, resolveEntryUrl } from "@/lib/contentful";
@@ -38,7 +39,9 @@ type LocationHeroProps = WithClassName<TypedEntry<TypeLocationSkeleton>> & {
  * ```
  */
 export function LocationHero(props: LocationHeroProps) {
-  const { fields, className, address } = props;
+  const { sys, fields, className, address } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { locationName, editorialThumbnail, phone, address: coordinates } = fields;
   const { getByKey } = useMicrocopy();
 
@@ -53,7 +56,10 @@ export function LocationHero(props: LocationHeroProps) {
       data-variant="hero"
     >
       {editorialThumbnail && (
-        <div className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full">
+        <div
+          className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full"
+          {...getProps("editorialThumbnail")}
+        >
           <ComponentResolver data={editorialThumbnail} />
         </div>
       )}
@@ -61,9 +67,15 @@ export function LocationHero(props: LocationHeroProps) {
         <p className="text-muted-foreground mb-2 text-sm font-medium">
           {getByKey("location.breadcrumbLabel", CONTENT_TYPES.location.label)}
         </p>
-        <h3 className="mb-3 text-2xl font-bold">{locationName}</h3>
+        <h3 className="mb-3 text-2xl font-bold" {...getProps("locationName")}>
+          {locationName}
+        </h3>
         {locationStr && <p className="text-muted-foreground mb-1 text-sm">{locationStr}</p>}
-        {phone && <p className="text-muted-foreground mb-6 text-sm">{phone}</p>}
+        {phone && (
+          <p className="text-muted-foreground mb-6 text-sm" {...getProps("phone")}>
+            {phone}
+          </p>
+        )}
         <Button asChild>
           <Link href={resolveEntryUrl(props as Entry)}>
             {getByKey("location.viewLocationLabel", "View Location")}

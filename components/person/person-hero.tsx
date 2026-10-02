@@ -9,6 +9,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { extractPersonDisplayData, resolveEntryUrl } from "@/lib/contentful";
@@ -34,7 +35,9 @@ type PersonHeroProps = WithClassName<TypedEntry<TypePersonSkeleton>>;
  * ```
  */
 export function PersonHero(props: PersonHeroProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { avatar } = fields;
   const { getByKey } = useMicrocopy();
   const { fullName, role, companyName } = extractPersonDisplayData(fields);
@@ -47,7 +50,10 @@ export function PersonHero(props: PersonHeroProps) {
       data-variant="hero"
     >
       {avatar && (
-        <div className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full">
+        <div
+          className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full"
+          {...getProps("avatar")}
+        >
           <ComponentResolver data={avatar} layoutType="avatar" />
         </div>
       )}
@@ -55,7 +61,9 @@ export function PersonHero(props: PersonHeroProps) {
         {profileLine && (
           <p className="text-muted-foreground mb-2 text-sm font-medium">{profileLine}</p>
         )}
-        <h3 className="mb-3 text-2xl font-bold">{fullName}</h3>
+        <h3 className="mb-3 text-2xl font-bold" {...getProps("firstName")}>
+          {fullName}
+        </h3>
         <Button asChild>
           <Link href={resolveEntryUrl(props as Entry)}>
             {getByKey("person.moreInfoLabel", "More Info")}

@@ -6,6 +6,7 @@
  */
 import Link from "next/link";
 
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { ContentfulPlainText } from "@/components/rich-text";
 import { Button } from "@/components/ui/button";
@@ -32,7 +33,13 @@ type CallToActionEmbeddedBlockProps = WithClassName<TypedEntry<TypeCallToActionS
  * <ComponentResolver data={callToActionEntry} layoutType="embedded-block" />
  * ```
  */
-export function CallToActionEmbeddedBlock({ fields, className }: CallToActionEmbeddedBlockProps) {
+export function CallToActionEmbeddedBlock({
+  sys,
+  fields,
+  className,
+}: CallToActionEmbeddedBlockProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { heading, body, editorialThumbnail, link } = fields;
   const firstButton = extractClickThroughButtons(link)[0];
 
@@ -47,16 +54,16 @@ export function CallToActionEmbeddedBlock({ fields, className }: CallToActionEmb
       data-variant="embedded-block"
     >
       {editorialThumbnail && (
-        <CardThumbnail className="rounded-md">
+        <CardThumbnail className="rounded-md" {...getProps("editorialThumbnail")}>
           <ComponentResolver data={editorialThumbnail} />
         </CardThumbnail>
       )}
       <CardContent className={cn("p-0", editorialThumbnail ? "sm:col-span-2" : "sm:col-span-3")}>
         <CardHeader className="p-0">
-          <CardTitle>{heading}</CardTitle>
+          <CardTitle {...getProps("heading")}>{heading}</CardTitle>
         </CardHeader>
         {body && (
-          <CardDescription>
+          <CardDescription {...getProps("body")}>
             <ContentfulPlainText document={body} />
           </CardDescription>
         )}

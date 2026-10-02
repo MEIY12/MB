@@ -10,7 +10,7 @@ Contentful's "Open Preview" button lets editors view draft content before publis
 2. `/api/enable-draft` validates the secret, enables Next.js draft mode, and redirects to the page
 3. The site fetches from the Content Preview API (CPA) and shows draft content
 
-While draft mode is active, editors also get **live updates** (changes appear without refresh) and **inspector mode** (click-to-edit in the preview iframe). Both are powered by the Live Preview SDK and Content Source Maps — see [Inspector mode](#inspector-mode-content-source-maps).
+While draft mode is active, editors also get **live updates** (changes appear without refresh) and **inspector mode** (click-to-edit in the preview iframe). Both are powered by the Live Preview SDK; inspector mode uses manual field tagging — see [Inspector mode](#inspector-mode-manual-tagging).
 
 ## Environment Setup
 
@@ -135,26 +135,51 @@ In Contentful, add a preview URL for each content type. Pick Pattern A or Patter
 - **Other routed types**: Prefix + slug (e.g. `/blog/my-post`)
 - **Embedded types**: `/component/{id}`
 
-## Inspector Mode (Content Source Maps)
+## Inspector Mode (manual tagging)
 
 [Inspector mode](https://www.contentful.com/developers/docs/tutorials/preview/inspector-mode/) lets editors click content in the preview iframe and jump to the matching field in Contentful.
 
-This project uses **Content Source Maps** (automatic tagging) — not manual `useContentfulInspectorMode` wiring on each field. Content Source Maps require a Contentful **Premium** plan.
+> **Temporary workaround.** Content Source Maps (automatic tagging) are **off** because they break personalization, so every click-to-edit field is tagged by hand. Everything manual is marked `REMOVE WHEN SOURCE MAPS RETURN` so it can be deleted in one pass once Contentful supports both together.
 
-### What is already configured
+### How to tag a field
 
-| Piece                       | Location                                                                                                                                                                                                      |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CPA client with source maps | [`lib/contentful/client.ts`](../../lib/contentful/client.ts) — `includeContentSourceMaps: true` when `preview` is true                                                                                        |
-| Live Preview provider       | [`components/preview/live-preview-provider.tsx`](../../components/preview/live-preview-provider.tsx) — `enableInspectorMode` and `enableLiveUpdates` when draft mode is on                                    |
-| Live entry subscriptions    | [`components/rendering/component-resolver.tsx`](../../components/rendering/component-resolver.tsx) — `useContentfulLiveUpdates`                                                                               |
-| Encoding cleanup            | [`lib/contentful/utils.ts`](../../lib/contentful/utils.ts) and [`lib/contentful/queries.ts`](../../lib/contentful/queries.ts) — `splitEncoding()` strips hidden metadata when comparing or displaying strings |
+```tsx
+import { usePreviewProps } from "@/components/preview";
 
-Source maps embed invisible metadata in text fields. Render field values as returned from the preview client (after live updates) so inspector links work. Use `splitEncoding` when you need the clean string — for slug matching, strict comparisons, or non-visual uses.
+export function MyCard({ sys, fields }: MyCardProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
 
-### Supported field types (Contentful)
+  return (
+    <h2 {...getProps("title")}>{fields.title}</h2> // fieldId = the Contentful field ID
+  );
+}
+```
 
-Content Source Maps tag text, rich text, lists of short text, and asset title/description (when used as image `alt`). They do **not** tag URLs, ISO dates, or slug/dropdown widgets. See [Contentful's field support table](https://www.contentful.com/developers/docs/tutorials/preview/inspector-mode/#supported-field-types).
+- Tag the DOM element that renders **text, rich text, and media** fields. Don't tag URLs, slugs, dates, booleans, or dropdowns.
+- `ContentfulRichText` forwards extra props to its root `<div>`, so `<ContentfulRichText document={body} {...getProps("body")} />` works.
+- For `next/image` or a `ComponentResolver` child, tag the wrapping element.
+- **Every new component must do this** until source maps return — see the checklist in [Adding components](../components/adding-components.md).
+
+### What `usePreviewProps` does
+
+[`components/preview/use-preview-props.ts`](../../components/preview/use-preview-props.ts)
+
+| Behavior                                          | Why                                                                                                                                        |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Returns `{}` outside draft mode                   | The Live Preview SDK defaults inspector mode to on before its provider initializes, which could leak entry/space IDs into production HTML. |
+| Passes `space` and `environment` from `entry.sys` | Edits route to the correct space if content from another space is mixed in later (cross-space resource links).                             |
+| Never returns `null`                              | Safe to spread (`{...getProps("x")}`) without checks.                                                                                      |
+
+Related pieces: `LivePreviewProvider` ([`components/preview/live-preview-provider.tsx`](../../components/preview/live-preview-provider.tsx)) sets `enableInspectorMode` / `enableLiveUpdates` in draft mode, and `ComponentResolver` subscribes to live updates.
+
+### Removing this when source maps return
+
+1. Set `includeContentSourceMaps: true` for the preview clients in [`lib/contentful/client.ts`](../../lib/contentful/client.ts).
+2. `grep -rn "REMOVE WHEN SOURCE MAPS RETURN" .` and delete every tag, plus `use-preview-props.ts`.
+3. Remove the `...props` passthrough added to `ContentfulRichText` if nothing else uses it.
+4. Delete the "Inspector mode tagging" rules in `AGENTS.md`, this section, and the checklist item in `adding-components.md`.
+5. Re-check string comparisons: source maps embed hidden characters in text, so use `splitEncoding` for slugs and strict comparisons.
 
 ## Local Development
 
@@ -243,10 +268,10 @@ const content = await getContentBySlug(type, slug, locale, preview);
 
 ### Inspector Mode Not Working
 
-- Confirm Content Source Maps are available on your Contentful plan (Premium)
-- Preview fetches must use `getClient(true)` (source maps enabled)
-- Field values must be rendered from preview/live-updated data
-- Use `splitEncoding` only when you need the cleaned string, not for display in preview
+- Confirm draft mode is on (the preview bar is visible); `usePreviewProps` returns nothing otherwise
+- Confirm the element has `data-contentful-entry-id` / `data-contentful-field-id` in the DOM; if not, the component is missing `{...getProps("fieldId")}`
+- `fieldId` must be the exact Contentful field ID
+- The tagged element must be a real DOM node (components that don't forward props silently drop the attributes)
 
 ## Next Steps
 

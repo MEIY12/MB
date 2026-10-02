@@ -6,6 +6,7 @@
  */
 import Link from "next/link";
 
+import { usePreviewProps } from "@/components/preview";
 import type { TypedEntry, WithClassName } from "@/components/rendering";
 import { ContentfulRichText } from "@/components/rich-text";
 import { Button } from "@/components/ui/button";
@@ -45,7 +46,9 @@ type FlexFragmentProps = WithClassName<TypedEntry<TypeFlexFragmentSkeleton>>;
  * ```
  */
 export function FlexFragment(props: FlexFragmentProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { heading, body, link } = fields;
   const buttons = extractClickThroughButtons(link);
 
@@ -59,10 +62,12 @@ export function FlexFragment(props: FlexFragmentProps) {
       >
         <CardContent className="h-fit @lg:order-1 @lg:my-auto @lg:py-4">
           <CardHeader className="p-0">
-            <CardTitle className="text-3xl">{heading}</CardTitle>
+            <CardTitle className="text-3xl" {...getProps("heading")}>
+              {heading}
+            </CardTitle>
           </CardHeader>
           <CardDescription>
-            <ContentfulRichText document={body} />
+            <ContentfulRichText document={body} {...getProps("body")} />
           </CardDescription>
           <CardFooter className="mt-auto gap-2 p-0 @lg:mt-4">
             {buttons.map((button, index) => (

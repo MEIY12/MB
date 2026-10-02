@@ -4,6 +4,7 @@
  * Renders the core content of a support article without any wrapper.
  * Used by tabs, and can be embedded in other contexts like accordions.
  */
+import { usePreviewProps } from "@/components/preview";
 import { type TypedEntry, type WithClassName } from "@/components/rendering";
 import { ContentfulRichText } from "@/components/rich-text";
 import type { TypeSupportArticleSkeleton } from "@/types/contentful";
@@ -32,12 +33,14 @@ type SupportArticlePanelProps = WithClassName<TypedEntry<TypeSupportArticleSkele
  * <ComponentResolver data={supportArticleEntry} layoutType="panel" />
  * ```
  */
-export function SupportArticlePanel({ fields, className }: SupportArticlePanelProps) {
+export function SupportArticlePanel({ sys, fields, className }: SupportArticlePanelProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { body } = fields;
 
   return (
     <article className={className} data-component="support-article" data-variant="panel">
-      <ContentfulRichText document={body} />
+      <ContentfulRichText document={body} {...getProps("body")} />
     </article>
   );
 }

@@ -4,6 +4,7 @@
  * Renders a quote entry as a centered testimonial with avatar and attribution.
  * Used for displaying customer testimonials and pull quotes.
  */
+import { usePreviewProps } from "@/components/preview";
 import {
   ComponentResolver,
   type TypedEntry,
@@ -39,7 +40,9 @@ type QuoteProps = WithClassName<TypedEntry<TypeQuoteSkeleton>>;
  * <ComponentResolver data={quoteEntry} />
  * ```
  */
-export function Quote({ fields, className }: QuoteProps) {
+export function Quote({ sys, fields, className }: QuoteProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { quote, attribution } = fields;
 
   const hasAttribution = attribution && attribution.length > 0;
@@ -67,7 +70,7 @@ export function Quote({ fields, className }: QuoteProps) {
 
       {/* Quote text */}
       <blockquote className="mb-8">
-        <p className="text-xl leading-relaxed italic md:text-2xl">
+        <p className="text-xl leading-relaxed italic md:text-2xl" {...getProps("quote")}>
           &ldquo;{stripQuotes(quote)}&rdquo;
         </p>
       </blockquote>

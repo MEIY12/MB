@@ -9,6 +9,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { CONTENT_TYPES, resolveEntryUrl } from "@/lib/contentful";
@@ -34,7 +35,9 @@ type BlogPostHeroProps = WithClassName<TypedEntry<TypeBlogPostSkeleton>>;
  * ```
  */
 export function BlogPostHero(props: BlogPostHeroProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, publishDate } = fields;
   const { getByKey } = useMicrocopy();
 
@@ -45,7 +48,10 @@ export function BlogPostHero(props: BlogPostHeroProps) {
       data-variant="hero"
     >
       {editorialThumbnail && (
-        <div className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full">
+        <div
+          className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full"
+          {...getProps("editorialThumbnail")}
+        >
           <ComponentResolver data={editorialThumbnail} />
         </div>
       )}
@@ -53,7 +59,9 @@ export function BlogPostHero(props: BlogPostHeroProps) {
         <p className="text-muted-foreground mb-2 text-sm font-medium">
           {getByKey("blog.breadcrumbLabel", CONTENT_TYPES.blogPost.label)}
         </p>
-        <h3 className="mb-3 text-2xl font-bold">{title}</h3>
+        <h3 className="mb-3 text-2xl font-bold" {...getProps("title")}>
+          {title}
+        </h3>
         {publishDate && (
           <p className="text-muted-foreground mb-6 text-sm">{formatPublishDate(publishDate)}</p>
         )}

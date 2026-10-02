@@ -5,6 +5,7 @@
  */
 import type { Entry } from "contentful";
 
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { CardDescription, CardHeader, CardThumbnail, CardTitle } from "@/components/ui/card";
 import { CardLink } from "@/components/ui/card-link";
@@ -31,7 +32,9 @@ type OrganizationGenericCardProps = WithClassName<TypedEntry<TypeOrganizationSke
  * ```
  */
 export function OrganizationGenericCard(props: OrganizationGenericCardProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { name, logo, industries } = fields;
   const description = industries?.length ? industries.join(" · ") : undefined;
 
@@ -43,12 +46,12 @@ export function OrganizationGenericCard(props: OrganizationGenericCardProps) {
       data-variant="generic"
     >
       {logo && (
-        <CardThumbnail className="bg-gray-100 p-6">
+        <CardThumbnail className="bg-gray-100 p-6" {...getProps("logo")}>
           <ComponentResolver data={props} layoutType="avatar" />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">
-        <CardTitle>{name}</CardTitle>
+        <CardTitle {...getProps("name")}>{name}</CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
     </CardLink>

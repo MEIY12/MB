@@ -9,6 +9,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { resolveEntryUrl } from "@/lib/contentful";
@@ -36,7 +37,9 @@ type EventHeroProps = WithClassName<TypedEntry<TypeEventSkeleton>>;
  * ```
  */
 export function EventHero(props: EventHeroProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, eventStart, eventLocation } = fields;
   const { getByKey } = useMicrocopy();
 
@@ -50,13 +53,18 @@ export function EventHero(props: EventHeroProps) {
       data-variant="hero"
     >
       {editorialThumbnail && (
-        <div className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full">
+        <div
+          className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full"
+          {...getProps("editorialThumbnail")}
+        >
           <ComponentResolver data={editorialThumbnail} />
         </div>
       )}
       <div>
         {dateLine && <p className="text-muted-foreground mb-2 text-sm font-medium">{dateLine}</p>}
-        <h3 className="mb-3 text-2xl font-bold">{title}</h3>
+        <h3 className="mb-3 text-2xl font-bold" {...getProps("title")}>
+          {title}
+        </h3>
         {locationLabel && <p className="text-muted-foreground mb-6 text-sm">{locationLabel}</p>}
         <Button asChild>
           <Link href={resolveEntryUrl(props as Entry)}>

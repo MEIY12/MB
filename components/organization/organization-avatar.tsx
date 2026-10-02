@@ -7,6 +7,7 @@
  */
 import Image from "next/image";
 
+import { usePreviewProps } from "@/components/preview";
 import { type TypedEntry, type WithClassName } from "@/components/rendering";
 import { cn } from "@/lib/utils";
 import type { TypeOrganizationSkeleton } from "@/types/contentful";
@@ -30,7 +31,9 @@ type OrganizationAvatarProps = WithClassName<TypedEntry<TypeOrganizationSkeleton
  * <ComponentResolver data={organizationEntry} layoutType="avatar" />
  * ```
  */
-export function OrganizationAvatar({ fields, className }: OrganizationAvatarProps) {
+export function OrganizationAvatar({ sys, fields, className }: OrganizationAvatarProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { name, logo } = fields;
 
   // If no logo, show nothing (container will be empty)
@@ -53,6 +56,7 @@ export function OrganizationAvatar({ fields, className }: OrganizationAvatarProp
       className={cn("flex h-full w-full items-center justify-center", className)}
       data-component="organization"
       data-variant="avatar"
+      {...getProps("logo")}
     >
       <Image
         src={fullUrl}

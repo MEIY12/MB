@@ -7,6 +7,7 @@
  * Page structure: hero → single-column body → related section (no sidebar TOC).
  */
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import {
   type CollectionItem,
   ComponentResolver,
@@ -46,7 +47,9 @@ type CaseStudyProps = WithClassName<TypedEntry<TypeCaseStudySkeleton>> & {
  * ```
  */
 export function CaseStudy(props: CaseStudyProps) {
-  const { fields, relatedContent, className } = props;
+  const { sys, fields, relatedContent, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const {
     title,
     editorialThumbnail,
@@ -72,11 +75,19 @@ export function CaseStudy(props: CaseStudyProps) {
           <div className="flex flex-col justify-center">
             <Breadcrumb items={[{ label: caseStudyLabel, href: CONTENT_TYPES.caseStudy.prefix }]} />
             {customerName && <p className="text-muted-foreground mb-2 text-sm">{customerName}</p>}
-            <h1 className="mb-6 text-4xl leading-tight font-bold md:text-5xl">{title}</h1>
+            <h1
+              className="mb-6 text-4xl leading-tight font-bold md:text-5xl"
+              {...getProps("title")}
+            >
+              {title}
+            </h1>
           </div>
         </div>
         {editorialThumbnail && (
-          <div className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2">
+          <div
+            className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2"
+            {...getProps("editorialThumbnail")}
+          >
             <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
           </div>
         )}
@@ -85,14 +96,18 @@ export function CaseStudy(props: CaseStudyProps) {
         {challenge && (
           <section>
             <h2 className="sectionHeading">{getByKey("caseStudy.challengeLabel", "Challenge")}</h2>
-            <p className="text-muted-foreground whitespace-pre-wrap">{challenge}</p>
+            <p className="text-muted-foreground whitespace-pre-wrap" {...getProps("challenge")}>
+              {challenge}
+            </p>
           </section>
         )}
 
         {outcome && (
           <section>
             <h2 className="sectionHeading">{getByKey("caseStudy.outcomeLabel", "Outcome")}</h2>
-            <p className="text-muted-foreground whitespace-pre-wrap">{outcome}</p>
+            <p className="text-muted-foreground whitespace-pre-wrap" {...getProps("outcome")}>
+              {outcome}
+            </p>
           </section>
         )}
 
@@ -116,7 +131,11 @@ export function CaseStudy(props: CaseStudyProps) {
           </section>
         )}
 
-        <ContentfulRichText document={editorializedStory} className="readingMeasure" />
+        <ContentfulRichText
+          document={editorializedStory}
+          className="readingMeasure"
+          {...getProps("editorializedStory")}
+        />
       </div>
 
       {relatedContent && relatedContent.length > 0 && (

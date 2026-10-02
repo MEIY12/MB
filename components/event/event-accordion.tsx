@@ -4,6 +4,7 @@
  * Renders an event as an accordion row (`layoutType="accordion"`).
  * Uses EventPanel for the accordion body.
  */
+import { usePreviewProps } from "@/components/preview";
 import { type TypedEntry, type WithClassName } from "@/components/rendering";
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { formatEventDateTime } from "@/lib/utils";
@@ -31,6 +32,8 @@ type EventEditorialAccordionProps = WithClassName<TypedEntry<TypeEventSkeleton>>
  */
 export function EventEditorialAccordion(props: EventEditorialAccordionProps) {
   const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, eventStart } = fields;
 
   return (
@@ -43,7 +46,11 @@ export function EventEditorialAccordion(props: EventEditorialAccordionProps) {
       <AccordionTrigger className="group/trigger hover:no-underline">
         {(title || eventStart) && (
           <div className="flex w-full flex-wrap items-center gap-2">
-            {title && <span className="group-hover/trigger:underline">{title}</span>}
+            {title && (
+              <span className="group-hover/trigger:underline" {...getProps("title")}>
+                {title}
+              </span>
+            )}
             {eventStart && (
               <span className="text-muted-foreground ml-auto text-sm">
                 {formatEventDateTime(eventStart)}

@@ -12,7 +12,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 
 import { fetchMoreEntries } from "@/app/actions/fetch-more-entries";
 import { useMicrocopy } from "@/components/global-settings";
-import { useDraftMode } from "@/components/preview";
+import { useDraftMode, usePreviewProps } from "@/components/preview";
 import {
   type CollectionItem,
   ComponentResolver,
@@ -56,6 +56,7 @@ type ContentHubProps = WithClassName<TypedEntry<TypeContentHubSkeleton>> & {
  * Renders a contentHub entry: hero, optional filters, paginated listing, and Load More.
  */
 export function ContentHub({
+  sys,
   fields,
   dynamicContentEntries = [],
   total: initialTotal = 0,
@@ -63,6 +64,8 @@ export function ContentHub({
   activeFilter,
   className,
 }: ContentHubProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { internalName, hero, title, editorialThumbnail, content, displayOrder } = fields;
   const hasHero = hero && hero.length > 0;
   const { getByKey } = useMicrocopy();
@@ -149,11 +152,16 @@ export function ContentHub({
           data-variant="page-hero"
         >
           {editorialThumbnail && (
-            <div className="relative aspect-video w-full max-w-2xl overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full">
+            <div
+              className="relative aspect-video w-full max-w-2xl overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full"
+              {...getProps("editorialThumbnail")}
+            >
               <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
             </div>
           )}
-          <h1 className="text-center text-4xl font-bold">{title}</h1>
+          <h1 className="text-center text-4xl font-bold" {...getProps("title")}>
+            {title}
+          </h1>
         </div>
       )}
 

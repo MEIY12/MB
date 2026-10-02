@@ -8,6 +8,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import {
@@ -44,7 +45,9 @@ type BlogPostEditorialCardProps = WithClassName<TypedEntry<TypeBlogPostSkeleton>
  * ```
  */
 export function BlogPostEditorialCard(props: BlogPostEditorialCardProps) {
-  const { fields, className, layout = "Right" } = props;
+  const { sys, fields, className, layout = "Right" } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, teaser, publishDate, author } = fields;
   const { getByKey } = useMicrocopy();
 
@@ -62,7 +65,10 @@ export function BlogPostEditorialCard(props: BlogPostEditorialCardProps) {
         data-variant="editorial"
       >
         {editorialThumbnail && (
-          <CardThumbnail className={cn(layout === "Left" && "@lg:order-2")}>
+          <CardThumbnail
+            className={cn(layout === "Left" && "@lg:order-2")}
+            {...getProps("editorialThumbnail")}
+          >
             <ComponentResolver data={editorialThumbnail} />
           </CardThumbnail>
         )}
@@ -70,9 +76,13 @@ export function BlogPostEditorialCard(props: BlogPostEditorialCardProps) {
           {publishDate && (
             <CardAction className="text-sm">{formatPublishDate(publishDate)}</CardAction>
           )}
-          <CardTitle>{title}</CardTitle>
+          <CardTitle {...getProps("title")}>{title}</CardTitle>
           <CardDescription>
-            {teaser && <p className="mb-8">{teaser}</p>}
+            {teaser && (
+              <p className="mb-8" {...getProps("teaser")}>
+                {teaser}
+              </p>
+            )}
             {hasAuthors && (
               <div className="mb-8">
                 <p className="mb-3 font-bold">{getByKey("blog.authorsLabel", "Written by")}</p>

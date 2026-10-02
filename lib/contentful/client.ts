@@ -2,8 +2,12 @@
  * Contentful Client
  *
  * Creates Contentful SDK clients for published (CDA) and draft (CPA) content.
- * Validates env vars, resolves links with `.withoutUnresolvableLinks`, and
- * enables Content Source Maps in preview mode for inspector mode.
+ * Validates env vars and resolves links with `.withoutUnresolvableLinks`.
+ *
+ * Content Source Maps are OFF for every client: they break personalization.
+ * Inspector mode is wired manually instead — see `usePreviewProps` in
+ * `components/preview/use-preview-props.ts`. Re-enable
+ * `includeContentSourceMaps` here when both are supported together.
  */
 import { parseTimelinePreviewToken } from "@contentful/timeline-preview";
 import { ContentfulClientApi, CreateClientParams, createClient } from "contentful";
@@ -39,7 +43,7 @@ function createConfiguredClient(
   if (preview) {
     clientConfig.accessToken = getPreviewToken();
     clientConfig.host = "preview.contentful.com";
-    clientConfig.includeContentSourceMaps = true;
+    clientConfig.includeContentSourceMaps = false;
   }
 
   return createClient(clientConfig).withoutUnresolvableLinks;
@@ -82,7 +86,7 @@ function createTimelineClient(
     accessToken: getPreviewToken(),
     environment: getEnvironment(),
     host: "preview.contentful.com",
-    includeContentSourceMaps: true,
+    includeContentSourceMaps: false,
     timelinePreview,
   }).withoutUnresolvableLinks;
 }

@@ -45,6 +45,10 @@ type CollectionHeaderProps = {
   headingClassName?: string;
   /** Additional class names for the introduction */
   introductionClassName?: string;
+  /** Extra DOM attributes (e.g. inspector-mode tags) spread onto the heading. */
+  headingProps?: object | null;
+  /** Extra DOM attributes (e.g. inspector-mode tags) spread onto the introduction. */
+  introductionProps?: object | null;
 };
 
 // =============================================================================
@@ -77,6 +81,8 @@ export function CollectionHeader({
   className,
   headingClassName,
   introductionClassName,
+  headingProps,
+  introductionProps,
 }: CollectionHeaderProps) {
   const { getByKey } = useMicrocopy();
 
@@ -129,6 +135,7 @@ export function CollectionHeader({
                 theme === "Bold" && "text-primary-foreground",
                 headingClassName
               )}
+              {...headingProps}
             >
               {heading}
             </h2>
@@ -160,6 +167,7 @@ export function CollectionHeader({
             theme === "Bold" && "text-primary-foreground/90",
             introductionClassName
           )}
+          {...introductionProps}
         />
       )}
     </header>

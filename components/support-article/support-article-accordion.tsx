@@ -4,6 +4,7 @@
  * Renders a support article as an accordion row (`layoutType="accordion"`).
  * Uses SupportArticlePanel for the accordion body.
  */
+import { usePreviewProps } from "@/components/preview";
 import { type TypedEntry, type WithClassName } from "@/components/rendering";
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import type { TypeSupportArticleSkeleton } from "@/types/contentful";
@@ -16,7 +17,9 @@ type SupportArticleAccordionProps = WithClassName<TypedEntry<TypeSupportArticleS
  * Renders a Support Article as an accordion row with panel body.
  */
 export function SupportArticleAccordion(props: SupportArticleAccordionProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title } = fields;
 
   return (
@@ -26,7 +29,7 @@ export function SupportArticleAccordion(props: SupportArticleAccordionProps) {
       data-component="support-article"
       data-variant="accordion"
     >
-      <AccordionTrigger>{title}</AccordionTrigger>
+      <AccordionTrigger {...getProps("title")}>{title}</AccordionTrigger>
       <AccordionContent>
         <SupportArticlePanel {...props} />
       </AccordionContent>

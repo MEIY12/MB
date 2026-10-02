@@ -4,6 +4,7 @@
  * Renders a flex fragment as an accordion item with heading trigger.
  * Uses FlexFragmentPanel for the accordion body.
  */
+import { usePreviewProps } from "@/components/preview";
 import type { TypedEntry, WithClassName } from "@/components/rendering";
 import { AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import type { TypeFlexFragmentSkeleton } from "@/types/contentful";
@@ -34,6 +35,8 @@ type FlexFragmentProps = WithClassName<TypedEntry<TypeFlexFragmentSkeleton>>;
  */
 export function FlexFragmentAccordion(props: FlexFragmentProps) {
   const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { heading } = fields;
 
   return (
@@ -43,7 +46,7 @@ export function FlexFragmentAccordion(props: FlexFragmentProps) {
       data-component="flex-fragment"
       data-variant="accordion"
     >
-      <AccordionTrigger>{heading}</AccordionTrigger>
+      <AccordionTrigger {...getProps("heading")}>{heading}</AccordionTrigger>
       <AccordionContent>
         <FlexFragmentPanel {...props} />
       </AccordionContent>

@@ -6,6 +6,7 @@
  */
 import Link from "next/link";
 
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { ContentfulRichText } from "@/components/rich-text";
 import { Button } from "@/components/ui/button";
@@ -37,7 +38,9 @@ type CallToActionEditorialCardProps = WithClassName<TypedEntry<TypeCallToActionS
  * ```
  */
 export function CallToActionEditorialCard(props: CallToActionEditorialCardProps) {
-  const { fields, className, layout = "Right" } = props;
+  const { sys, fields, className, layout = "Right" } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { heading, body, editorialThumbnail, link } = fields;
   const buttons = extractClickThroughButtons(link);
 
@@ -53,15 +56,18 @@ export function CallToActionEditorialCard(props: CallToActionEditorialCardProps)
         data-variant="editorial"
       >
         {editorialThumbnail && (
-          <CardThumbnail className={cn(layout === "Left" && "@lg:order-2")}>
+          <CardThumbnail
+            className={cn(layout === "Left" && "@lg:order-2")}
+            {...getProps("editorialThumbnail")}
+          >
             <ComponentResolver data={editorialThumbnail} />
           </CardThumbnail>
         )}
         <CardHeader className="h-fit @lg:my-auto @lg:py-4">
-          <CardTitle>{heading}</CardTitle>
+          <CardTitle {...getProps("heading")}>{heading}</CardTitle>
           {body && (
             <CardDescription>
-              <ContentfulRichText document={body} />
+              <ContentfulRichText document={body} {...getProps("body")} />
             </CardDescription>
           )}
           {buttons.length > 0 && (

@@ -4,6 +4,7 @@
  * Renders a unique page from Contentful with hero and content sections.
  * Used automatically by ComponentResolver for "uniquePage" content type.
  */
+import { usePreviewProps } from "@/components/preview";
 import {
   type CollectionItem,
   ComponentResolver,
@@ -46,7 +47,9 @@ type UniquePageProps = WithClassName<TypedEntry<TypeUniquePageSkeleton>> & {
  * <ComponentResolver data={uniquePageEntry} layoutType="page" />
  * ```
  */
-export function UniquePage({ fields, dynamicCollectionData, className }: UniquePageProps) {
+export function UniquePage({ sys, fields, dynamicCollectionData, className }: UniquePageProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { internalName, hero, title, editorialThumbnail, content } = fields;
   const hasHero = hero && hero.length > 0;
 
@@ -83,14 +86,21 @@ export function UniquePage({ fields, dynamicCollectionData, className }: UniqueP
         >
           <div className="relative z-10 container grid min-h-0 flex-1 grid-rows-1 items-center gap-8 px-4 py-12 md:grid-cols-2 md:gap-32 md:py-24">
             {title && (
-              <h1 className="text-4xl leading-tight font-bold group-[.dark]:text-white md:text-5xl">
+              <h1
+                className="text-4xl leading-tight font-bold group-[.dark]:text-white md:text-5xl"
+                {...getProps("title")}
+              >
                 {title}
               </h1>
             )}
           </div>
 
           {editorialThumbnail && (
-            <div className="absolute inset-0 z-0 h-full w-full **:h-full" aria-hidden>
+            <div
+              className="absolute inset-0 z-0 h-full w-full **:h-full"
+              aria-hidden
+              {...getProps("editorialThumbnail")}
+            >
               <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
             </div>
           )}

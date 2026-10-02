@@ -7,6 +7,7 @@
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import {
   type CollectionItem,
   ComponentResolver,
@@ -52,7 +53,9 @@ type EventProps = WithClassName<TypedEntry<TypeEventSkeleton>> & {
  * <ComponentResolver data={eventEntry} layoutType="page" extraProps={{ relatedContent }} />
  * ```
  */
-export function Event({ fields, relatedContent, address, className }: EventProps) {
+export function Event({ sys, fields, relatedContent, address, className }: EventProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, eventStart, rsvpLink, eventLocation, eventDescription } =
     fields;
   const { getByKey } = useMicrocopy();
@@ -67,7 +70,12 @@ export function Event({ fields, relatedContent, address, className }: EventProps
         <div className="relative container grid gap-8 py-12 md:grid-cols-2 md:py-24">
           <div className="flex flex-col justify-center">
             <Breadcrumb items={[{ label: eventLabel, href: CONTENT_TYPES.event.prefix }]} />
-            <h1 className="mb-6 text-4xl leading-tight font-bold md:text-5xl">{title}</h1>
+            <h1
+              className="mb-6 text-4xl leading-tight font-bold md:text-5xl"
+              {...getProps("title")}
+            >
+              {title}
+            </h1>
             {eventStart && (
               <p className="text-muted-foreground mb-2 text-sm">
                 {formatEventDateTime(eventStart)}
@@ -84,14 +92,21 @@ export function Event({ fields, relatedContent, address, className }: EventProps
           </div>
         </div>
         {editorialThumbnail && (
-          <div className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2">
+          <div
+            className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2"
+            {...getProps("editorialThumbnail")}
+          >
             <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
           </div>
         )}
       </header>
 
       <section className="my-12">
-        <ContentfulRichText document={eventDescription} className="readingMeasure" />
+        <ContentfulRichText
+          document={eventDescription}
+          className="readingMeasure"
+          {...getProps("eventDescription")}
+        />
       </section>
 
       {relatedContent && relatedContent.length > 0 && (

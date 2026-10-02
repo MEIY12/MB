@@ -4,6 +4,7 @@
  * Renders a quote entry as a 50/50 image + quote band (image, quote, attribution).
  * Used for editorial quote sections and hero slots.
  */
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Card, CardContent, CardThumbnail } from "@/components/ui/card";
 import { findFirstOrganizationAttribution, findFirstPersonAttribution } from "@/lib/contentful";
@@ -32,7 +33,9 @@ type QuoteEditorialProps = WithClassName<TypedEntry<TypeQuoteSkeleton>>;
  * <ComponentResolver data={quoteEntry} layoutType="editorial" />
  * ```
  */
-export function QuoteEditorial({ fields, className }: QuoteEditorialProps) {
+export function QuoteEditorial({ sys, fields, className }: QuoteEditorialProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { quote, attribution } = fields;
 
   const person = findFirstPersonAttribution(attribution) as
@@ -62,7 +65,10 @@ export function QuoteEditorial({ fields, className }: QuoteEditorialProps) {
         )}
         <CardContent className="flex flex-col justify-center gap-6 py-12">
           <blockquote>
-            <p className="text-2xl leading-relaxed font-medium italic md:text-3xl">
+            <p
+              className="text-2xl leading-relaxed font-medium italic md:text-3xl"
+              {...getProps("quote")}
+            >
               &ldquo;{stripQuotes(quote)}&rdquo;
             </p>
           </blockquote>

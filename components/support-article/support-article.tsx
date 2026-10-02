@@ -7,6 +7,7 @@
  * Page structure mirrors blog-post: header band → sidebar + body → below sections.
  */
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import {
   type CollectionItem,
   LayoutResolver,
@@ -41,7 +42,9 @@ type SupportArticleProps = WithClassName<TypedEntry<TypeSupportArticleSkeleton>>
  * <ComponentResolver data={supportArticleEntry} layoutType="page" />
  * ```
  */
-export function SupportArticle({ fields, className }: SupportArticleProps) {
+export function SupportArticle({ sys, fields, className }: SupportArticleProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, body, frequentlyAskedQuestions } = fields;
   const { getByKey } = useMicrocopy();
 
@@ -56,7 +59,9 @@ export function SupportArticle({ fields, className }: SupportArticleProps) {
           <Breadcrumb
             items={[{ label: supportLabel, href: CONTENT_TYPES.supportArticle.prefix }]}
           />
-          <h1 className="mb-4 text-4xl leading-tight font-bold md:text-5xl">{title}</h1>
+          <h1 className="mb-4 text-4xl leading-tight font-bold md:text-5xl" {...getProps("title")}>
+            {title}
+          </h1>
         </div>
       </header>
 
@@ -64,7 +69,7 @@ export function SupportArticle({ fields, className }: SupportArticleProps) {
         <aside className="sidebarColumn stack">
           <SectionNav headings={headings} />
         </aside>
-        <ContentfulRichText document={body} className="readingMeasure" />
+        <ContentfulRichText document={body} className="readingMeasure" {...getProps("body")} />
       </section>
 
       {hasFaq && (

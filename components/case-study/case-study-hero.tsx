@@ -9,6 +9,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { CONTENT_TYPES, extractFirstAttributionName, resolveEntryUrl } from "@/lib/contentful";
@@ -34,7 +35,9 @@ type CaseStudyHeroProps = WithClassName<TypedEntry<TypeCaseStudySkeleton>>;
  * ```
  */
 export function CaseStudyHero(props: CaseStudyHeroProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, customer } = fields;
   const { getByKey } = useMicrocopy();
 
@@ -47,7 +50,10 @@ export function CaseStudyHero(props: CaseStudyHeroProps) {
       data-variant="hero"
     >
       {editorialThumbnail && (
-        <div className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full">
+        <div
+          className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full"
+          {...getProps("editorialThumbnail")}
+        >
           <ComponentResolver data={editorialThumbnail} />
         </div>
       )}
@@ -55,7 +61,9 @@ export function CaseStudyHero(props: CaseStudyHeroProps) {
         <p className="text-muted-foreground mb-2 text-sm font-medium">
           {customerName ?? getByKey("caseStudy.breadcrumbLabel", CONTENT_TYPES.caseStudy.label)}
         </p>
-        <h3 className="mb-3 text-2xl font-bold">{title}</h3>
+        <h3 className="mb-3 text-2xl font-bold" {...getProps("title")}>
+          {title}
+        </h3>
         <Button asChild>
           <Link href={resolveEntryUrl(props as Entry)}>
             {getByKey("caseStudy.viewCaseStudyLabel", "View Case Study")}

@@ -10,6 +10,7 @@
  */
 import type { Entry } from "contentful";
 
+import { usePreviewProps } from "@/components/preview";
 import {
   type CollectionItem,
   type CollectionLayoutType,
@@ -151,7 +152,9 @@ function resolveCollectionLayout(
  * <ComponentResolver data={collectionEntry} />
  * ```
  */
-export function Collection({ fields, className }: CollectionProps) {
+export function Collection({ sys, fields, className }: CollectionProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { heading, introduction, items, theme = "Default", layout, viewMoreLink } = fields;
 
   const {
@@ -182,6 +185,8 @@ export function Collection({ fields, className }: CollectionProps) {
     >
       <CollectionHeader
         heading={heading}
+        headingProps={getProps("heading")}
+        introductionProps={getProps("introduction")}
         introduction={introduction}
         viewMoreLink={viewMoreLink}
         theme={isEmphasized ? "Bold" : "Default"}

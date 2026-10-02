@@ -9,6 +9,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import {
@@ -47,7 +48,9 @@ type EventEditorialCardProps = WithClassName<TypedEntry<TypeEventSkeleton>> & {
  * ```
  */
 export function EventEditorialCard(props: EventEditorialCardProps) {
-  const { fields, className, layout = "Right" } = props;
+  const { sys, fields, className, layout = "Right" } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, eventStart, eventLocation, teaser, rsvpLink } = fields;
   const { getByKey } = useMicrocopy();
   const dateLine = formatEventDateTime(eventStart);
@@ -65,15 +68,22 @@ export function EventEditorialCard(props: EventEditorialCardProps) {
         data-variant="editorial"
       >
         {editorialThumbnail && (
-          <CardThumbnail className={cn(layout === "Left" && "@lg:order-2")}>
+          <CardThumbnail
+            className={cn(layout === "Left" && "@lg:order-2")}
+            {...getProps("editorialThumbnail")}
+          >
             <ComponentResolver data={editorialThumbnail} />
           </CardThumbnail>
         )}
         <CardHeader className="h-fit @lg:my-auto @lg:py-4">
           {dateLine && <CardAction className="text-sm">{dateLine}</CardAction>}
-          <CardTitle>{title}</CardTitle>
+          <CardTitle {...getProps("title")}>{title}</CardTitle>
           <CardDescription>
-            {teaser && <p className="mb-4">{teaser}</p>}
+            {teaser && (
+              <p className="mb-4" {...getProps("teaser")}>
+                {teaser}
+              </p>
+            )}
             {locationLabel && <p className="mb-8">{locationLabel}</p>}
           </CardDescription>
           <div className="flex gap-2">

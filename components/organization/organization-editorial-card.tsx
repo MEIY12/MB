@@ -5,6 +5,7 @@
  * Also registered as `hero` (no dedicated hero component) for Stack / CMS hero slots.
  * `layout` prop controls which side the logo renders on for Alternating Stack collections.
  */
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Card, CardDescription, CardHeader, CardThumbnail, CardTitle } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
@@ -32,7 +33,9 @@ type OrganizationEditorialCardProps = WithClassName<TypedEntry<TypeOrganizationS
  * ```
  */
 export function OrganizationEditorialCard(props: OrganizationEditorialCardProps) {
-  const { fields, className, layout = "Left" } = props;
+  const { sys, fields, className, layout = "Left" } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { name, logo, industries, headquarters } = fields;
   const description = [industries?.join(" · "), headquarters].filter(Boolean).join(" — ");
 
@@ -48,12 +51,15 @@ export function OrganizationEditorialCard(props: OrganizationEditorialCardProps)
         data-variant="editorial"
       >
         {logo && (
-          <CardThumbnail className={cn("bg-gray-100 p-6", layout === "Right" && "@lg:order-2")}>
+          <CardThumbnail
+            className={cn("bg-gray-100 p-6", layout === "Right" && "@lg:order-2")}
+            {...getProps("logo")}
+          >
             <ComponentResolver data={props} layoutType="avatar" />
           </CardThumbnail>
         )}
         <CardHeader className="h-fit @lg:my-auto @lg:py-4">
-          <CardTitle>{name}</CardTitle>
+          <CardTitle {...getProps("name")}>{name}</CardTitle>
           <CardDescription>{description}</CardDescription>
         </CardHeader>
       </Card>

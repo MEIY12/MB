@@ -5,6 +5,7 @@
  */
 import Link from "next/link";
 
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,7 +34,9 @@ type CallToActionCardProps = WithClassName<TypedEntry<TypeCallToActionSkeleton>>
  * Renders a CallToAction as a type-specific card (image, heading, CTA button).
  */
 export function CallToActionCard(props: CallToActionCardProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { heading, editorialThumbnail, link } = fields;
   const firstButton = extractClickThroughButtons(link)[0];
 
@@ -46,13 +49,13 @@ export function CallToActionCard(props: CallToActionCardProps) {
         data-variant="card"
       >
         {editorialThumbnail && (
-          <CardThumbnail className="rounded-lg">
+          <CardThumbnail className="rounded-lg" {...getProps("editorialThumbnail")}>
             <ComponentResolver data={editorialThumbnail} />
           </CardThumbnail>
         )}
         <CardContent className="p-0">
           <CardHeader className="p-0">
-            <CardTitle>{heading}</CardTitle>
+            <CardTitle {...getProps("heading")}>{heading}</CardTitle>
           </CardHeader>
           {firstButton && (
             <CardFooter className="mt-auto p-0">

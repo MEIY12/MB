@@ -240,6 +240,20 @@ export default blogPostConfig;
 - The `collection` content type has its own CMS `layout` values (`Carousel (Full)`, `Carousel (Multi)`, `Alternating Stack`, …) that `components/collection/collection.tsx` maps onto these registry keys — see `docs/components/layouts.md`.
 - `resolveItemLayoutType(layout, itemCount, { isCurated })` maps a collection layout to the per-entry `LayoutType` its items should render with (e.g. `Carousel` → `editorial`, `Accordion` → `accordion`). See the resolution table in `layout-registry.ts`'s JSDoc for the full mapping.
 
+### Inspector mode tagging (temporary)
+
+Content Source Maps are **off** (they break personalization), so click-to-edit in Contentful's preview requires manual tagging. **Every component that renders a text, rich text, or media field must tag it** until source maps are supported again:
+
+```typescript
+import { usePreviewProps } from "@/components/preview";
+
+// REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+const { getProps } = usePreviewProps({ sys });
+<h2 {...getProps("title")}>{title}</h2>;
+```
+
+`fieldId` is the exact Contentful field ID. The hook returns `{}` outside draft mode and passes `space`/`environment` from `entry.sys` so cross-space entries route correctly. Always keep the `REMOVE WHEN SOURCE MAPS RETURN` comment — it is how this gets removed later. Details and removal steps: `docs/contentful/content-preview.md`.
+
 ### Styling
 
 Styling uses Tailwind CSS with design tokens defined in `app/globals.css` (OKLCH color scale, registered with Tailwind via `app/styles/theme-bridge.css`). Combine classes with `cn()` from `lib/utils.ts`, which merges `clsx` + `tailwind-merge` so a `className` prop can override a component's own base classes.
@@ -329,6 +343,12 @@ const url = buildUrlFromEntry(entry);
 ```
 
 **Why:** URL construction involves content type prefix lookup, parent chain traversal for `uniquePage`/`contentHub`, and edge cases for the home path. Hand-rolling it produces subtly wrong URLs for nested pages and breaks when prefixes change in `lib/contentful/config.ts`.
+
+---
+
+### ❌ Do not add a component without inspector-mode tags
+
+**Why:** With Content Source Maps off, an untagged field is not click-to-edit in the Contentful preview. New components must use `usePreviewProps` (see "Inspector mode tagging" above) until source maps return.
 
 ---
 

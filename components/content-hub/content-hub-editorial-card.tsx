@@ -8,6 +8,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardThumbnail, CardTitle } from "@/components/ui/card";
@@ -37,7 +38,9 @@ type ContentHubEditorialCardProps = WithClassName<TypedEntry<TypeContentHubSkele
  * ```
  */
 export function ContentHubEditorialCard(props: ContentHubEditorialCardProps) {
-  const { fields, className, layout = "Right" } = props;
+  const { sys, fields, className, layout = "Right" } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, teaser, editorialThumbnail } = fields;
   const { getByKey } = useMicrocopy();
 
@@ -53,13 +56,22 @@ export function ContentHubEditorialCard(props: ContentHubEditorialCardProps) {
         data-variant="editorial"
       >
         {editorialThumbnail && (
-          <CardThumbnail className={cn(layout === "Left" && "@lg:order-2")}>
+          <CardThumbnail
+            className={cn(layout === "Left" && "@lg:order-2")}
+            {...getProps("editorialThumbnail")}
+          >
             <ComponentResolver data={editorialThumbnail} />
           </CardThumbnail>
         )}
         <CardHeader className="h-fit @lg:my-auto @lg:py-4">
-          <CardTitle>{title}</CardTitle>
-          <CardDescription>{teaser && <p className="mb-8">{teaser}</p>}</CardDescription>
+          <CardTitle {...getProps("title")}>{title}</CardTitle>
+          <CardDescription>
+            {teaser && (
+              <p className="mb-8" {...getProps("teaser")}>
+                {teaser}
+              </p>
+            )}
+          </CardDescription>
           <div className="flex gap-2">
             <Button variant="default" size="responsive" asChild>
               <Link href={resolveEntryUrl(props as Entry)}>

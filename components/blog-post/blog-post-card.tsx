@@ -7,6 +7,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import {
@@ -35,7 +36,9 @@ type BlogPostCardProps = WithClassName<TypedEntry<TypeBlogPostSkeleton>>;
  * Renders a blog post as a type-specific card (image, title, Read More button).
  */
 export function BlogPostCard(props: BlogPostCardProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail } = fields;
   const { getByKey } = useMicrocopy();
 
@@ -48,13 +51,13 @@ export function BlogPostCard(props: BlogPostCardProps) {
         data-variant="card"
       >
         {editorialThumbnail && (
-          <CardThumbnail className="rounded-lg">
+          <CardThumbnail className="rounded-lg" {...getProps("editorialThumbnail")}>
             <ComponentResolver data={editorialThumbnail} />
           </CardThumbnail>
         )}
         <CardContent className="p-0">
           <CardHeader className="p-0">
-            <CardTitle>{title}</CardTitle>
+            <CardTitle {...getProps("title")}>{title}</CardTitle>
           </CardHeader>
           <CardFooter className="mt-auto p-0">
             <Button variant="default" size="responsive" asChild>

@@ -5,6 +5,7 @@
  */
 import type { Entry } from "contentful";
 
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { CardDescription, CardHeader, CardThumbnail, CardTitle } from "@/components/ui/card";
 import { CardLink } from "@/components/ui/card-link";
@@ -26,7 +27,9 @@ type CaseStudyGenericCardProps = WithClassName<TypedEntry<TypeCaseStudySkeleton>
  * Renders a case study as a uniform card tile; uses `challenge` for the description.
  */
 export function CaseStudyGenericCard(props: CaseStudyGenericCardProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, challenge } = fields;
 
   return (
@@ -37,13 +40,13 @@ export function CaseStudyGenericCard(props: CaseStudyGenericCardProps) {
       data-variant="generic"
     >
       {editorialThumbnail && (
-        <CardThumbnail>
+        <CardThumbnail {...getProps("editorialThumbnail")}>
           <ComponentResolver data={editorialThumbnail} />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{challenge}</CardDescription>
+        <CardTitle {...getProps("title")}>{title}</CardTitle>
+        <CardDescription {...getProps("challenge")}>{challenge}</CardDescription>
       </CardHeader>
     </CardLink>
   );

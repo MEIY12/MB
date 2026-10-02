@@ -8,6 +8,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import {
@@ -44,7 +45,9 @@ type EventPanelProps = WithClassName<TypedEntry<TypeEventSkeleton>>;
  * ```
  */
 export function EventPanel(props: EventPanelProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, teaser, eventStart, eventLocation, rsvpLink } = fields;
   const { getByKey } = useMicrocopy();
   const dateLine = formatEventDateTime(eventStart);
@@ -62,18 +65,18 @@ export function EventPanel(props: EventPanelProps) {
         data-variant="panel"
       >
         {editorialThumbnail && (
-          <CardThumbnail className="@lg:order-2">
+          <CardThumbnail className="@lg:order-2" {...getProps("editorialThumbnail")}>
             <ComponentResolver data={editorialThumbnail} />
           </CardThumbnail>
         )}
         <CardContent className="h-fit @lg:order-1 @lg:my-auto @lg:px-0 @lg:py-4">
           <CardHeader className="p-0">
-            <CardTitle>{title}</CardTitle>
+            <CardTitle {...getProps("title")}>{title}</CardTitle>
           </CardHeader>
           <CardDescription>
             {dateLine && <p className="text-muted-foreground mb-2 text-sm">{dateLine}</p>}
             {locationLabel && <p className="text-muted-foreground mb-4 text-sm">{locationLabel}</p>}
-            {teaser && <p>{teaser}</p>}
+            {teaser && <p {...getProps("teaser")}>{teaser}</p>}
             <div className="mt-4 flex gap-2">
               <Button variant="default" size="responsive" asChild>
                 <Link href={resolveEntryUrl(props as Entry)}>

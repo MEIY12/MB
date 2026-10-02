@@ -6,6 +6,7 @@
  */
 import { useMicrocopy } from "@/components/global-settings";
 import { MediaWrapper } from "@/components/media-wrapper";
+import { usePreviewProps } from "@/components/preview";
 import {
   type CollectionItem,
   LayoutResolver,
@@ -71,7 +72,9 @@ const SOCIAL_LINKS: SocialLinkConfig[] = [
  * ```
  */
 export function Person(props: PersonProps) {
-  const { fields, relatedContent, className } = props;
+  const { sys, fields, relatedContent, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { bio, avatar, shortBio } = fields;
   const { getByKey } = useMicrocopy();
   const { fullName, role, companyName } = extractPersonDisplayData(fields);
@@ -88,22 +91,33 @@ export function Person(props: PersonProps) {
       <header className="my-12 md:my-24">
         <div className="mx-auto max-w-2xl text-center">
           {isContentfulEntry(avatar) && (
-            <div className="mb-6 flex justify-center">
+            <div className="mb-6 flex justify-center" {...getProps("avatar")}>
               <MediaWrapper {...avatar} variant="avatar" size={96} />
             </div>
           )}
 
-          <h1 className="mb-4 text-4xl leading-tight font-bold md:text-5xl">{fullName}</h1>
+          <h1
+            className="mb-4 text-4xl leading-tight font-bold md:text-5xl"
+            {...getProps("firstName")}
+          >
+            {fullName}
+          </h1>
 
           {profileLine && <p className="mb-2 font-medium">{profileLine}</p>}
 
-          {shortBio && <p className="text-muted-foreground mb-6">{shortBio}</p>}
+          {shortBio && (
+            <p className="text-muted-foreground mb-6" {...getProps("shortBio")}>
+              {shortBio}
+            </p>
+          )}
         </div>
       </header>
 
       {(bio || activeSocialLinks.length > 0) && (
         <section className={`container ${styles.bio}`}>
-          {bio && <ContentfulRichText document={bio} className="readingMeasure" />}
+          {bio && (
+            <ContentfulRichText document={bio} className="readingMeasure" {...getProps("bio")} />
+          )}
           {activeSocialLinks.length > 0 && (
             <nav aria-label="Social links" className={styles.socialLinks}>
               {activeSocialLinks.map(({ key, icon, label, isEmail }) => {

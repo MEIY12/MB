@@ -7,6 +7,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { Card, CardFooter, CardHeader, CardThumbnail, CardTitle } from "@/components/ui/card";
@@ -33,7 +34,9 @@ type PersonCardProps = WithClassName<TypedEntry<TypePersonSkeleton>>;
  * ```
  */
 export function PersonCard(props: PersonCardProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { avatar } = fields;
   const { fullName } = extractPersonDisplayData(fields);
   const { getByKey } = useMicrocopy();
@@ -46,12 +49,12 @@ export function PersonCard(props: PersonCardProps) {
       data-variant="card"
     >
       {avatar && (
-        <CardThumbnail className="rounded-lg">
+        <CardThumbnail className="rounded-lg" {...getProps("avatar")}>
           <ComponentResolver data={avatar} layoutType="avatar" />
         </CardThumbnail>
       )}
       <CardHeader className="p-0">
-        <CardTitle>{fullName}</CardTitle>
+        <CardTitle {...getProps("firstName")}>{fullName}</CardTitle>
       </CardHeader>
       <CardFooter className="mt-auto p-0">
         <Button variant="default" size="responsive" asChild>

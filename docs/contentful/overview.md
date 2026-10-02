@@ -24,12 +24,13 @@ export function getClient(
     accessToken: getDeliveryToken(),
     environment: getEnvironment(),
     host: "cdn.contentful.com",
+    includeContentSourceMaps: false,
   };
 
   if (preview) {
     clientConfig.accessToken = getPreviewToken();
     clientConfig.host = "preview.contentful.com";
-    clientConfig.includeContentSourceMaps = true;
+    clientConfig.includeContentSourceMaps = false; // off: breaks personalization
   }
 
   return createClient(clientConfig).withoutUnresolvableLinks;
@@ -119,7 +120,7 @@ While draft mode is active:
 
 - Queries pass `preview: true` to `getClient()`, which uses the Preview API
 - API failures log `[Contentful Preview]` and return safe fallbacks instead of throwing
-- Live updates and inspector mode are handled by the Live Preview SDK
+- Live updates and inspector mode are handled by the Live Preview SDK (inspector mode via manual field tagging, see [Content Preview](./content-preview.md#inspector-mode-manual-tagging))
 
 See [Content Preview](./content-preview.md) for URL patterns and Contentful space configuration.
 

@@ -12,6 +12,7 @@
  */
 import Link from "next/link";
 
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { ContentfulRichText } from "@/components/rich-text";
 import { Button } from "@/components/ui/button";
@@ -111,7 +112,9 @@ function pick<T extends Record<string, unknown>>(
  * <ComponentResolver data={bannerEntry} layoutType="hero" />
  * ```
  */
-export function BannerHero({ fields, className }: BannerHeroProps) {
+export function BannerHero({ sys, fields, className }: BannerHeroProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { heading, body, media, link, theme, contentPosition, mediaPosition, size } = fields;
   const buttons = extractClickThroughButtons(link);
 
@@ -139,7 +142,7 @@ export function BannerHero({ fields, className }: BannerHeroProps) {
       data-variant="hero"
     >
       {media && (
-        <div className={mediaPositionClasses.media}>
+        <div className={mediaPositionClasses.media} {...getProps("media")}>
           <ComponentResolver data={media} extraProps={{ priority: true }} />
         </div>
       )}
@@ -160,11 +163,14 @@ export function BannerHero({ fields, className }: BannerHeroProps) {
           )}
         >
           {heading && (
-            <h1 className="text-4xl leading-tight font-bold group-[.dark]:text-white md:text-6xl">
+            <h1
+              className="text-4xl leading-tight font-bold group-[.dark]:text-white md:text-6xl"
+              {...getProps("heading")}
+            >
               {heading}
             </h1>
           )}
-          {body && <ContentfulRichText document={body} />}
+          {body && <ContentfulRichText document={body} {...getProps("body")} />}
           {buttons.length > 0 && (
             <div className="flex flex-wrap gap-4">
               {buttons.map((button, index) => (

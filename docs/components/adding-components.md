@@ -349,6 +349,7 @@ Before you're done, make sure you've:
 - [ ] Added `data-component` and `data-variant` attributes for debugging (see [Component Debugging](./overview.md#component-debugging-with-data-attributes))
 - [ ] Handled optional fields safely
 - [ ] Used `ComponentResolver` for nested entries
+- [ ] Tagged text / rich text / media fields with `{...getProps("fieldId")}` from `usePreviewProps` (temporary until Content Source Maps return — see [Inspector mode](../contentful/content-preview.md#inspector-mode-manual-tagging))
 
 **Route (slug-routed types only)**
 

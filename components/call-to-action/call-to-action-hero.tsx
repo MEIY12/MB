@@ -8,6 +8,7 @@
  */
 import Link from "next/link";
 
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { ContentfulRichText } from "@/components/rich-text";
 import { Button } from "@/components/ui/button";
@@ -38,7 +39,9 @@ type CallToActionHeroProps = WithClassName<TypedEntry<TypeCallToActionSkeleton>>
  * <ComponentResolver data={callToActionEntry} layoutType="hero" />
  * ```
  */
-export function CallToActionHero({ fields, className }: CallToActionHeroProps) {
+export function CallToActionHero({ sys, fields, className }: CallToActionHeroProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { heading, body, editorialThumbnail, link } = fields;
   const buttons = extractClickThroughButtons(link);
 
@@ -59,13 +62,16 @@ export function CallToActionHero({ fields, className }: CallToActionHeroProps) {
       <div className="relative z-10 container grid min-h-0 flex-1 grid-rows-1 items-center gap-8 px-4 py-12 md:grid-cols-2 md:gap-32 md:py-24">
         <div className="flex flex-col justify-center">
           {heading && (
-            <h1 className="mb-6 text-4xl leading-tight font-bold group-[.dark]:text-white md:text-5xl">
+            <h1
+              className="mb-6 text-4xl leading-tight font-bold group-[.dark]:text-white md:text-5xl"
+              {...getProps("heading")}
+            >
               {heading}
             </h1>
           )}
           {body && (
             <div className="mb-8">
-              <ContentfulRichText document={body} />
+              <ContentfulRichText document={body} {...getProps("body")} />
             </div>
           )}
           {buttons.length > 0 && (
@@ -81,7 +87,10 @@ export function CallToActionHero({ fields, className }: CallToActionHeroProps) {
       </div>
 
       {editorialThumbnail && (
-        <div className="z-0 **:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2">
+        <div
+          className="z-0 **:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2"
+          {...getProps("editorialThumbnail")}
+        >
           <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
         </div>
       )}

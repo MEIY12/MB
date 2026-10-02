@@ -5,6 +5,7 @@
  */
 import type { Entry } from "contentful";
 
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import {
   CardAction,
@@ -32,7 +33,9 @@ type PersonGenericCardProps = WithClassName<TypedEntry<TypePersonSkeleton>>;
  * Renders a Person as a uniform card tile with role/company supertitle.
  */
 export function PersonGenericCard(props: PersonGenericCardProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { avatar, shortBio } = fields;
   const { fullName, role, companyName } = extractPersonDisplayData(fields);
   const supertitle = [role, companyName].filter(Boolean).join(" · ");
@@ -45,14 +48,14 @@ export function PersonGenericCard(props: PersonGenericCardProps) {
       data-variant="generic"
     >
       {avatar && (
-        <CardThumbnail>
+        <CardThumbnail {...getProps("avatar")}>
           <ComponentResolver data={avatar} layoutType="avatar" />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">
         {supertitle && <CardAction className="text-sm">{supertitle}</CardAction>}
-        <CardTitle>{fullName}</CardTitle>
-        <CardDescription>{shortBio}</CardDescription>
+        <CardTitle {...getProps("firstName")}>{fullName}</CardTitle>
+        <CardDescription {...getProps("shortBio")}>{shortBio}</CardDescription>
       </CardHeader>
     </CardLink>
   );

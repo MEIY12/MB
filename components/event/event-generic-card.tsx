@@ -5,6 +5,7 @@
  */
 import type { Entry } from "contentful";
 
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import {
   CardAction,
@@ -37,7 +38,9 @@ type EventGenericCardProps = WithClassName<TypedEntry<TypeEventSkeleton>>;
  * ```
  */
 export function EventGenericCard(props: EventGenericCardProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, editorialThumbnail, teaser, eventStart } = fields;
 
   return (
@@ -48,14 +51,14 @@ export function EventGenericCard(props: EventGenericCardProps) {
       data-variant="generic"
     >
       {editorialThumbnail && (
-        <CardThumbnail>
+        <CardThumbnail {...getProps("editorialThumbnail")}>
           <ComponentResolver data={editorialThumbnail} />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">
         <CardAction className="text-sm">{formatEventDateTime(eventStart)}</CardAction>
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{teaser}</CardDescription>
+        <CardTitle {...getProps("title")}>{title}</CardTitle>
+        <CardDescription {...getProps("teaser")}>{teaser}</CardDescription>
       </CardHeader>
     </CardLink>
   );

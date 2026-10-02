@@ -4,6 +4,7 @@
  * Generic FAQ layout: question heading + rich text answer.
  * Used automatically by ComponentResolver for "faqItem" content type.
  */
+import { usePreviewProps } from "@/components/preview";
 import type { TypedEntry, WithClassName } from "@/components/rendering";
 import { ContentfulRichText } from "@/components/rich-text";
 import type { TypeFaqItemSkeleton } from "@/types/contentful";
@@ -26,13 +27,17 @@ type FaqItemProps = WithClassName<TypedEntry<TypeFaqItemSkeleton>>;
  * <ComponentResolver data={faqItemEntry} layoutType="generic" />
  * ```
  */
-export function FaqItem({ fields, className }: FaqItemProps) {
+export function FaqItem({ sys, fields, className }: FaqItemProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { answer, question } = fields;
 
   return (
     <div data-component="faq-item" data-variant="generic">
-      <h3 className="text-lg font-semibold">{question}</h3>
-      <ContentfulRichText document={answer} className={className} />
+      <h3 className="text-lg font-semibold" {...getProps("question")}>
+        {question}
+      </h3>
+      <ContentfulRichText document={answer} className={className} {...getProps("answer")} />
     </div>
   );
 }

@@ -9,6 +9,7 @@ import type { Entry } from "contentful";
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardThumbnail, CardTitle } from "@/components/ui/card";
@@ -41,7 +42,9 @@ type LocationEditorialCardProps = WithClassName<TypedEntry<TypeLocationSkeleton>
  * ```
  */
 export function LocationEditorialCard(props: LocationEditorialCardProps) {
-  const { fields, className, address, layout = "Right" } = props;
+  const { sys, fields, className, address, layout = "Right" } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { locationName, editorialThumbnail, phone, address: coordinates } = fields;
   const { getByKey } = useMicrocopy();
 
@@ -57,15 +60,21 @@ export function LocationEditorialCard(props: LocationEditorialCardProps) {
         data-variant="editorial"
       >
         {editorialThumbnail && (
-          <CardThumbnail className={cn(layout === "Left" && "@lg:order-2")}>
+          <CardThumbnail
+            className={cn(layout === "Left" && "@lg:order-2")}
+            {...getProps("editorialThumbnail")}
+          >
             <ComponentResolver data={editorialThumbnail} />
           </CardThumbnail>
         )}
         <CardHeader className="h-fit @lg:my-auto @lg:py-4">
-          <CardTitle>{locationName}</CardTitle>
+          <CardTitle {...getProps("locationName")}>{locationName}</CardTitle>
           <CardDescription>
             {phone && (
-              <p className="text-muted-foreground mt-1 flex items-center text-sm">
+              <p
+                className="text-muted-foreground mt-1 flex items-center text-sm"
+                {...getProps("phone")}
+              >
                 <PhoneIcon className="mr-2 h-4 w-4" weight="fill" />
                 {phone}
               </p>

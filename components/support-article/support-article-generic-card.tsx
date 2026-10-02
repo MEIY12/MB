@@ -5,6 +5,7 @@
  */
 import type { Entry } from "contentful";
 
+import { usePreviewProps } from "@/components/preview";
 import { type TypedEntry, type WithClassName } from "@/components/rendering";
 import { CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CardLink } from "@/components/ui/card-link";
@@ -26,7 +27,9 @@ type SupportArticleGenericCardProps = WithClassName<TypedEntry<TypeSupportArticl
  * Renders a support article as a uniform card tile (title + teaser, no image).
  */
 export function SupportArticleGenericCard(props: SupportArticleGenericCardProps) {
-  const { fields, className } = props;
+  const { sys, fields, className } = props;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { title, teaser } = fields;
 
   return (
@@ -37,8 +40,8 @@ export function SupportArticleGenericCard(props: SupportArticleGenericCardProps)
       data-variant="generic"
     >
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">
-        <CardTitle>{title}</CardTitle>
-        <CardDescription>{teaser}</CardDescription>
+        <CardTitle {...getProps("title")}>{title}</CardTitle>
+        <CardDescription {...getProps("teaser")}>{teaser}</CardDescription>
       </CardHeader>
     </CardLink>
   );
