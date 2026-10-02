@@ -43,7 +43,7 @@ import { LayoutResolver, type CollectionLayoutType, type CollectionItem } from "
 | `layout`         | `CollectionLayoutType` | Yes      | The layout arrangement (e.g., "Default", "Carousel")                           |
 | `items`          | `CollectionItem[]`     | Yes      | Array of Contentful entries to render                                          |
 | `itemLayoutType` | `LayoutType`           | No       | How to render individual items (overrides auto-resolution)                     |
-| `isCurated`      | `boolean`              | No       | CuratedCollection context — affects Default item layout resolution             |
+| `isCurated`      | `boolean`              | No       | Curated `collection` context — affects Default item layout resolution          |
 | `variant`        | `LayoutVariant`        | No       | Grid column config (`"optimal"`, `"block"`) or carousel `"single"` / `"multi"` |
 | `className`      | `string`               | No       | Additional CSS classes for the layout wrapper                                  |
 
@@ -58,7 +58,7 @@ import { LayoutResolver, type CollectionLayoutType, type CollectionItem } from "
 
 ## The `collection` Content Type
 
-`collection` replaces the `curatedCollection` / `basicCollection` split. Its CMS `layout` dropdown has its own values, which `components/collection/collection.tsx` (`resolveCollectionLayout`) maps onto the registry layouts above. These strings must match the Contentful dropdown exactly.
+The `collection` content type's CMS `layout` dropdown has its own values, which `components/collection/collection.tsx` (`resolveCollectionLayout`) maps onto the registry layouts above. These strings must match the Contentful dropdown exactly.
 
 | CMS layout          | `LayoutResolver` layout | `variant` | Item `layoutType`                     |
 | ------------------- | ----------------------- | --------- | ------------------------------------- |
@@ -91,10 +91,10 @@ When adding an item type to a collection and its label comes out as "Untitled", 
 
 When `itemLayoutType` is omitted, `resolveItemLayoutType` picks the card variant:
 
-| Context                         | 1 item | 2+ items |
-| ------------------------------- | ------ | -------- |
-| contentHub / standard           | `card` | `card`   |
-| CuratedCollection (`isCurated`) | `hero` | `card`   |
+| Context                    | 1 item | 2+ items |
+| -------------------------- | ------ | -------- |
+| contentHub / standard      | `card` | `card`   |
+| `collection` (`isCurated`) | `hero` | `card`   |
 
 ## How It Works
 
@@ -129,7 +129,7 @@ When you use `LayoutResolver`:
 
 ## Real-World Example
 
-Here's how `BasicCollection` uses `LayoutResolver`:
+Here's how a collection component uses `LayoutResolver`:
 
 ```tsx
 import {
@@ -138,7 +138,7 @@ import {
   LayoutResolver,
 } from "@/components/rendering";
 
-export function BasicCollection({ fields }: BasicCollectionProps) {
+export function Collection({ fields }: CollectionProps) {
   const { heading, items, layout } = fields;
 
   return (

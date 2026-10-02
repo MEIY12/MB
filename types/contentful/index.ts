@@ -1,9 +1,4 @@
 export type { TypeAlert, TypeAlertFields, TypeAlertSkeleton } from "./TypeAlert";
-export type {
-  TypeBasicCollection,
-  TypeBasicCollectionFields,
-  TypeBasicCollectionSkeleton,
-} from "./TypeBasicCollection";
 export type { TypeBlogPost, TypeBlogPostFields, TypeBlogPostSkeleton } from "./TypeBlogPost";
 export type {
   TypeCallToAction,
@@ -21,11 +16,6 @@ export type {
   TypeContentHubFields,
   TypeContentHubSkeleton,
 } from "./TypeContentHub";
-export type {
-  TypeCuratedCollection,
-  TypeCuratedCollectionFields,
-  TypeCuratedCollectionSkeleton,
-} from "./TypeCuratedCollection";
 export type {
   TypeDisclaimer,
   TypeDisclaimerFields,

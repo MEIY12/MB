@@ -2,9 +2,7 @@
  * Collection Component
  *
  * Renders a `collection` entry: heading, intro, and CMS-authored items arranged
- * in one of nine layouts. This single type replaces the split between
- * `curatedCollection` (visual layouts + theme) and `basicCollection`
- * (accordion / tabs / grid).
+ * in one of nine layouts.
  *
  * Theme (Default / Subtle / Emphasized) applies to every layout, including
  * Accordion and Tabs. When theme is "Emphasized", the accent color of the first

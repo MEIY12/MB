@@ -4,13 +4,11 @@
  * Aggregates every per-type render config into a single ordered list for the registry.
  */
 import alert from "./alert";
-import basicCollection from "./basic-collection";
 import blogPost from "./blog-post";
 import callToAction from "./call-to-action";
 import caseStudy from "./case-study";
 import collection from "./collection";
 import contentHub from "./content-hub";
-import curatedCollection from "./curated-collection";
 import disclaimer from "./disclaimer";
 import dynamicCollection from "./dynamic-collection";
 import event from "./event";
@@ -31,13 +29,11 @@ import uniquePage from "./unique-page";
  */
 export const contentTypeConfigs = [
   alert,
-  basicCollection,
   blogPost,
   callToAction,
   caseStudy,
   collection,
   contentHub,
-  curatedCollection,
   disclaimer,
   dynamicCollection,
   event,

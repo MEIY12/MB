@@ -7,13 +7,11 @@ import type {
 } from "contentful";
 
 import type { TypeAlertSkeleton } from "./TypeAlert";
-import type { TypeBasicCollectionSkeleton } from "./TypeBasicCollection";
 import type { TypeBlogPostSkeleton } from "./TypeBlogPost";
 import type { TypeCallToActionSkeleton } from "./TypeCallToAction";
 import type { TypeCaseStudySkeleton } from "./TypeCaseStudy";
 import type { TypeCollectionSkeleton } from "./TypeCollection";
 import type { TypeContentHubSkeleton } from "./TypeContentHub";
-import type { TypeCuratedCollectionSkeleton } from "./TypeCuratedCollection";
 import type { TypeDynamicCollectionSkeleton } from "./TypeDynamicCollection";
 import type { TypeEventSkeleton } from "./TypeEvent";
 import type { TypeFlexFragmentSkeleton } from "./TypeFlexFragment";
@@ -44,12 +42,10 @@ export interface TypeUniquePageFields {
   content: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<
       | TypeAlertSkeleton
-      | TypeBasicCollectionSkeleton
       | TypeBlogPostSkeleton
       | TypeCallToActionSkeleton
       | TypeCaseStudySkeleton
       | TypeCollectionSkeleton
-      | TypeCuratedCollectionSkeleton
       | TypeDynamicCollectionSkeleton
       | TypeEventSkeleton
       | TypeFlexFragmentSkeleton

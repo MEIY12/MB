@@ -233,7 +233,7 @@ export default blogPostConfig;
 
 ### Collection layouts
 
-`ComponentResolver` (above) renders one entry. A second, separate registry — `LayoutResolver` / `components/rendering/layout-registry.ts` — renders a _collection_ of entries (collection, contentHub, etc.; `curatedCollection` / `basicCollection` are superseded by `collection` and pending removal) as a grid, carousel, accordion, or tabs.
+`ComponentResolver` (above) renders one entry. A second, separate registry — `LayoutResolver` / `components/rendering/layout-registry.ts` — renders a _collection_ of entries (collection, contentHub, etc.) as a grid, carousel, accordion, or tabs.
 
 - `CollectionLayoutType` (`"Default" | "Grid" | "Carousel" | "Accordion" | "Tabs"`) is a **different type** from the per-entry `LayoutType` (`page`/`generic`/`card`/`hero`/`editorial`/specialty) used above — don't conflate them.
 - The `CollectionLayoutType` string keys in `layoutRegistry` must match the Contentful dropdown field's option values **exactly**. There's no compile-time link between the CMS field and this registry — a mismatched or renamed dropdown option fails silently (falls through to the default case in `resolveItemLayoutType`) rather than a build error.

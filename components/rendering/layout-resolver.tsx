@@ -33,7 +33,7 @@ type LayoutResolverProps = {
   /** Optional variant override (e.g., "optimal" for grid). If not provided, uses the default variant for the layout type. */
   variant?: LayoutVariant;
   /**
-   * Whether this is a CuratedCollection.
+   * Whether this is a curated collection.
    * Affects Default item layout: curated 1→editorial / >1→card; otherwise always card.
    */
   isCurated?: boolean;

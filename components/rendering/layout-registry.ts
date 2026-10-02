@@ -76,12 +76,11 @@ export type LayoutComponentProps = {
  * All supported layout type names.
  * These map to Contentful field values for layout selection.
  *
- * `Default` and `Grid` both resolve to the responsive `GridLayout` — `Default`
- * is what `curatedCollection` uses, `Grid` is what `basicCollection` uses.
+ * `Default` and `Grid` both resolve to the responsive `GridLayout`.
  */
 export type CollectionLayoutType =
-  | "Default" // Responsive grid (curatedCollection)
-  | "Grid" // Responsive grid (basicCollection)
+  | "Default" // Responsive grid
+  | "Grid" // Responsive grid (alias of Default)
   | "Carousel" // Single-item hero carousel
   | "Accordion" // Collapsible accordion
   | "Tabs"; // Tabbed panels
@@ -109,7 +108,7 @@ type LayoutRegistry = Record<CollectionLayoutType, LayoutComponent>;
  */
 export const layoutRegistry: LayoutRegistry = {
   Default: GridLayout, // Responsive grid
-  Grid: GridLayout, // Responsive grid (basicCollection alias)
+  Grid: GridLayout, // Responsive grid (alias of Default)
   Carousel: CarouselLayout, // Single-item hero carousel
   Accordion: AccordionLayout, // Collapsible accordion
   Tabs: TabsLayout, // Tabbed panels
@@ -127,7 +126,7 @@ export type LayoutVariant = GridVariant | CarouselVariant;
  */
 export const layoutVariantMap: Partial<Record<CollectionLayoutType, LayoutVariant>> = {
   Default: "default", // Standard responsive grid (2→3 cols)
-  Grid: "default", // basicCollection alias — same variant as Default
+  Grid: "default", // alias of Default — same variant
   // Carousel, Accordion, and Tabs don't use variants
 };
 
@@ -163,8 +162,8 @@ export function isRegisteredLayout(layoutType: string): layoutType is Collection
 /** Options for resolving item layout types */
 type ResolveItemLayoutOptions = {
   /**
-   * Whether the collection is a CuratedCollection.
-   * CuratedCollections promote a single item to hero; contentHub / other
+   * Whether the collection is curated.
+   * Curated collections promote a single item to hero; contentHub / other
    * Default collections always use typed cards.
    */
   isCurated?: boolean;
@@ -203,7 +202,7 @@ type ResolveItemLayoutOptions = {
  *
  * @param layout - The collection layout type
  * @param itemCount - The number of items in the collection
- * @param options - Optional configuration (e.g., isCurated for CuratedCollection)
+ * @param options - Optional configuration (e.g., isCurated for curated collections)
  * @returns The resolved LayoutType for rendering items
  *
  * @example

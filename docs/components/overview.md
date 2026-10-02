@@ -440,8 +440,6 @@ All components include `data-component` and `data-variant` attributes on their r
 | `quote`              | `generic`, `hero`, `editorial`                                       |
 | `flex-fragment`      | `generic`, `accordion`, `panel`                                      |
 | `faq-item`           | `generic`, `accordion`                                               |
-| `curated-collection` | `generic`                                                            |
-| `basic-collection`   | `generic`                                                            |
 | `collection`         | `generic`                                                            |
 | `dynamic-collection` | `generic`                                                            |
 | `alert`              | `generic`                                                            |

@@ -1,8 +1,8 @@
 /**
  * Collection Header Component
  *
- * Shared header component for collection-type components (CuratedCollection,
- * BasicCollection, DynamicCollection). Renders heading, introduction,
+ * Shared header component for collection-type components (Collection,
+ * DynamicCollection). Renders heading, introduction,
  * and view more buttons with consistent styling.
  */
 import type { Document } from "@contentful/rich-text-types";

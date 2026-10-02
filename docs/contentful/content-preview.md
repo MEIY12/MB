@@ -83,7 +83,7 @@ The route redirects to `/[locale]/component/[id]`. That page is **draft-only** (
 
 Use Pattern B for embedded/registry types, including:
 
-`alert`, `basicCollection`, `callToAction`, `collection`, `curatedCollection`, `disclaimer`, `dynamicCollection`, `factoid`, `faqItem`, `flexFragment`, `mediaWrapper`, `organization`, `quote`
+`alert`, `callToAction`, `collection`, `disclaimer`, `dynamicCollection`, `factoid`, `faqItem`, `flexFragment`, `mediaWrapper`, `organization`, `quote`
 
 In Contentful, add a preview URL for each content type. Pick Pattern A or Pattern B based on whether the type is routed or embedded — the template is the same for every type in that group.
 

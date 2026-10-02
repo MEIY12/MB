@@ -147,15 +147,13 @@ Extending a content type for personalization is a CMS-side change — done via t
 
 Currently extended in this space (per the generated types in `types/contentful/`):
 
-| Content type        | Registered component config                          |
-| ------------------- | ---------------------------------------------------- |
-| `alert`             | `components/rendering/configs/alert.ts`              |
-| `basicCollection`   | `components/rendering/configs/basic-collection.ts`   |
-| `callToAction`      | `components/rendering/configs/call-to-action.ts`     |
-| `collection`        | `components/rendering/configs/collection.ts`         |
-| `curatedCollection` | `components/rendering/configs/curated-collection.ts` |
+| Content type   | Registered component config                      |
+| -------------- | ------------------------------------------------ |
+| `alert`        | `components/rendering/configs/alert.ts`          |
+| `callToAction` | `components/rendering/configs/call-to-action.ts` |
+| `collection`   | `components/rendering/configs/collection.ts`     |
 
-`alert`, `basicCollection`, `callToAction`, and `curatedCollection` were already registered content types before personalization was added — no component code changed when they were extended, which is the point of routing everything through `ComponentResolver` (see [Adding New Personalizable Content](#adding-new-personalizable-content) below). Re-run `bun run generate:types` after extending additional content types in Contentful, so `nt_experiences` shows up on their generated skeleton types.
+`alert`, `callToAction`, and `collection` were already registered content types before personalization was added — no component code changed when they were extended, which is the point of routing everything through `ComponentResolver` (see [Adding New Personalizable Content](#adding-new-personalizable-content) below). Re-run `bun run generate:types` after extending additional content types in Contentful, so `nt_experiences` shows up on their generated skeleton types.
 
 The `nt_experience`, `nt_audience`, and `nt_mergetag` content types themselves (installed by the Contentful Personalization app) are generated too — see `types/contentful/TypeNt_experience.ts`, `TypeNt_audience.ts`, `TypeNt_mergetag.ts`.
 
