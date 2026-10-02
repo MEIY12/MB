@@ -1,4 +1,5 @@
 export type { TypeAlert, TypeAlertFields, TypeAlertSkeleton } from "./TypeAlert";
+export type { TypeBanner, TypeBannerFields, TypeBannerSkeleton } from "./TypeBanner";
 export type { TypeBlogPost, TypeBlogPostFields, TypeBlogPostSkeleton } from "./TypeBlogPost";
 export type {
   TypeCallToAction,

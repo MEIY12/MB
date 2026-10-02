@@ -5,6 +5,7 @@
  */
 export const REGISTERED_CONTENT_TYPE_IDS = [
   "alert",
+  "banner",
   "blogPost",
   "callToAction",
   "caseStudy",

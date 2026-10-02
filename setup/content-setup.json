@@ -1347,6 +1347,7 @@
             "validations": [
               {
                 "linkContentType": [
+                  "banner",
                   "callToAction",
                   "person",
                   "blogPost",
@@ -3383,6 +3384,266 @@
             "id": "u7mxu3c3bkd0"
           }
         },
+        "id": "banner",
+        "type": "ContentType",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        }
+      },
+      "displayField": "internalName",
+      "name": "🖼️ Banner",
+      "description": "Full-width hero banner with heading, body, media, and buttons. Positioned content over or beside media. Reference from any hero field.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal name",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "unique": true
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "Default",
+                "Subtle",
+                "Emphasized",
+                "Inherit"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "Default"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "heading",
+          "name": "Heading",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "validations": [],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "type": "RichText",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "size": {
+                "max": 500
+              }
+            },
+            {
+              "enabledMarks": [
+                "bold",
+                "italic",
+                "underline"
+              ],
+              "message": "Only bold, italic, and underline marks are allowed"
+            },
+            {
+              "enabledNodeTypes": [
+                "asset-hyperlink",
+                "embedded-entry-inline",
+                "entry-hyperlink",
+                "hyperlink"
+              ],
+              "message": "Only link to asset, inline entry, link to entry, and link to Url nodes are allowed"
+            },
+            {
+              "nodes": {
+                "embedded-entry-inline": [
+                  {
+                    "linkContentType": [
+                      "disclaimer",
+                      "nt_mergetag"
+                    ],
+                    "message": null
+                  }
+                ]
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "media",
+          "name": "Media",
+          "type": "Link",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "linkContentType": [
+                "mediaWrapper"
+              ]
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "linkType": "Entry"
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "type": "Array",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "size": {
+                "max": 2
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "link",
+                  "person",
+                  "blogPost",
+                  "caseStudy",
+                  "contentHub",
+                  "uniquePage",
+                  "supportArticle",
+                  "location",
+                  "event"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          }
+        },
+        {
+          "id": "contentPosition",
+          "name": "Content position",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "top-left",
+                "top-center",
+                "top-right",
+                "middle-left",
+                "middle-center",
+                "middle-right",
+                "bottom-left",
+                "bottom-center",
+                "bottom-right"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "middle-center"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "mediaPosition",
+          "name": "Media position",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "Background",
+                "Left Half",
+                "Right Half"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "Background"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "size",
+          "name": "Size",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "Full Height",
+                "Large",
+                "Medium",
+                "Small"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "Medium"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "nt_experiences",
+          "name": "Optimization",
+          "type": "Array",
+          "localized": false,
+          "required": false,
+          "validations": [],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "nt_experience"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          }
+        }
+      ]
+    },
+    {
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "u7mxu3c3bkd0"
+          }
+        },
         "id": "callToAction",
         "type": "ContentType",
         "createdAt": "2026-09-27T21:11:18.910Z",
@@ -4790,6 +5051,7 @@
             "validations": [
               {
                 "linkContentType": [
+                  "banner",
                   "callToAction",
                   "blogPost",
                   "caseStudy",
@@ -7415,6 +7677,124 @@
             "helpText": "Specify message for the alert."
           },
           "widgetId": "richTextEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "nt_experiences",
+          "widgetId": "4QYnIIKna8TpXegJp3oSBi",
+          "widgetNamespace": "app"
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "default",
+        "type": "EditorInterface",
+        "space": {
+          "sys": {
+            "id": "u7mxu3c3bkd0",
+            "type": "Link",
+            "linkType": "Space"
+          }
+        },
+        "contentType": {
+          "sys": {
+            "id": "banner",
+            "type": "Link",
+            "linkType": "ContentType"
+          }
+        },
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        }
+      },
+      "editors": [
+        {
+          "settings": {},
+          "widgetId": "default-editor",
+          "widgetNamespace": "editor-builtin"
+        },
+        {
+          "settings": {},
+          "widgetId": "reference-tree",
+          "widgetNamespace": "editor-builtin"
+        },
+        {
+          "settings": {},
+          "widgetId": "tags-editor",
+          "widgetNamespace": "editor-builtin"
+        },
+        {
+          "settings": {},
+          "widgetId": "4QYnIIKna8TpXegJp3oSBi",
+          "widgetNamespace": "app"
+        }
+      ],
+      "controls": [
+        {
+          "fieldId": "internalName",
+          "settings": {
+            "helpText": "Internal label that improves content search in Contentful."
+          },
+          "widgetId": "singleLine",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "theme",
+          "settings": {
+            "helpText": "Choose visual override based on values stored in Global Settings or inherited from asset wrapper."
+          },
+          "widgetId": "dropdown",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "heading",
+          "settings": {
+            "helpText": "Specify a heading to contextualize this collection."
+          },
+          "widgetId": "singleLine",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "body",
+          "widgetId": "richTextEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "media",
+          "settings": {
+            "helpText": "Image or video shown with the banner.",
+            "showLinkEntityAction": true,
+            "showCreateEntityAction": true
+          },
+          "widgetId": "entryCardEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "link",
+          "widgetId": "entryLinksEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "contentPosition",
+          "settings": {
+            "helpText": "Where the heading, body, and buttons sit within the banner."
+          },
+          "widgetId": "2ODNwxJF7SfcvZrOcZCb3D",
+          "widgetNamespace": "app"
+        },
+        {
+          "fieldId": "mediaPosition",
+          "widgetId": "dropdown",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "size",
+          "widgetId": "dropdown",
           "widgetNamespace": "builtin"
         },
         {

@@ -6,6 +6,7 @@ import type {
   LocaleCode,
 } from "contentful";
 
+import type { TypeBannerSkeleton } from "./TypeBanner";
 import type { TypeBlogPostSkeleton } from "./TypeBlogPost";
 import type { TypeCallToActionSkeleton } from "./TypeCallToAction";
 import type { TypeCaseStudySkeleton } from "./TypeCaseStudy";
@@ -25,6 +26,7 @@ export interface TypeContentHubFields {
   editorialThumbnail: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
   hero?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<
+      | TypeBannerSkeleton
       | TypeBlogPostSkeleton
       | TypeCallToActionSkeleton
       | TypeCaseStudySkeleton

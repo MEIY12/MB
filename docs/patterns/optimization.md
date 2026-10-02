@@ -150,6 +150,7 @@ Currently extended in this space (per the generated types in `types/contentful/`
 | Content type   | Registered component config                      |
 | -------------- | ------------------------------------------------ |
 | `alert`        | `components/rendering/configs/alert.ts`          |
+| `banner`       | `components/rendering/configs/banner.ts`         |
 | `callToAction` | `components/rendering/configs/call-to-action.ts` |
 | `collection`   | `components/rendering/configs/collection.ts`     |
 

@@ -2,7 +2,7 @@
  * App Setup Script
  *
  * Installs the marketplace apps this project's demos rely on: Phosphor Icon,
- * Color Picker, Image Focal Point, and Operating Hours. Each install is an
+ * Color Picker, Image Focal Point, Theme Config, and Operating Hours. Each install is an
  * idempotent PUT via the Management API — safe to re-run.
  *
  * Prerequisites:
@@ -69,6 +69,12 @@ const APPS: { id: string; name: string; parameters: Record<string, unknown> }[] 
   {
     id: "342Q2DqCjmsdN5BJCEPkrJ",
     name: "Image Focal Point",
+    parameters: {},
+  },
+  {
+    // Field editor for `banner.contentPosition` (assigned via editorInterfaces in content-setup.json)
+    id: "2ODNwxJF7SfcvZrOcZCb3D",
+    name: "Theme Config",
     parameters: {},
   },
   {

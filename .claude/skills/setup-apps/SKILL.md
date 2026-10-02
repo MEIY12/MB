@@ -1,6 +1,6 @@
 ---
 name: setup-apps
-description: Installs the marketplace apps this project needs (Phosphor Icon, Color Picker, Image Focal Point, Operating Hours) into this project's space via the Management API. Triggers on "set up apps", "install apps", "provision apps".
+description: Installs the marketplace apps this project needs (Phosphor Icon, Color Picker, Image Focal Point, Theme Config, Operating Hours) into this project's space via the Management API. Triggers on "set up apps", "install apps", "provision apps".
 ---
 
 # Setup Apps
@@ -14,7 +14,8 @@ Runs `.claude/skills/setup-apps/setup-apps.ts`, which installs (idempotent PUT v
 1. **Phosphor Icon** (`mTgsS49vytEQZvNWn2hXO`) — attached to `navigationItem.icon`
 2. **Color Picker** (`4Vy3oAINwRgnxakoTz06tG`) — default Black/White theme
 3. **Image Focal Point** (`342Q2DqCjmsdN5BJCEPkrJ`) — no config
-4. **Operating Hours** (`5fz65P27iDtUFLF3LQwOdW`) — attached to `location.operatingHours`, Mon–Fri 9–5 default
+4. **Theme Config** (`2ODNwxJF7SfcvZrOcZCb3D`) — field editor for `banner.contentPosition`, no config
+5. **Operating Hours** (`5fz65P27iDtUFLF3LQwOdW`) — attached to `location.operatingHours`, Mon–Fri 9–5 default
 
 Safe to re-run — every install is an idempotent PUT.
 

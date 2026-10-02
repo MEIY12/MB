@@ -4,6 +4,7 @@
  * Aggregates every per-type render config into a single ordered list for the registry.
  */
 import alert from "./alert";
+import banner from "./banner";
 import blogPost from "./blog-post";
 import callToAction from "./call-to-action";
 import caseStudy from "./case-study";
@@ -29,6 +30,7 @@ import uniquePage from "./unique-page";
  */
 export const contentTypeConfigs = [
   alert,
+  banner,
   blogPost,
   callToAction,
   caseStudy,

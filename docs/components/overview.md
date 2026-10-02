@@ -437,6 +437,7 @@ All components include `data-component` and `data-variant` attributes on their r
 | `unique-page`        | `page`, `generic`                                                    |
 | `content-hub`        | `page`, `generic`, `editorial`                                       |
 | `call-to-action`     | `generic`, `card`, `hero`, `editorial`, `embedded-block`             |
+| `banner`             | `generic` (also used for `hero`; reference from `hero` fields)       |
 | `quote`              | `generic`, `hero`, `editorial`                                       |
 | `flex-fragment`      | `generic`, `accordion`, `panel`                                      |
 | `faq-item`           | `generic`, `accordion`                                               |
