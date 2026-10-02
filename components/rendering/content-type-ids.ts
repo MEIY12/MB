@@ -9,6 +9,7 @@ export const REGISTERED_CONTENT_TYPE_IDS = [
   "blogPost",
   "callToAction",
   "caseStudy",
+  "collection",
   "contentHub",
   "curatedCollection",
   "disclaimer",

@@ -38,14 +38,14 @@ import { LayoutResolver, type CollectionLayoutType, type CollectionItem } from "
 
 ## LayoutResolver Props
 
-| Prop             | Type                   | Required | Description                                                        |
-| ---------------- | ---------------------- | -------- | ------------------------------------------------------------------ |
-| `layout`         | `CollectionLayoutType` | Yes      | The layout arrangement (e.g., "Default", "Carousel")               |
-| `items`          | `CollectionItem[]`     | Yes      | Array of Contentful entries to render                              |
-| `itemLayoutType` | `LayoutType`           | No       | How to render individual items (overrides auto-resolution)         |
-| `isCurated`      | `boolean`              | No       | CuratedCollection context — affects Default item layout resolution |
-| `variant`        | `LayoutVariant`        | No       | Grid column config override (e.g. `"optimal"`, `"block"`)          |
-| `className`      | `string`               | No       | Additional CSS classes for the layout wrapper                      |
+| Prop             | Type                   | Required | Description                                                                    |
+| ---------------- | ---------------------- | -------- | ------------------------------------------------------------------------------ |
+| `layout`         | `CollectionLayoutType` | Yes      | The layout arrangement (e.g., "Default", "Carousel")                           |
+| `items`          | `CollectionItem[]`     | Yes      | Array of Contentful entries to render                                          |
+| `itemLayoutType` | `LayoutType`           | No       | How to render individual items (overrides auto-resolution)                     |
+| `isCurated`      | `boolean`              | No       | CuratedCollection context — affects Default item layout resolution             |
+| `variant`        | `LayoutVariant`        | No       | Grid column config (`"optimal"`, `"block"`) or carousel `"single"` / `"multi"` |
+| `className`      | `string`               | No       | Additional CSS classes for the layout wrapper                                  |
 
 ## Available Layouts
 
@@ -55,6 +55,37 @@ import { LayoutResolver, type CollectionLayoutType, type CollectionItem } from "
 | `Carousel`  | `CarouselLayout`  | Single-item full-width carousel |
 | `Accordion` | `AccordionLayout` | Expandable/collapsible sections |
 | `Tabs`      | `TabsLayout`      | Tabbed navigation between items |
+
+## The `collection` Content Type
+
+`collection` replaces the `curatedCollection` / `basicCollection` split. Its CMS `layout` dropdown has its own values, which `components/collection/collection.tsx` (`resolveCollectionLayout`) maps onto the registry layouts above. These strings must match the Contentful dropdown exactly.
+
+| CMS layout          | `LayoutResolver` layout | `variant` | Item `layoutType`                     |
+| ------------------- | ----------------------- | --------- | ------------------------------------- |
+| `Default`           | `Default`               | `optimal` | auto (1 → `hero`, 2+ → `card`)        |
+| `Analogous`         | `Default`               | `optimal` | `generic`                             |
+| `Grid`              | `Grid`                  | —         | auto (`card`)                         |
+| `Carousel (Full)`   | `Carousel`              | `single`  | `hero`                                |
+| `Carousel (Multi)`  | `Carousel`              | `multi`   | `editorial`                           |
+| `Stack`             | `Default`               | `block`   | `editorial`                           |
+| `Alternating Stack` | `Default`               | `block`   | `editorial`, Left/Right alternating   |
+| `Accordion`         | `Accordion`             | —         | `accordion` (fallback row, see below) |
+| `Tabs`              | `Tabs`                  | —         | `panel`                               |
+
+`theme` (Default / Subtle / Emphasized) applies to every layout, including Accordion and Tabs. The styles live in `components/ui/section-theme.ts` (`sectionVariants`), shared with `dynamicCollection` so the two always match. Subtle and Emphasized are full-bleed bands: a viewport-wide `::before` sits behind the content, so the background spans edge to edge while content stays in the container. Both use the same `py-24` padding.
+
+**Row and tab titles:** Accordion fallback rows and Tabs triggers get their label from `getEntryDisplayTitle` (`lib/contentful/utils.ts`). It checks `question`, `heading`, `title`, `name`, `label` in that order, with per-type rules first for entries that lack those fields:
+
+| Content type   | Title                                                                                                        |
+| -------------- | ------------------------------------------------------------------------------------------------------------ |
+| `person`       | `firstName lastName`                                                                                         |
+| `location`     | `locationName`                                                                                               |
+| `mediaWrapper` | `altText`                                                                                                    |
+| `quote`        | Quote text without surrounding quotes, cut to 60 chars with `…`; falls back to the first attribution's title |
+
+When adding an item type to a collection and its label comes out as "Untitled", add a case there.
+
+**Accordion fallback:** only `event`, `faqItem`, `flexFragment`, and `supportArticle` register an `accordion` layout. `AccordionLayout` wraps any other item type in a generic `AccordionItem` (trigger = the entry's display title, content = its `generic` layout) so Radix never receives a non-`AccordionItem` child.
 
 ## Item Layout Resolution (`Default`)
 

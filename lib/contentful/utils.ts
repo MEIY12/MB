@@ -73,6 +73,7 @@
 import { splitEncoding } from "@contentful/content-source-maps";
 import { Entry, EntrySkeletonType } from "contentful";
 
+import { stripQuotes } from "../utils";
 import { CONTENT_TYPES } from "./config";
 import { type IconData, isContentfulEntry } from "./types";
 
@@ -187,8 +188,14 @@ export function cleanEncodedText(value: string | undefined | null): string | und
  *   1. question - Used by FaqItem
  *   2. heading - Used by FlexFragment
  *   3. title - Used by UniquePage, BlogPost, CaseStudy, Event
- *   4. name - Used by Person, Organization, Location
+ *   4. name - Used by Organization
  *   5. label - Used by Link entries
+ *
+ * Content types whose title lives in a differently-named field are handled first:
+ *   - person       → "First Last" (firstName + lastName)
+ *   - location     → locationName
+ *   - mediaWrapper → altText
+ *   - quote        → quote text truncated to 60 chars, else first attribution's name
  *
  * @param entry - A Contentful entry
  * @param fallback - Fallback text if no title field is found (default: "Untitled")
@@ -198,7 +205,7 @@ export function cleanEncodedText(value: string | undefined | null): string | und
  * ```ts
  * getEntryDisplayTitle(faqItem)      // => "How do I reset my password?"
  * getEntryDisplayTitle(flexFragment) // => "Getting Started"
- * getEntryDisplayTitle(person)       // => "Jane Doe"
+ * getEntryDisplayTitle(person)       // => "Jane Doe" (firstName + lastName)
  * getEntryDisplayTitle(unknownEntry) // => "Untitled"
  * getEntryDisplayTitle(entry, "No title") // => "No title" (custom fallback)
  * ```
@@ -210,7 +217,36 @@ export function getEntryDisplayTitle(entry: Entry, fallback = "Untitled"): strin
     title?: string;
     name?: string;
     label?: string;
+    firstName?: string;
+    lastName?: string;
+    locationName?: string;
+    altText?: string;
+    quote?: string;
+    attribution?: unknown[];
   }>(entry);
+
+  // Types with non-standard title fields
+  switch (getContentType(entry)) {
+    case "person": {
+      const fullName = [fields.firstName, fields.lastName].filter(Boolean).join(" ");
+      if (fullName) return fullName;
+      break;
+    }
+    case "location":
+      if (fields.locationName) return fields.locationName;
+      break;
+    case "mediaWrapper":
+      if (fields.altText) return fields.altText;
+      break;
+    case "quote": {
+      const text = stripQuotes(fields.quote);
+      if (text) return text.length > 60 ? `${text.slice(0, 60).trimEnd()}…` : text;
+      // No quote text: fall back to the first attribution's own title (person or org)
+      const first = fields.attribution?.find(isContentfulEntry);
+      if (first) return getEntryDisplayTitle(first as Entry, fallback);
+      break;
+    }
+  }
 
   return (
     fields.question || fields.heading || fields.title || fields.name || fields.label || fallback

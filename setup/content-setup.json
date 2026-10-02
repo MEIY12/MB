@@ -1622,7 +1622,8 @@
                       "quote",
                       "callToAction",
                       "alert",
-                      "curatedCollection"
+                      "curatedCollection",
+                      "collection"
                     ],
                     "message": null
                   }
@@ -1951,6 +1952,7 @@
                       "basicCollection",
                       "quote",
                       "curatedCollection",
+                      "collection",
                       "mediaWrapper"
                     ],
                     "message": null
@@ -2169,6 +2171,7 @@
                       "basicCollection",
                       "dynamicCollection",
                       "curatedCollection",
+                      "collection",
                       "mediaWrapper"
                     ],
                     "message": null
@@ -2694,6 +2697,7 @@
                     "linkContentType": [
                       "basicCollection",
                       "curatedCollection",
+                      "collection",
                       "dynamicCollection",
                       "quote",
                       "mediaWrapper",
@@ -4091,6 +4095,7 @@
                       "organization",
                       "link",
                       "curatedCollection",
+                      "collection",
                       "dynamicCollection",
                       "alert"
                     ],
@@ -4246,6 +4251,7 @@
                       "basicCollection",
                       "dynamicCollection",
                       "curatedCollection",
+                      "collection",
                       "event",
                       "alert",
                       "callToAction",
@@ -4526,6 +4532,274 @@
                 "Carousel",
                 "Stack",
                 "Alternating Stack"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "Default"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "nt_experiences",
+          "name": "Optimization",
+          "type": "Array",
+          "localized": false,
+          "required": false,
+          "validations": [
+          ],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "nt_experience"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          }
+        }
+      ]
+    },
+    {
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "u7mxu3c3bkd0"
+          }
+        },
+        "id": "collection",
+        "type": "ContentType",
+        "createdAt": "2026-09-27T21:11:19.924Z",
+        "updatedAt": "2026-09-27T22:36:52.682Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 3,
+        "publishedAt": "2026-09-27T22:36:52.682Z",
+        "firstPublishedAt": "2026-09-27T21:11:29.170Z",
+        "createdBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "4TufL3NRElci5VhmPhD3P6"
+          }
+        },
+        "updatedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "AppDefinition",
+            "id": "4QYnIIKna8TpXegJp3oSBi"
+          }
+        },
+        "publishedCounter": 2,
+        "version": 4,
+        "publishedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "AppDefinition",
+            "id": "4QYnIIKna8TpXegJp3oSBi"
+          }
+        },
+        "urn": "crn:contentful:::content:spaces/u7mxu3c3bkd0/environments/master/content_types/collection"
+      },
+      "displayField": "internalName",
+      "name": "🗄️ Collection",
+      "description": "Collection gathering items for display as grids, carousels, stacks, accordions, or tabs.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal name",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "unique": true
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "heading",
+          "name": "Heading",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "size": {
+                "max": 80
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "introduction",
+          "name": "Introduction",
+          "type": "RichText",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "size": {
+                "max": 300
+              }
+            },
+            {
+              "enabledMarks": [
+                "bold",
+                "italic",
+                "underline"
+              ],
+              "message": "Only bold, italic, and underline marks are allowed"
+            },
+            {
+              "enabledNodeTypes": [
+                "entry-hyperlink",
+                "hyperlink",
+                "asset-hyperlink",
+                "embedded-entry-inline"
+              ],
+              "message": "Only link to entry, link to Url, and link to asset nodes are allowed"
+            },
+            {
+              "nodes": {
+                "embedded-entry-inline": [
+                  {
+                    "linkContentType": [
+                      "nt_mergetag"
+                    ],
+                    "message": null
+                  }
+                ]
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "viewMoreLink",
+          "name": "View more link",
+          "type": "Array",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "size": {
+                "max": 2
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "contentHub",
+                  "uniquePage",
+                  "link"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          }
+        },
+        {
+          "id": "items",
+          "name": "Items",
+          "type": "Array",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "size": {
+                "max": 10
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "organization",
+                  "person",
+                  "blogPost",
+                  "caseStudy",
+                  "contentHub",
+                  "supportArticle",
+                  "uniquePage",
+                  "location",
+                  "event",
+                  "quote",
+                  "callToAction",
+                  "mediaWrapper",
+                  "faqItem",
+                  "flexFragment"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          }
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "Default",
+                "Subtle",
+                "Emphasized"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "Default"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "layout",
+          "name": "Layout",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "Default",
+                "Analogous",
+                "Grid",
+                "Carousel (Full)",
+                "Carousel (Multi)",
+                "Stack",
+                "Alternating Stack",
+                "Accordion",
+                "Tabs"
               ]
             }
           ],
@@ -5055,6 +5329,7 @@
                 "linkContentType": [
                   "event",
                   "curatedCollection",
+                  "collection",
                   "dynamicCollection",
                   "basicCollection",
                   "callToAction",
@@ -8902,6 +9177,145 @@
         },
         {
           "fieldId": "nt_mergetag_id"
+        }
+      ]
+    },
+    {
+      "sys": {
+        "id": "default",
+        "type": "EditorInterface",
+        "space": {
+          "sys": {
+            "id": "u7mxu3c3bkd0",
+            "type": "Link",
+            "linkType": "Space"
+          }
+        },
+        "version": 4,
+        "createdAt": "2026-09-27T21:11:29.254Z",
+        "createdBy": {
+          "sys": {
+            "id": "4TufL3NRElci5VhmPhD3P6",
+            "type": "Link",
+            "linkType": "User"
+          }
+        },
+        "updatedAt": "2026-09-27T22:36:53.310Z",
+        "updatedBy": {
+          "sys": {
+            "id": "4QYnIIKna8TpXegJp3oSBi",
+            "type": "Link",
+            "linkType": "AppDefinition"
+          }
+        },
+        "contentType": {
+          "sys": {
+            "id": "collection",
+            "type": "Link",
+            "linkType": "ContentType"
+          }
+        },
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        }
+      },
+      "editors": [
+        {
+          "settings": {
+          },
+          "widgetId": "default-editor",
+          "widgetNamespace": "editor-builtin"
+        },
+        {
+          "settings": {
+          },
+          "widgetId": "reference-tree",
+          "widgetNamespace": "editor-builtin"
+        },
+        {
+          "settings": {
+          },
+          "widgetId": "tags-editor",
+          "widgetNamespace": "editor-builtin"
+        },
+        {
+          "settings": {
+          },
+          "widgetId": "4QYnIIKna8TpXegJp3oSBi",
+          "widgetNamespace": "app"
+        }
+      ],
+      "controls": [
+        {
+          "fieldId": "internalName",
+          "settings": {
+            "helpText": "Internal label that improves content search in Contentful."
+          },
+          "widgetId": "singleLine",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "heading",
+          "settings": {
+            "helpText": "Specify a heading to contextualize this collection."
+          },
+          "widgetId": "singleLine",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "introduction",
+          "settings": {
+            "helpText": "Specify an introduction to further help users understand this collection."
+          },
+          "widgetId": "richTextEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "viewMoreLink",
+          "settings": {
+            "helpText": "Specify a target destination a user could visit to see similar items.",
+            "bulkEditing": false,
+            "showLinkEntityAction": true,
+            "showCreateEntityAction": true
+          },
+          "widgetId": "entryLinksEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "items",
+          "settings": {
+            "helpText": "Specify items within this collection.",
+            "bulkEditing": false,
+            "showLinkEntityAction": true,
+            "showCreateEntityAction": true
+          },
+          "widgetId": "entryLinksEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "theme",
+          "settings": {
+            "helpText": "Choose color override based on values stored in Global Settings."
+          },
+          "widgetId": "radio",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "layout",
+          "settings": {
+            "helpText": "Choose visual layout and behavior across certain breakpoints."
+          },
+          "widgetId": "dropdown",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "nt_experiences",
+          "widgetId": "4QYnIIKna8TpXegJp3oSBi",
+          "widgetNamespace": "app"
         }
       ]
     }

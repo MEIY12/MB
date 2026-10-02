@@ -22,11 +22,11 @@ CONTENTFUL_SPACE_ID=your-space-id
 CONTENTFUL_ENVIRONMENT_ID=your-environment-id
 ```
 
-| Variable                    | Description                                                                                   |
-| ---------------------------- | ----------------------------------------------------------------------------------------------- |
-| `ENABLE_CONTENTFUL_P13N`    | Feature flag. Everything below is a no-op unless this is exactly `"true"`.                      |
-| `CONTENTFUL_SPACE_ID`       | The Optimization SDK's `spaceId` config value — the same Contentful space ID used elsewhere.    |
-| `CONTENTFUL_ENVIRONMENT_ID` | The Optimization SDK's environment slug — the same Contentful environment ID used elsewhere.    |
+| Variable                    | Description                                                                                  |
+| --------------------------- | -------------------------------------------------------------------------------------------- |
+| `ENABLE_CONTENTFUL_P13N`    | Feature flag. Everything below is a no-op unless this is exactly `"true"`.                   |
+| `CONTENTFUL_SPACE_ID`       | The Optimization SDK's `spaceId` config value — the same Contentful space ID used elsewhere. |
+| `CONTENTFUL_ENVIRONMENT_ID` | The Optimization SDK's environment slug — the same Contentful environment ID used elsewhere. |
 
 `getP13nClientId()`/`getP13nEnvironmentId()` (`lib/contentful/env.ts`) now delegate to `getSpaceId()`/`getEnvironment()` — the Optimization SDK reuses the main Contentful space/environment credentials instead of separate ones.
 
@@ -152,9 +152,10 @@ Currently extended in this space (per the generated types in `types/contentful/`
 | `alert`             | `components/rendering/configs/alert.ts`              |
 | `basicCollection`   | `components/rendering/configs/basic-collection.ts`   |
 | `callToAction`      | `components/rendering/configs/call-to-action.ts`     |
+| `collection`        | `components/rendering/configs/collection.ts`         |
 | `curatedCollection` | `components/rendering/configs/curated-collection.ts` |
 
-All four were already registered content types before personalization was added — no component code changed when they were extended, which is the point of routing everything through `ComponentResolver` (see [Adding New Personalizable Content](#adding-new-personalizable-content) below). Re-run `bun run generate:types` after extending additional content types in Contentful, so `nt_experiences` shows up on their generated skeleton types.
+`alert`, `basicCollection`, `callToAction`, and `curatedCollection` were already registered content types before personalization was added — no component code changed when they were extended, which is the point of routing everything through `ComponentResolver` (see [Adding New Personalizable Content](#adding-new-personalizable-content) below). Re-run `bun run generate:types` after extending additional content types in Contentful, so `nt_experiences` shows up on their generated skeleton types.
 
 The `nt_experience`, `nt_audience`, and `nt_mergetag` content types themselves (installed by the Contentful Personalization app) are generated too — see `types/contentful/TypeNt_experience.ts`, `TypeNt_audience.ts`, `TypeNt_mergetag.ts`.
 

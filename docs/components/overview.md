@@ -442,6 +442,7 @@ All components include `data-component` and `data-variant` attributes on their r
 | `faq-item`           | `generic`, `accordion`                                               |
 | `curated-collection` | `generic`                                                            |
 | `basic-collection`   | `generic`                                                            |
+| `collection`         | `generic`                                                            |
 | `dynamic-collection` | `generic`                                                            |
 | `alert`              | `generic`                                                            |
 | `factoid`            | `generic`                                                            |

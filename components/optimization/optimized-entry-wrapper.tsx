@@ -19,8 +19,8 @@
 import { OptimizedEntry } from "@contentful/optimization-react-web";
 import type { ReactNode } from "react";
 
-import type { ContentfulEntry } from "@/components/rendering";
 import { useDraftMode } from "@/components/preview";
+import type { ContentfulEntry } from "@/components/rendering";
 
 import { useIsP13nEnabled } from "./optimization-provider";
 

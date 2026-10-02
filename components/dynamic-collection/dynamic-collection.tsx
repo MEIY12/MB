@@ -9,7 +9,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-import { sectionVariants } from "@/components/curated-collection/curated-collection";
 import { useMicrocopy } from "@/components/global-settings";
 import { useDraftMode } from "@/components/preview";
 import {
@@ -21,6 +20,7 @@ import {
 } from "@/components/rendering";
 import { CollectionHeader } from "@/components/ui/collection-header";
 import { PhosphorIcon } from "@/components/ui/phosphor-icon";
+import { sectionVariants } from "@/components/ui/section-theme";
 import { extractClickThroughButtons } from "@/lib/contentful";
 import { cn } from "@/lib/utils";
 import type { TypeDynamicCollectionSkeleton } from "@/types/contentful";

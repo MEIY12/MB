@@ -12,6 +12,11 @@ export type {
 } from "./TypeCallToAction";
 export type { TypeCaseStudy, TypeCaseStudyFields, TypeCaseStudySkeleton } from "./TypeCaseStudy";
 export type {
+  TypeCollection,
+  TypeCollectionFields,
+  TypeCollectionSkeleton,
+} from "./TypeCollection";
+export type {
   TypeContentHub,
   TypeContentHubFields,
   TypeContentHubSkeleton,

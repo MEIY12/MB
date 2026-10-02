@@ -6,6 +6,6 @@
  */
 
 export { AccordionLayout } from "./accordion-layout";
-export { CarouselLayout } from "./carousel-layout";
+export { CarouselLayout, type CarouselVariant } from "./carousel-layout";
 export { GridLayout, getGridClasses, type GridVariant } from "./grid-layout";
 export { TabsLayout } from "./tabs-layout";

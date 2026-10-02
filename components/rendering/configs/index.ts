@@ -8,6 +8,7 @@ import basicCollection from "./basic-collection";
 import blogPost from "./blog-post";
 import callToAction from "./call-to-action";
 import caseStudy from "./case-study";
+import collection from "./collection";
 import contentHub from "./content-hub";
 import curatedCollection from "./curated-collection";
 import disclaimer from "./disclaimer";
@@ -34,6 +35,7 @@ export const contentTypeConfigs = [
   blogPost,
   callToAction,
   caseStudy,
+  collection,
   contentHub,
   curatedCollection,
   disclaimer,

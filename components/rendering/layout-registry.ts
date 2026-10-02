@@ -50,7 +50,7 @@ import type { LayoutType } from "./component-registry";
 // =============================================================================
 
 import { AccordionLayout, CarouselLayout, GridLayout, TabsLayout } from "./layouts";
-import type { GridVariant } from "./layouts";
+import type { CarouselVariant, GridVariant } from "./layouts";
 import type { ComponentResolverInput } from "./types";
 
 // =============================================================================
@@ -115,8 +115,12 @@ export const layoutRegistry: LayoutRegistry = {
   Tabs: TabsLayout, // Tabbed panels
 };
 
-/** Layout variants (grid column configs). Carousel/Accordion/Tabs have no variants. */
-export type LayoutVariant = GridVariant;
+/**
+ * Layout variants: grid column configs, or carousel single/multi.
+ * Only an explicit `variant` prop uses the carousel values (`layoutVariantMap`
+ * defaults are grid-only). Accordion/Tabs have no variants.
+ */
+export type LayoutVariant = GridVariant | CarouselVariant;
 
 /**
  * Maps layout names to their default variants.
