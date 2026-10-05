@@ -5,6 +5,7 @@
  * Used in author bylines and lists where only the photo is needed.
  */
 import { MediaWrapper } from "@/components/media-wrapper";
+import { usePreviewProps } from "@/components/preview";
 import type { TypedEntry, WithClassName } from "@/components/rendering";
 import { isContentfulEntry } from "@/lib/contentful";
 import { cn } from "@/lib/utils";
@@ -38,11 +39,14 @@ type PersonAvatarProps = WithClassName<TypedEntry<TypePersonSkeleton>> & {
  * ```
  */
 export function PersonAvatar({
+  sys,
   fields,
   size = 64,
   variant = "full",
   className,
 }: PersonAvatarProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { avatar } = fields;
 
   // Check if avatar is a resolved MediaWrapper entry
@@ -66,6 +70,7 @@ export function PersonAvatar({
       className={cn("relative h-full w-full overflow-hidden", className)}
       data-component="person"
       data-variant="avatar"
+      {...getProps("avatar")}
     >
       <MediaWrapper {...avatar} variant="fill" />
     </div>

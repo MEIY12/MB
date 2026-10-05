@@ -10,7 +10,7 @@
 import { useEffect, useRef, useState } from "react";
 
 import { useMicrocopy } from "@/components/global-settings";
-import { useDraftMode } from "@/components/preview";
+import { useDraftMode, usePreviewProps } from "@/components/preview";
 import {
   type CollectionItem,
   type ContentfulEntry,
@@ -33,11 +33,14 @@ type DynamicCollectionProps = WithClassName<TypedEntry<TypeDynamicCollectionSkel
  * Renders a dynamicCollection entry: fixed first-page listing + optional "view more" link.
  */
 export function DynamicCollection({
+  sys,
   fields,
   dynamicContentEntries = [],
   className,
 }: DynamicCollectionProps) {
   const { heading, introduction, viewMoreLink, theme, collectionType, displayOrder } = fields;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { getByKey } = useMicrocopy();
   const isDraftMode = useDraftMode();
 
@@ -92,6 +95,8 @@ export function DynamicCollection({
       >
         <CollectionHeader
           heading={heading}
+          headingProps={getProps("heading")}
+          introductionProps={getProps("introduction")}
           introduction={introduction}
           viewMoreLink={viewMoreLink}
           theme={theme === "Emphasized" ? "Bold" : "Default"}

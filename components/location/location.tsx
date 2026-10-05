@@ -7,6 +7,7 @@
 import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
+import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { CONTENT_TYPES } from "@/lib/contentful";
@@ -149,7 +150,7 @@ function toOperatingHoursRecord(
  * <ComponentResolver data={locationEntry} layoutType="page" extraProps={{ address }} />
  * ```
  */
-export function Location({ fields, address, locale = "en-US", className }: LocationProps) {
+export function Location({ sys, fields, address, locale = "en-US", className }: LocationProps) {
   const {
     locationName,
     editorialThumbnail,
@@ -158,6 +159,8 @@ export function Location({ fields, address, locale = "en-US", className }: Locat
     email,
     operatingHours,
   } = fields;
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { getByKey } = useMicrocopy();
 
   const closedLabel = getByKey("location.closedLabel", "Closed");
@@ -180,13 +183,20 @@ export function Location({ fields, address, locale = "en-US", className }: Locat
         <div className="relative container grid gap-8 py-12 md:grid-cols-2 md:py-24">
           <div className="flex flex-col justify-center">
             <Breadcrumb items={[{ label: locationLabel, href: CONTENT_TYPES.location.prefix }]} />
-            <h1 className="mb-6 text-4xl leading-tight font-bold md:text-5xl">{locationName}</h1>
+            <h1
+              className="mb-6 text-4xl leading-tight font-bold md:text-5xl"
+              {...getProps("locationName")}
+            >
+              {locationName}
+            </h1>
 
             <dl className="mb-6 space-y-4 text-sm">
               {locationStr && (
                 <div>
                   <dt className="font-medium">{getByKey("location.addressLabel", "Address")}</dt>
-                  <dd className="text-muted-foreground">{locationStr}</dd>
+                  <dd className="text-muted-foreground" {...getProps("address")}>
+                    {locationStr}
+                  </dd>
                   {coordinates && (
                     <dd className="mt-1">
                       <Link
@@ -204,7 +214,7 @@ export function Location({ fields, address, locale = "en-US", className }: Locat
               {phone && (
                 <div>
                   <dt className="font-medium">{getByKey("location.phoneLabel", "Phone")}</dt>
-                  <dd>
+                  <dd {...getProps("phone")}>
                     <Link href={`tel:${phone}`} className="text-primary hover:underline">
                       {phone}
                     </Link>
@@ -214,7 +224,7 @@ export function Location({ fields, address, locale = "en-US", className }: Locat
               {email && (
                 <div>
                   <dt className="font-medium">{getByKey("location.emailLabel", "Email")}</dt>
-                  <dd>
+                  <dd {...getProps("email")}>
                     <Link href={`mailto:${email}`} className="text-primary hover:underline">
                       {email}
                     </Link>
@@ -225,7 +235,10 @@ export function Location({ fields, address, locale = "en-US", className }: Locat
           </div>
         </div>
         {editorialThumbnail && (
-          <div className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2">
+          <div
+            className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2"
+            {...getProps("editorialThumbnail")}
+          >
             <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
           </div>
         )}
@@ -236,7 +249,7 @@ export function Location({ fields, address, locale = "en-US", className }: Locat
           <h2 className="sectionHeading">
             {getByKey("location.hoursLabel", "Hours of Operation")}
           </h2>
-          <dl className="grid gap-2 md:max-w-md">
+          <dl className="grid gap-2 md:max-w-md" {...getProps("operatingHours")}>
             {sortedHours.map(([day, hours]) => (
               <div
                 key={day}

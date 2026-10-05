@@ -22,6 +22,7 @@
  * 2. `grep -rn "REMOVE WHEN SOURCE MAPS RETURN"` and delete every tag + this file.
  * 3. Delete the "Inspector mode tagging" rules in `AGENTS.md` and the docs.
  */
+
 "use client";
 
 import { ContentfulLivePreview } from "@contentful/live-preview";

@@ -4,6 +4,7 @@
  * Renders contextual alert messages with different severity levels.
  * Supports Caution, Default, Informational, and Warning types.
  */
+import { usePreviewProps } from "@/components/preview";
 import type { TypedEntry, WithClassName } from "@/components/rendering";
 import { ContentfulRichText } from "@/components/rich-text";
 import { PhosphorIcon } from "@/components/ui/phosphor-icon";
@@ -74,7 +75,9 @@ export const alertStyles: Record<AlertType, AlertConfig> = {
  * <ComponentResolver data={alertEntry} />
  * ```
  */
-export function Alert({ fields, className }: AlertProps) {
+export function Alert({ sys, fields, className }: AlertProps) {
+  // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
+  const { getProps } = usePreviewProps({ sys });
   const { type = "Default", heading, message } = fields;
   const config = alertStyles[type];
 
@@ -96,10 +99,14 @@ export function Alert({ fields, className }: AlertProps) {
           className={cn("mt-0.5 h-5 w-5 shrink-0", config.iconClass)}
         />
         <div className="flex items-center gap-2 space-y-1 in-[section]:block">
-          {heading && <p className="mb-0 leading-tight font-medium">{heading}</p>}
+          {heading && (
+            <p className="mb-0 leading-tight font-medium" {...getProps("heading")}>
+              {heading}
+            </p>
+          )}
           {message && (
             <div className="text-sm [&_p]:leading-relaxed">
-              <ContentfulRichText document={message} />
+              <ContentfulRichText document={message} {...getProps("message")} />
             </div>
           )}
         </div>
