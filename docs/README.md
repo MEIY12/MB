@@ -137,10 +137,11 @@ Here's a quick reference to the most important files in the codebase:
 
 ### AI Tooling & Contributing
 
-| File                              | Purpose                                                                 |
-| --------------------------------- | ----------------------------------------------------------------------- |
-| `AGENTS.md`                       | Canonical AI agent instructions — architecture, patterns, anti-patterns |
-| [Contributing](./contributing.md) | Code style and commenting conventions                                   |
+| File                                                | Purpose                                                                 |
+| --------------------------------------------------- | ----------------------------------------------------------------------- |
+| `AGENTS.md`                                         | Canonical AI agent instructions — architecture, patterns, anti-patterns |
+| [Contributing](./contributing.md)                   | Code style and commenting conventions                                   |
+| [Contributing Upstream](./contributing-upstream.md) | Sending changes and content model updates back from a fork              |
 
 ## Getting Help
 

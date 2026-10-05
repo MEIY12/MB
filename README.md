@@ -13,7 +13,7 @@ A **seed codebase** for spinning up Contentful + Next.js + TypeScript demos. Sol
 
 ### 1. Fork This Repo
 
-This is a seed codebase — fork it into a new repo per prospect/demo (via your Git host's "Fork" or "Use this template" button, or `git clone` + push to a new remote), then clone your fork.
+This is a seed codebase — use your Git host's **Fork** button to make a new repo per prospect/demo, then clone your fork. Use a real fork (not "Use this template" or clone + push to a new remote): a fork keeps its git history linked to this repo, which is what lets you [send improvements back](./docs/contributing-upstream.md).
 
 ### 2. Install Dependencies
 

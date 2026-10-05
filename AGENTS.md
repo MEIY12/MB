@@ -426,6 +426,15 @@ The short version: file header → section dividers → JSDoc on exports → num
 
 ---
 
+## Contributing changes upstream
+
+Forks of this repo may send generic improvements back via PR. When asked to prepare one, follow [`docs/contributing-upstream.md`](./docs/contributing-upstream.md). The two rules agents most often break:
+
+- **Never edit `setup/content-setup.json`** in a PR. Content model changes go in a migration script in `setup/migrations/`; the maintainer re-exports the JSON.
+- **Strip prospect-specific content** (names, branding, copy, env values) and commit regenerated types only for the content types that changed.
+
+---
+
 ## Key files reference
 
 | File                             | Purpose                                                                              |
