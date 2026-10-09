@@ -21,7 +21,7 @@ Safe to re-run any time — re-enabling an already-enabled Timeline is a no-op P
 
 ## Known gotcha: fresh environments
 
-On a just-created space/environment (e.g. immediately after `create-space`), the CMA can 404 on `GET .../ui_config` with `"UIConfig does not exist"` — the resource is created lazily and isn't there yet. The script retries this fetch up to 5 times with a 5s delay before giving up. If it still fails after retries, wait a bit longer and re-run the script standalone; no need to redo anything else.
+On a just-created space/environment (e.g. immediately after `create-space`), the CMA 404s on `GET .../ui_config` with `"UIConfig does not exist"` — nothing creates it lazily. The script treats that 404 as "no config yet" and creates it with a versionless `PUT`. No retries or waiting needed.
 
 ## Prerequisites
 

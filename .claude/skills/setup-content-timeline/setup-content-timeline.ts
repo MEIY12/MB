@@ -62,44 +62,32 @@ type UIConfigSys = { version: number };
 // typed loosely here rather than pulled from `contentful-management`'s UIConfigProps.
 type UIConfig = { sys: UIConfigSys } & Record<string, unknown>;
 
-const UI_CONFIG_READY_RETRIES = 5;
-const UI_CONFIG_READY_RETRY_DELAY_MS = 5000;
-
 /**
  * On a just-created environment, UIConfig doesn't exist yet — the CMA 404s
- * with "UIConfig does not exist" until something (another API call, or a
- * visit to the space in the web app) lazily creates it. Retry with a fixed
- * delay rather than failing immediately, since this settles within ~30s in
- * practice (e.g. by the time create-space's other setup steps finish).
+ * with "UIConfig does not exist" and nothing creates it lazily. Treat that as
+ * "no config yet" (null) so main() can create it with a versionless PUT.
  */
-async function fetchUiConfigWhenReady(): Promise<UIConfig> {
-  for (let attempt = 1; attempt <= UI_CONFIG_READY_RETRIES; attempt++) {
-    try {
-      return await cma<UIConfig>(UI_CONFIG_PATH);
-    } catch (error) {
-      const isNotFound = (error as Error).message.includes("UIConfig does not exist");
-      if (!isNotFound || attempt === UI_CONFIG_READY_RETRIES) {
-        throw error;
-      }
-      console.log(
-        `… UIConfig not ready yet on a fresh environment, retrying (${attempt}/${UI_CONFIG_READY_RETRIES})`
-      );
-      await new Promise((r) => setTimeout(r, UI_CONFIG_READY_RETRY_DELAY_MS));
-    }
+async function fetchUiConfig(): Promise<UIConfig | null> {
+  try {
+    return await cma<UIConfig>(UI_CONFIG_PATH);
+  } catch (error) {
+    if ((error as Error).message.includes("UIConfig does not exist")) return null;
+    throw error;
   }
-  throw new Error("unreachable");
 }
 
 async function main() {
   // 1. Fetch the current UI Config — the PUT below must round-trip every
   // existing field (homeViews, entryListViews, etc.) or Contentful will drop them.
-  const uiConfig = await fetchUiConfigWhenReady();
+  // null on a fresh environment, where the PUT below creates it instead.
+  const uiConfig = await fetchUiConfig();
 
   // 2. Merge in the timeline field and PUT it back, versioned via the sys header
   // (same pattern the CMA uses for every other space-level config resource).
+  // No version header when creating — a versionless PUT is how the CMA creates it.
   await cma<UIConfig>(UI_CONFIG_PATH, {
     method: "PUT",
-    headers: { "X-Contentful-Version": String(uiConfig.sys.version) },
+    headers: uiConfig ? { "X-Contentful-Version": String(uiConfig.sys.version) } : {},
     body: JSON.stringify({
       ...uiConfig,
       sys: undefined,

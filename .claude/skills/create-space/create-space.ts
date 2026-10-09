@@ -170,12 +170,20 @@ async function main() {
     console.warn(`⚠ Could not create "${EMPTY_ENV_ID}" environment: ${(error as Error).message}`);
   }
 
-  // 4. Create an API key scoped to the working environment for CDA/CPA access.
+  // 4. Create an API key for CDA/CPA access, enabled on every environment and
+  // alias that exists: "master", plus "main" (alias) and "empty" if created.
+  const keyEnvironmentIds = [
+    "master",
+    ...(aliasCreated ? [MAIN_ENV_ID] : []),
+    ...(emptyEnvCreated ? [EMPTY_ENV_ID] : []),
+  ];
   const apiKey = await cma<ApiKeyResponse>(`/spaces/${spaceId}/api_keys`, {
     method: "POST",
     body: JSON.stringify({
       name: spaceName,
-      environments: [{ sys: { type: "Link", linkType: "Environment", id: environmentId } }],
+      environments: keyEnvironmentIds.map((id) => ({
+        sys: { type: "Link", linkType: "Environment", id },
+      })),
     }),
   });
   const previewApiKey = await cma<PreviewApiKeyResponse>(
