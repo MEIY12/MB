@@ -29,6 +29,9 @@ export interface TypeGlobalSettingsFields {
       TypeLinkSkeleton | TypeNavigationItemSkeleton | TypeUniquePageSkeleton
     >
   >;
+  mobileNavigation?: EntryFieldTypes.Array<
+    EntryFieldTypes.EntryLink<TypeLinkSkeleton | TypeNavigationItemSkeleton>
+  >;
   footerNavigation?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<
       TypeLinkSkeleton | TypeNavigationItemSkeleton | TypeUniquePageSkeleton

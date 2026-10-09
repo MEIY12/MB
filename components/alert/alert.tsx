@@ -98,7 +98,7 @@ export function Alert({ sys, fields, className }: AlertProps) {
           name={config.icon}
           className={cn("mt-0.5 h-5 w-5 shrink-0", config.iconClass)}
         />
-        <div className="flex items-center gap-2 space-y-1 in-[section]:block">
+        <div className="mobile:flex-col mobile:items-start mobile:gap-0 flex items-center gap-2 space-y-1 in-[section]:block">
           {heading && (
             <p className="mb-0 leading-tight font-medium" {...getProps("heading")}>
               {heading}

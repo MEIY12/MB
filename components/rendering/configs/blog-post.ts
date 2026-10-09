@@ -7,6 +7,7 @@
 import {
   BlogPost,
   BlogPostCard,
+  BlogPostCardMobile,
   BlogPostEditorialCard,
   BlogPostGenericCard,
   BlogPostHero,
@@ -27,6 +28,10 @@ const blogPostConfig: ContentTypeRenderConfig<TypeBlogPostSkeleton> = {
     hero: BlogPostHero,
     // editorial is a 50/50 promo card (carousel + 50/50 promos)
     editorial: BlogPostEditorialCard,
+  },
+  // Only used on /mobile; anything not listed falls back to `layouts` above
+  mobile: {
+    card: BlogPostCardMobile,
   },
 };
 

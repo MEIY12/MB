@@ -6,13 +6,13 @@
  */
 import { MapPinIcon, PhoneIcon } from "@phosphor-icons/react/ssr";
 import type { Entry } from "contentful";
-import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
 import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardThumbnail, CardTitle } from "@/components/ui/card";
+import { Link } from "@/components/ui/link";
 import { resolveEntryUrl } from "@/lib/contentful";
 import { type GeocodedAddress, formatShortAddress } from "@/lib/geocoding";
 import { cn } from "@/lib/utils";

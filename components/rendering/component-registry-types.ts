@@ -98,4 +98,10 @@ export type ContentTypeLayouts<T extends EntrySkeletonType> = Partial<
 export type ContentTypeRenderConfig<T extends EntrySkeletonType> = {
   readonly typename: ContentTypeId;
   readonly layouts: ContentTypeLayouts<T>;
+  /**
+   * Optional overrides used only on the mobile route (`useRenderMode() === "mobile"`).
+   * Same shape as `layouts`. Any layout not listed here falls back to the web
+   * component, so add only the variants that should look different on mobile.
+   */
+  readonly mobile?: ContentTypeLayouts<T>;
 };

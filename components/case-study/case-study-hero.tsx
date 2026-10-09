@@ -6,12 +6,12 @@
  * (own-page chrome, see case-study.tsx).
  */
 import type { Entry } from "contentful";
-import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
 import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/components/ui/link";
 import { CONTENT_TYPES, extractFirstAttributionName, resolveEntryUrl } from "@/lib/contentful";
 import { cn } from "@/lib/utils";
 import type { TypeCaseStudySkeleton } from "@/types/contentful";

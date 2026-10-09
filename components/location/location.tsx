@@ -4,12 +4,11 @@
  * Renders a location page from Contentful with name, address, contact info, and hours.
  * Used automatically by ComponentResolver for "location" content type.
  */
-import Link from "next/link";
-
 import { useMicrocopy } from "@/components/global-settings";
 import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
+import { Link } from "@/components/ui/link";
 import { CONTENT_TYPES } from "@/lib/contentful";
 import type { GeocodedAddress } from "@/lib/geocoding";
 import { cn } from "@/lib/utils";

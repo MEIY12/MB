@@ -10,12 +10,11 @@
  * breaking the layout. `contentPosition` values are written by the Theme
  * Config app and must match the keys in `CONTENT_POSITION_CLASSES` exactly.
  */
-import Link from "next/link";
-
 import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { ContentfulRichText } from "@/components/rich-text";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/components/ui/link";
 import { getBackgroundTheme } from "@/lib/color";
 import { extractClickThroughButtons, extractMediaAccentColor } from "@/lib/contentful";
 import { cn } from "@/lib/utils";

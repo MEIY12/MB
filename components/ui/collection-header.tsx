@@ -7,12 +7,12 @@
  */
 import type { Document } from "@contentful/rich-text-types";
 import type { Entry } from "contentful";
-import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
 import { ContentfulRichText } from "@/components/rich-text";
 import { Button } from "@/components/ui/button";
 import { IconText } from "@/components/ui/icon-text";
+import { Link } from "@/components/ui/link";
 import { type IconData } from "@/components/ui/phosphor-icon";
 import {
   extractLinkData,

@@ -6,6 +6,7 @@
  */
 import {
   CallToActionCard,
+  CallToActionCardMobile,
   CallToActionEditorialCard,
   CallToActionEmbeddedBlock,
   CallToActionGenericCard,
@@ -25,6 +26,10 @@ const callToActionConfig: ContentTypeRenderConfig<TypeCallToActionSkeleton> = {
     // editorial is a 50/50 promo card (carousel + 50/50 promos)
     editorial: CallToActionEditorialCard,
     "embedded-block": CallToActionEmbeddedBlock,
+  },
+  // Only used on /mobile; anything not listed falls back to `layouts` above
+  mobile: {
+    card: CallToActionCardMobile,
   },
 };
 

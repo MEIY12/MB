@@ -5,13 +5,13 @@
  * `layout` prop controls which side the image renders on for Alternating Stack collections.
  */
 import type { Entry } from "contentful";
-import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
 import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardThumbnail, CardTitle } from "@/components/ui/card";
+import { Link } from "@/components/ui/link";
 import { resolveEntryUrl } from "@/lib/contentful";
 import { cn } from "@/lib/utils";
 import type { TypeContentHubSkeleton } from "@/types/contentful";

@@ -149,7 +149,7 @@
         "id": "globalSettings",
         "type": "ContentType",
         "createdAt": "2026-09-27T21:11:16.984Z",
-        "updatedAt": "2026-09-27T21:11:22.273Z",
+        "updatedAt": "2026-10-09T16:27:20.901Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -157,8 +157,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:11:22.273Z",
+        "publishedVersion": 9,
+        "publishedAt": "2026-10-09T16:27:20.901Z",
         "firstPublishedAt": "2026-09-27T21:11:22.273Z",
         "createdBy": {
           "sys": {
@@ -174,8 +174,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 5,
+        "version": 10,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -375,6 +375,34 @@
                   "link",
                   "flexFragment",
                   "uniquePage"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          }
+        },
+        {
+          "id": "mobileNavigation",
+          "name": "Mobile Navigation",
+          "type": "Array",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "size": {
+                "max": 5
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "navigationItem",
+                  "link"
                 ]
               }
             ],
@@ -1186,7 +1214,7 @@
         "id": "contentHub",
         "type": "ContentType",
         "createdAt": "2026-09-27T21:11:17.242Z",
-        "updatedAt": "2026-09-27T21:11:23.161Z",
+        "updatedAt": "2026-10-02T13:40:27.083Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -1194,8 +1222,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:11:23.161Z",
+        "publishedVersion": 3,
+        "publishedAt": "2026-10-02T13:40:27.083Z",
         "firstPublishedAt": "2026-09-27T21:11:23.161Z",
         "createdBy": {
           "sys": {
@@ -1211,8 +1239,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 2,
+        "version": 4,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -1415,7 +1443,7 @@
         "id": "blogPost",
         "type": "ContentType",
         "createdAt": "2026-09-27T21:11:17.876Z",
-        "updatedAt": "2026-09-27T21:11:24.652Z",
+        "updatedAt": "2026-10-02T03:23:07.557Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -1423,8 +1451,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:11:24.652Z",
+        "publishedVersion": 5,
+        "publishedAt": "2026-10-02T03:23:07.557Z",
         "firstPublishedAt": "2026-09-27T21:11:24.652Z",
         "createdBy": {
           "sys": {
@@ -1440,8 +1468,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 3,
+        "version": 6,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -1613,7 +1641,7 @@
                       "link",
                       "disclaimer"
                     ],
-                    "message": null
+                    "message": ""
                   }
                 ],
                 "entry-hyperlink": [
@@ -1624,7 +1652,7 @@
                       "alert",
                       "collection"
                     ],
-                    "message": null
+                    "message": ""
                   }
                 ]
               }
@@ -1693,7 +1721,7 @@
         "id": "caseStudy",
         "type": "ContentType",
         "createdAt": "2026-09-27T21:11:17.891Z",
-        "updatedAt": "2026-09-27T21:11:25.127Z",
+        "updatedAt": "2026-10-02T03:23:06.531Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -1701,8 +1729,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:11:25.127Z",
+        "publishedVersion": 5,
+        "publishedAt": "2026-10-02T03:23:06.531Z",
         "firstPublishedAt": "2026-09-27T21:11:25.127Z",
         "createdBy": {
           "sys": {
@@ -1718,8 +1746,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 3,
+        "version": 6,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -1952,7 +1980,7 @@
                       "collection",
                       "mediaWrapper"
                     ],
-                    "message": null
+                    "message": ""
                   }
                 ],
                 "embedded-entry-inline": [
@@ -1960,7 +1988,7 @@
                     "linkContentType": [
                       "disclaimer"
                     ],
-                    "message": null
+                    "message": ""
                   }
                 ]
               }
@@ -2025,7 +2053,7 @@
         "id": "supportArticle",
         "type": "ContentType",
         "createdAt": "2026-09-27T21:11:17.903Z",
-        "updatedAt": "2026-09-27T21:11:25.680Z",
+        "updatedAt": "2026-10-02T03:23:05.455Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -2033,8 +2061,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:11:25.680Z",
+        "publishedVersion": 5,
+        "publishedAt": "2026-10-02T03:23:05.455Z",
         "firstPublishedAt": "2026-09-27T21:11:25.680Z",
         "createdBy": {
           "sys": {
@@ -2050,8 +2078,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 3,
+        "version": 6,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -2169,7 +2197,7 @@
                       "collection",
                       "mediaWrapper"
                     ],
-                    "message": null
+                    "message": ""
                   }
                 ]
               }
@@ -2443,7 +2471,7 @@
         "id": "event",
         "type": "ContentType",
         "createdAt": "2026-09-27T21:11:17.935Z",
-        "updatedAt": "2026-09-27T21:11:26.365Z",
+        "updatedAt": "2026-10-02T03:23:04.467Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -2451,8 +2479,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:11:26.365Z",
+        "publishedVersion": 5,
+        "publishedAt": "2026-10-02T03:23:04.467Z",
         "firstPublishedAt": "2026-09-27T21:11:26.365Z",
         "createdBy": {
           "sys": {
@@ -2468,8 +2496,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 3,
+        "version": 6,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -2690,14 +2718,14 @@
                 "embedded-entry-block": [
                   {
                     "linkContentType": [
-                      "collection",
                       "dynamicCollection",
+                      "collection",
                       "quote",
                       "mediaWrapper",
                       "callToAction",
                       "alert"
                     ],
-                    "message": null
+                    "message": ""
                   }
                 ],
                 "embedded-entry-inline": [
@@ -2705,7 +2733,7 @@
                     "linkContentType": [
                       "disclaimer"
                     ],
-                    "message": null
+                    "message": ""
                   }
                 ]
               }
@@ -3384,266 +3412,6 @@
             "id": "u7mxu3c3bkd0"
           }
         },
-        "id": "banner",
-        "type": "ContentType",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "displayField": "internalName",
-      "name": "🖼️ Banner",
-      "description": "Full-width hero banner with heading, body, media, and buttons. Positioned content over or beside media. Reference from any hero field.",
-      "fields": [
-        {
-          "id": "internalName",
-          "name": "Internal name",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "theme",
-          "name": "Theme",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "Default",
-                "Subtle",
-                "Emphasized",
-                "Inherit"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Default"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "heading",
-          "name": "Heading",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "body",
-          "name": "Body",
-          "type": "RichText",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "size": {
-                "max": 500
-              }
-            },
-            {
-              "enabledMarks": [
-                "bold",
-                "italic",
-                "underline"
-              ],
-              "message": "Only bold, italic, and underline marks are allowed"
-            },
-            {
-              "enabledNodeTypes": [
-                "asset-hyperlink",
-                "embedded-entry-inline",
-                "entry-hyperlink",
-                "hyperlink"
-              ],
-              "message": "Only link to asset, inline entry, link to entry, and link to Url nodes are allowed"
-            },
-            {
-              "nodes": {
-                "embedded-entry-inline": [
-                  {
-                    "linkContentType": [
-                      "disclaimer",
-                      "nt_mergetag"
-                    ],
-                    "message": null
-                  }
-                ]
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "media",
-          "name": "Media",
-          "type": "Link",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "linkContentType": [
-                "mediaWrapper"
-              ]
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "linkType": "Entry"
-        },
-        {
-          "id": "link",
-          "name": "Link",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "size": {
-                "max": 2
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "link",
-                  "person",
-                  "blogPost",
-                  "caseStudy",
-                  "contentHub",
-                  "uniquePage",
-                  "supportArticle",
-                  "location",
-                  "event"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
-        },
-        {
-          "id": "contentPosition",
-          "name": "Content position",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "top-left",
-                "top-center",
-                "top-right",
-                "middle-left",
-                "middle-center",
-                "middle-right",
-                "bottom-left",
-                "bottom-center",
-                "bottom-right"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "middle-center"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "mediaPosition",
-          "name": "Media position",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "Background",
-                "Left Half",
-                "Right Half"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Background"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "size",
-          "name": "Size",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "Full Height",
-                "Large",
-                "Medium",
-                "Small"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Medium"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "nt_experiences",
-          "name": "Optimization",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "nt_experience"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "u7mxu3c3bkd0"
-          }
-        },
         "id": "callToAction",
         "type": "ContentType",
         "createdAt": "2026-09-27T21:11:18.910Z",
@@ -3993,7 +3761,7 @@
         "id": "faqItem",
         "type": "ContentType",
         "createdAt": "2026-09-27T21:11:18.918Z",
-        "updatedAt": "2026-09-27T21:11:27.660Z",
+        "updatedAt": "2026-10-02T03:23:02.036Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -4001,8 +3769,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:11:27.660Z",
+        "publishedVersion": 5,
+        "publishedAt": "2026-10-02T03:23:02.036Z",
         "firstPublishedAt": "2026-09-27T21:11:27.660Z",
         "createdBy": {
           "sys": {
@@ -4018,8 +3786,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 3,
+        "version": 6,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -4120,7 +3888,7 @@
                       "dynamicCollection",
                       "alert"
                     ],
-                    "message": null
+                    "message": ""
                   }
                 ],
                 "embedded-entry-inline": [
@@ -4128,7 +3896,7 @@
                     "linkContentType": [
                       "disclaimer"
                     ],
-                    "message": null
+                    "message": ""
                   }
                 ]
               }
@@ -4151,7 +3919,7 @@
         "id": "flexFragment",
         "type": "ContentType",
         "createdAt": "2026-09-27T21:11:18.973Z",
-        "updatedAt": "2026-09-27T21:11:27.989Z",
+        "updatedAt": "2026-10-02T03:23:03.286Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -4159,8 +3927,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:11:27.989Z",
+        "publishedVersion": 5,
+        "publishedAt": "2026-10-02T03:23:03.286Z",
         "firstPublishedAt": "2026-09-27T21:11:27.989Z",
         "createdBy": {
           "sys": {
@@ -4176,8 +3944,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 3,
+        "version": 6,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -4276,7 +4044,7 @@
                       "callToAction",
                       "quote"
                     ],
-                    "message": null
+                    "message": ""
                   }
                 ],
                 "embedded-entry-inline": [
@@ -4284,7 +4052,7 @@
                     "linkContentType": [
                       "disclaimer"
                     ],
-                    "message": null
+                    "message": ""
                   }
                 ]
               }
@@ -4314,274 +4082,6 @@
               {
                 "linkContentType": [
                   "link"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
-        }
-      ]
-    },
-    {
-      "sys": {
-        "space": {
-          "sys": {
-            "type": "Link",
-            "linkType": "Space",
-            "id": "u7mxu3c3bkd0"
-          }
-        },
-        "id": "collection",
-        "type": "ContentType",
-        "createdAt": "2026-09-27T21:11:19.924Z",
-        "updatedAt": "2026-09-27T22:36:52.682Z",
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        },
-        "publishedVersion": 3,
-        "publishedAt": "2026-09-27T22:36:52.682Z",
-        "firstPublishedAt": "2026-09-27T21:11:29.170Z",
-        "createdBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "User",
-            "id": "4TufL3NRElci5VhmPhD3P6"
-          }
-        },
-        "updatedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "AppDefinition",
-            "id": "4QYnIIKna8TpXegJp3oSBi"
-          }
-        },
-        "publishedCounter": 2,
-        "version": 4,
-        "publishedBy": {
-          "sys": {
-            "type": "Link",
-            "linkType": "AppDefinition",
-            "id": "4QYnIIKna8TpXegJp3oSBi"
-          }
-        },
-        "urn": "crn:contentful:::content:spaces/u7mxu3c3bkd0/environments/master/content_types/collection"
-      },
-      "displayField": "internalName",
-      "name": "🗄️ Collection",
-      "description": "Collection gathering items for display as grids, carousels, stacks, accordions, or tabs.",
-      "fields": [
-        {
-          "id": "internalName",
-          "name": "Internal name",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "unique": true
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "heading",
-          "name": "Heading",
-          "type": "Symbol",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "size": {
-                "max": 80
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "introduction",
-          "name": "Introduction",
-          "type": "RichText",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "size": {
-                "max": 300
-              }
-            },
-            {
-              "enabledMarks": [
-                "bold",
-                "italic",
-                "underline"
-              ],
-              "message": "Only bold, italic, and underline marks are allowed"
-            },
-            {
-              "enabledNodeTypes": [
-                "entry-hyperlink",
-                "hyperlink",
-                "asset-hyperlink",
-                "embedded-entry-inline"
-              ],
-              "message": "Only link to entry, link to Url, and link to asset nodes are allowed"
-            },
-            {
-              "nodes": {
-                "embedded-entry-inline": [
-                  {
-                    "linkContentType": [
-                      "nt_mergetag"
-                    ],
-                    "message": null
-                  }
-                ]
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "viewMoreLink",
-          "name": "View more link",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [
-            {
-              "size": {
-                "max": 2
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "contentHub",
-                  "uniquePage",
-                  "link"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
-        },
-        {
-          "id": "items",
-          "name": "Items",
-          "type": "Array",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "size": {
-                "max": 10
-              }
-            }
-          ],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "organization",
-                  "person",
-                  "blogPost",
-                  "caseStudy",
-                  "contentHub",
-                  "supportArticle",
-                  "uniquePage",
-                  "location",
-                  "event",
-                  "quote",
-                  "callToAction",
-                  "mediaWrapper",
-                  "faqItem",
-                  "flexFragment"
-                ]
-              }
-            ],
-            "linkType": "Entry"
-          }
-        },
-        {
-          "id": "theme",
-          "name": "Theme",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "Default",
-                "Subtle",
-                "Emphasized"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Default"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "layout",
-          "name": "Layout",
-          "type": "Symbol",
-          "localized": false,
-          "required": true,
-          "validations": [
-            {
-              "in": [
-                "Default",
-                "Analogous",
-                "Grid",
-                "Carousel (Full)",
-                "Carousel (Multi)",
-                "Stack",
-                "Alternating Stack",
-                "Accordion",
-                "Tabs"
-              ]
-            }
-          ],
-          "defaultValue": {
-            "en-US": "Default"
-          },
-          "disabled": false,
-          "omitted": false
-        },
-        {
-          "id": "nt_experiences",
-          "name": "Optimization",
-          "type": "Array",
-          "localized": false,
-          "required": false,
-          "validations": [
-          ],
-          "disabled": false,
-          "omitted": false,
-          "items": {
-            "type": "Link",
-            "validations": [
-              {
-                "linkContentType": [
-                  "nt_experience"
                 ]
               }
             ],
@@ -4906,7 +4406,7 @@
         "id": "uniquePage",
         "type": "ContentType",
         "createdAt": "2026-09-27T21:11:19.947Z",
-        "updatedAt": "2026-09-27T21:11:28.864Z",
+        "updatedAt": "2026-10-02T13:40:24.983Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -4914,8 +4414,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:11:28.864Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-02T13:40:24.983Z",
         "firstPublishedAt": "2026-09-27T21:11:28.864Z",
         "createdBy": {
           "sys": {
@@ -4931,8 +4431,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -5086,8 +4586,8 @@
               {
                 "linkContentType": [
                   "event",
-                  "collection",
                   "dynamicCollection",
+                  "collection",
                   "callToAction",
                   "blogPost",
                   "caseStudy",
@@ -5642,6 +5142,564 @@
           "omitted": false
         }
       ]
+    },
+    {
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "u7mxu3c3bkd0"
+          }
+        },
+        "id": "collection",
+        "type": "ContentType",
+        "createdAt": "2026-10-02T02:25:00.427Z",
+        "updatedAt": "2026-10-02T02:25:06.175Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 1,
+        "publishedAt": "2026-10-02T02:25:06.175Z",
+        "firstPublishedAt": "2026-10-02T02:25:06.175Z",
+        "createdBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "4TufL3NRElci5VhmPhD3P6"
+          }
+        },
+        "updatedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "4TufL3NRElci5VhmPhD3P6"
+          }
+        },
+        "publishedCounter": 1,
+        "version": 2,
+        "publishedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "4TufL3NRElci5VhmPhD3P6"
+          }
+        },
+        "urn": "crn:contentful:::content:spaces/u7mxu3c3bkd0/environments/master/content_types/collection"
+      },
+      "displayField": "internalName",
+      "name": "🗄️ Collection",
+      "description": "Collection gathering items for display as grids, carousels, stacks, accordions, or tabs.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal name",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "unique": true
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "heading",
+          "name": "Heading",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "size": {
+                "max": 80
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "introduction",
+          "name": "Introduction",
+          "type": "RichText",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "size": {
+                "max": 300
+              }
+            },
+            {
+              "enabledMarks": [
+                "bold",
+                "italic",
+                "underline"
+              ],
+              "message": "Only bold, italic, and underline marks are allowed"
+            },
+            {
+              "enabledNodeTypes": [
+                "entry-hyperlink",
+                "hyperlink",
+                "asset-hyperlink",
+                "embedded-entry-inline"
+              ],
+              "message": "Only link to entry, link to Url, and link to asset nodes are allowed"
+            },
+            {
+              "nodes": {
+                "embedded-entry-inline": [
+                  {
+                    "linkContentType": [
+                      "nt_mergetag"
+                    ]
+                  }
+                ]
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "viewMoreLink",
+          "name": "View more link",
+          "type": "Array",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "size": {
+                "max": 2
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "contentHub",
+                  "uniquePage",
+                  "link"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          }
+        },
+        {
+          "id": "items",
+          "name": "Items",
+          "type": "Array",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "size": {
+                "max": 10
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "organization",
+                  "person",
+                  "blogPost",
+                  "caseStudy",
+                  "contentHub",
+                  "supportArticle",
+                  "uniquePage",
+                  "location",
+                  "event",
+                  "quote",
+                  "callToAction",
+                  "mediaWrapper",
+                  "faqItem",
+                  "flexFragment"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          }
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "Default",
+                "Subtle",
+                "Emphasized"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "Default"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "layout",
+          "name": "Layout",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "Default",
+                "Analogous",
+                "Grid",
+                "Carousel (Full)",
+                "Carousel (Multi)",
+                "Stack",
+                "Alternating Stack",
+                "Accordion",
+                "Tabs"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "Default"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "nt_experiences",
+          "name": "Optimization",
+          "type": "Array",
+          "localized": false,
+          "required": false,
+          "validations": [
+          ],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "nt_experience"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          }
+        }
+      ]
+    },
+    {
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "u7mxu3c3bkd0"
+          }
+        },
+        "id": "banner",
+        "type": "ContentType",
+        "createdAt": "2026-10-02T03:44:43.969Z",
+        "updatedAt": "2026-10-02T13:46:12.139Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 4,
+        "publishedAt": "2026-10-02T13:46:12.139Z",
+        "firstPublishedAt": "2026-10-02T13:38:43.404Z",
+        "createdBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "4TufL3NRElci5VhmPhD3P6"
+          }
+        },
+        "updatedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "4TufL3NRElci5VhmPhD3P6"
+          }
+        },
+        "publishedCounter": 2,
+        "version": 5,
+        "publishedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "4TufL3NRElci5VhmPhD3P6"
+          }
+        },
+        "urn": "crn:contentful:::content:spaces/u7mxu3c3bkd0/environments/master/content_types/banner"
+      },
+      "displayField": "internalName",
+      "name": "🖼️ Banner",
+      "description": "Full-width hero banner with heading, body, media, and buttons. Positioned content over or beside media. Reference from any hero field.",
+      "fields": [
+        {
+          "id": "internalName",
+          "name": "Internal name",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "unique": true
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "Default",
+                "Subtle",
+                "Emphasized",
+                "Inherit"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "Default"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "heading",
+          "name": "Heading",
+          "type": "Symbol",
+          "localized": false,
+          "required": false,
+          "validations": [
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "body",
+          "name": "Body",
+          "type": "RichText",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "size": {
+                "max": 500
+              }
+            },
+            {
+              "enabledMarks": [
+                "bold",
+                "italic",
+                "underline"
+              ],
+              "message": "Only bold, italic, and underline marks are allowed"
+            },
+            {
+              "enabledNodeTypes": [
+                "asset-hyperlink",
+                "embedded-entry-inline",
+                "entry-hyperlink",
+                "hyperlink"
+              ],
+              "message": "Only link to asset, inline entry, link to entry, and link to Url nodes are allowed"
+            },
+            {
+              "nodes": {
+                "embedded-entry-inline": [
+                  {
+                    "linkContentType": [
+                      "disclaimer",
+                      "nt_mergetag"
+                    ],
+                    "message": null
+                  }
+                ]
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "media",
+          "name": "Media",
+          "type": "Link",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "linkContentType": [
+                "mediaWrapper"
+              ]
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "linkType": "Entry"
+        },
+        {
+          "id": "link",
+          "name": "Link",
+          "type": "Array",
+          "localized": false,
+          "required": false,
+          "validations": [
+            {
+              "size": {
+                "max": 2
+              }
+            }
+          ],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "link",
+                  "person",
+                  "blogPost",
+                  "caseStudy",
+                  "contentHub",
+                  "uniquePage",
+                  "supportArticle",
+                  "location",
+                  "event"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          }
+        },
+        {
+          "id": "contentPosition",
+          "name": "Content position",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "top-left",
+                "top-center",
+                "top-right",
+                "middle-left",
+                "middle-center",
+                "middle-right",
+                "bottom-left",
+                "bottom-center",
+                "bottom-right"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "middle-center"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "mediaPosition",
+          "name": "Media position",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "Background",
+                "Left Half",
+                "Right Half"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "Background"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "size",
+          "name": "Size",
+          "type": "Symbol",
+          "localized": false,
+          "required": true,
+          "validations": [
+            {
+              "in": [
+                "Full Height",
+                "Large",
+                "Medium",
+                "Small"
+              ]
+            }
+          ],
+          "defaultValue": {
+            "en-US": "Medium"
+          },
+          "disabled": false,
+          "omitted": false
+        },
+        {
+          "id": "nt_experiences",
+          "name": "Optimization",
+          "type": "Array",
+          "localized": false,
+          "required": false,
+          "validations": [
+          ],
+          "disabled": false,
+          "omitted": false,
+          "items": {
+            "type": "Link",
+            "validations": [
+              {
+                "linkContentType": [
+                  "nt_experience"
+                ]
+              }
+            ],
+            "linkType": "Entry"
+          }
+        }
+      ]
     }
   ],
   "tags": [
@@ -5787,7 +5845,7 @@
             "linkType": "Space"
           }
         },
-        "version": 2,
+        "version": 10,
         "createdAt": "2026-09-27T21:11:22.362Z",
         "createdBy": {
           "sys": {
@@ -5796,7 +5854,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-09-27T21:11:34.428Z",
+        "updatedAt": "2026-10-09T16:27:21.442Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -5906,6 +5964,11 @@
             "showLinkEntityAction": true,
             "showCreateEntityAction": true
           },
+          "widgetId": "entryLinksEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "mobileNavigation",
           "widgetId": "entryLinksEditor",
           "widgetNamespace": "builtin"
         },
@@ -6440,7 +6503,7 @@
             "linkType": "Space"
           }
         },
-        "version": 2,
+        "version": 3,
         "createdAt": "2026-09-27T21:11:23.242Z",
         "createdBy": {
           "sys": {
@@ -6449,7 +6512,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-09-27T21:11:35.283Z",
+        "updatedAt": "2026-10-02T13:40:27.208Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6542,7 +6605,7 @@
             "linkType": "Space"
           }
         },
-        "version": 2,
+        "version": 4,
         "createdAt": "2026-09-27T21:11:24.742Z",
         "createdBy": {
           "sys": {
@@ -6551,7 +6614,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-09-27T21:11:36.508Z",
+        "updatedAt": "2026-10-02T03:23:07.656Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6681,7 +6744,7 @@
             "linkType": "Space"
           }
         },
-        "version": 2,
+        "version": 4,
         "createdAt": "2026-09-27T21:11:25.365Z",
         "createdBy": {
           "sys": {
@@ -6690,7 +6753,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-09-27T21:11:36.267Z",
+        "updatedAt": "2026-10-02T03:23:06.632Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6840,7 +6903,7 @@
             "linkType": "Space"
           }
         },
-        "version": 2,
+        "version": 4,
         "createdAt": "2026-09-27T21:11:25.764Z",
         "createdBy": {
           "sys": {
@@ -6849,7 +6912,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-09-27T21:11:36.297Z",
+        "updatedAt": "2026-10-02T03:23:05.552Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -7079,7 +7142,7 @@
             "linkType": "Space"
           }
         },
-        "version": 2,
+        "version": 4,
         "createdAt": "2026-09-27T21:11:26.447Z",
         "createdBy": {
           "sys": {
@@ -7088,7 +7151,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-09-27T21:11:35.409Z",
+        "updatedAt": "2026-10-02T03:23:04.577Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -7697,124 +7760,6 @@
             "linkType": "Space"
           }
         },
-        "contentType": {
-          "sys": {
-            "id": "banner",
-            "type": "Link",
-            "linkType": "ContentType"
-          }
-        },
-        "environment": {
-          "sys": {
-            "id": "master",
-            "type": "Link",
-            "linkType": "Environment"
-          }
-        }
-      },
-      "editors": [
-        {
-          "settings": {},
-          "widgetId": "default-editor",
-          "widgetNamespace": "editor-builtin"
-        },
-        {
-          "settings": {},
-          "widgetId": "reference-tree",
-          "widgetNamespace": "editor-builtin"
-        },
-        {
-          "settings": {},
-          "widgetId": "tags-editor",
-          "widgetNamespace": "editor-builtin"
-        },
-        {
-          "settings": {},
-          "widgetId": "4QYnIIKna8TpXegJp3oSBi",
-          "widgetNamespace": "app"
-        }
-      ],
-      "controls": [
-        {
-          "fieldId": "internalName",
-          "settings": {
-            "helpText": "Internal label that improves content search in Contentful."
-          },
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "theme",
-          "settings": {
-            "helpText": "Choose visual override based on values stored in Global Settings or inherited from asset wrapper."
-          },
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "heading",
-          "settings": {
-            "helpText": "Specify a heading to contextualize this collection."
-          },
-          "widgetId": "singleLine",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "body",
-          "widgetId": "richTextEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "media",
-          "settings": {
-            "helpText": "Image or video shown with the banner.",
-            "showLinkEntityAction": true,
-            "showCreateEntityAction": true
-          },
-          "widgetId": "entryCardEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "link",
-          "widgetId": "entryLinksEditor",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "contentPosition",
-          "settings": {
-            "helpText": "Where the heading, body, and buttons sit within the banner."
-          },
-          "widgetId": "2ODNwxJF7SfcvZrOcZCb3D",
-          "widgetNamespace": "app"
-        },
-        {
-          "fieldId": "mediaPosition",
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "size",
-          "widgetId": "dropdown",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "nt_experiences",
-          "widgetId": "4QYnIIKna8TpXegJp3oSBi",
-          "widgetNamespace": "app"
-        }
-      ]
-    },
-    {
-      "sys": {
-        "id": "default",
-        "type": "EditorInterface",
-        "space": {
-          "sys": {
-            "id": "u7mxu3c3bkd0",
-            "type": "Link",
-            "linkType": "Space"
-          }
-        },
         "version": 4,
         "createdAt": "2026-09-27T21:11:27.450Z",
         "createdBy": {
@@ -8021,7 +7966,7 @@
             "linkType": "Space"
           }
         },
-        "version": 2,
+        "version": 4,
         "createdAt": "2026-09-27T21:11:27.749Z",
         "createdBy": {
           "sys": {
@@ -8030,7 +7975,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-09-27T21:11:36.292Z",
+        "updatedAt": "2026-10-02T03:23:02.141Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8091,7 +8036,7 @@
             "linkType": "Space"
           }
         },
-        "version": 2,
+        "version": 4,
         "createdAt": "2026-09-27T21:11:28.061Z",
         "createdBy": {
           "sys": {
@@ -8100,7 +8045,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-09-27T21:11:37.640Z",
+        "updatedAt": "2026-10-02T03:23:03.399Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8332,7 +8277,7 @@
             "linkType": "Space"
           }
         },
-        "version": 2,
+        "version": 5,
         "createdAt": "2026-09-27T21:11:28.947Z",
         "createdBy": {
           "sys": {
@@ -8341,7 +8286,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-09-27T21:11:37.433Z",
+        "updatedAt": "2026-10-02T13:40:25.136Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8795,8 +8740,8 @@
             "linkType": "Space"
           }
         },
-        "version": 4,
-        "createdAt": "2026-09-27T21:11:29.254Z",
+        "version": 1,
+        "createdAt": "2026-10-02T02:25:06.347Z",
         "createdBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8804,12 +8749,12 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-09-27T22:36:53.310Z",
+        "updatedAt": "2026-10-02T02:25:06.347Z",
         "updatedBy": {
           "sys": {
-            "id": "4QYnIIKna8TpXegJp3oSBi",
+            "id": "4TufL3NRElci5VhmPhD3P6",
             "type": "Link",
-            "linkType": "AppDefinition"
+            "linkType": "User"
           }
         },
         "contentType": {
@@ -8827,32 +8772,76 @@
           }
         }
       },
-      "editors": [
+      "controls": [
         {
-          "settings": {
-          },
-          "widgetId": "default-editor",
-          "widgetNamespace": "editor-builtin"
+          "fieldId": "internalName"
         },
         {
-          "settings": {
-          },
-          "widgetId": "reference-tree",
-          "widgetNamespace": "editor-builtin"
+          "fieldId": "heading"
         },
         {
-          "settings": {
-          },
-          "widgetId": "tags-editor",
-          "widgetNamespace": "editor-builtin"
+          "fieldId": "introduction"
         },
         {
-          "settings": {
-          },
-          "widgetId": "4QYnIIKna8TpXegJp3oSBi",
-          "widgetNamespace": "app"
+          "fieldId": "viewMoreLink"
+        },
+        {
+          "fieldId": "items"
+        },
+        {
+          "fieldId": "theme"
+        },
+        {
+          "fieldId": "layout"
+        },
+        {
+          "fieldId": "nt_experiences"
         }
-      ],
+      ]
+    },
+    {
+      "sys": {
+        "id": "default",
+        "type": "EditorInterface",
+        "space": {
+          "sys": {
+            "id": "u7mxu3c3bkd0",
+            "type": "Link",
+            "linkType": "Space"
+          }
+        },
+        "version": 6,
+        "createdAt": "2026-10-02T13:38:43.519Z",
+        "createdBy": {
+          "sys": {
+            "id": "4TufL3NRElci5VhmPhD3P6",
+            "type": "Link",
+            "linkType": "User"
+          }
+        },
+        "updatedAt": "2026-10-02T13:53:47.315Z",
+        "updatedBy": {
+          "sys": {
+            "id": "4TufL3NRElci5VhmPhD3P6",
+            "type": "Link",
+            "linkType": "User"
+          }
+        },
+        "contentType": {
+          "sys": {
+            "id": "banner",
+            "type": "Link",
+            "linkType": "ContentType"
+          }
+        },
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        }
+      },
       "controls": [
         {
           "fieldId": "internalName",
@@ -8863,56 +8852,53 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "heading",
+          "fieldId": "theme",
           "settings": {
-            "helpText": "Specify a heading to contextualize this collection."
+            "helpText": "Choose visual override based on values stored in Global Settings or inherited from asset wrapper."
           },
+          "widgetId": "dropdown",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "heading",
           "widgetId": "singleLine",
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "introduction",
-          "settings": {
-            "helpText": "Specify an introduction to further help users understand this collection."
-          },
+          "fieldId": "body",
           "widgetId": "richTextEditor",
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "viewMoreLink",
+          "fieldId": "media",
           "settings": {
-            "helpText": "Specify a target destination a user could visit to see similar items.",
-            "bulkEditing": false,
+            "helpText": "Image or video shown with the banner.",
             "showLinkEntityAction": true,
             "showCreateEntityAction": true
           },
+          "widgetId": "entryCardEditor",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "fieldId": "link",
           "widgetId": "entryLinksEditor",
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "items",
+          "fieldId": "contentPosition",
           "settings": {
-            "helpText": "Specify items within this collection.",
-            "bulkEditing": false,
-            "showLinkEntityAction": true,
-            "showCreateEntityAction": true
+            "helpText": "Where the heading, body, and buttons sit within the banner."
           },
-          "widgetId": "entryLinksEditor",
+          "widgetId": "2ODNwxJF7SfcvZrOcZCb3D",
+          "widgetNamespace": "app"
+        },
+        {
+          "fieldId": "mediaPosition",
+          "widgetId": "dropdown",
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "theme",
-          "settings": {
-            "helpText": "Choose color override based on values stored in Global Settings."
-          },
-          "widgetId": "radio",
-          "widgetNamespace": "builtin"
-        },
-        {
-          "fieldId": "layout",
-          "settings": {
-            "helpText": "Choose visual layout and behavior across certain breakpoints."
-          },
+          "fieldId": "size",
           "widgetId": "dropdown",
           "widgetNamespace": "builtin"
         },
@@ -8920,6 +8906,68 @@
           "fieldId": "nt_experiences",
           "widgetId": "4QYnIIKna8TpXegJp3oSBi",
           "widgetNamespace": "app"
+        }
+      ],
+      "editorLayout": [
+        {
+          "name": "Content",
+          "items": [
+            {
+              "fieldId": "internalName"
+            },
+            {
+              "fieldId": "heading"
+            },
+            {
+              "fieldId": "body"
+            },
+            {
+              "fieldId": "media"
+            },
+            {
+              "fieldId": "link"
+            },
+            {
+              "name": "Presentation",
+              "items": [
+                {
+                  "fieldId": "theme"
+                },
+                {
+                  "fieldId": "contentPosition"
+                },
+                {
+                  "fieldId": "mediaPosition"
+                },
+                {
+                  "fieldId": "size"
+                }
+              ],
+              "groupId": "presentation"
+            },
+            {
+              "fieldId": "nt_experiences"
+            }
+          ],
+          "groupId": "content"
+        }
+      ],
+      "groupControls": [
+        {
+          "groupId": "content",
+          "settings": {
+          },
+          "widgetId": "topLevelTab",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "groupId": "presentation",
+          "settings": {
+            "helpText": "",
+            "collapsedByDefault": true
+          },
+          "widgetId": "fieldset",
+          "widgetNamespace": "builtin"
         }
       ]
     }
@@ -17295,7 +17343,7 @@
         "id": "3lJDcMkWYhEMmIiAHanfRj",
         "type": "Entry",
         "createdAt": "2026-09-27T21:13:00.428Z",
-        "updatedAt": "2026-09-27T21:13:32.852Z",
+        "updatedAt": "2026-10-02T03:21:43.614Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -17303,8 +17351,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:13:32.852Z",
+        "publishedVersion": 3,
+        "publishedAt": "2026-10-02T03:21:43.614Z",
         "firstPublishedAt": "2026-09-27T21:13:32.852Z",
         "createdBy": {
           "sys": {
@@ -17320,8 +17368,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 2,
+        "version": 4,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -21754,7 +21802,7 @@
         "id": "5pBpKqmmkWKXHkX2jiUYJu",
         "type": "Entry",
         "createdAt": "2026-09-27T21:13:04.672Z",
-        "updatedAt": "2026-09-27T21:13:43.229Z",
+        "updatedAt": "2026-10-02T03:21:46.467Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -21762,8 +21810,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:13:43.229Z",
+        "publishedVersion": 3,
+        "publishedAt": "2026-10-02T03:21:46.467Z",
         "firstPublishedAt": "2026-09-27T21:13:43.229Z",
         "createdBy": {
           "sys": {
@@ -21779,8 +21827,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 2,
+        "version": 4,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -24726,7 +24774,7 @@
         "id": "47oo7FdZqnNfZi1BT9rkuf",
         "type": "Entry",
         "createdAt": "2026-09-27T21:13:05.616Z",
-        "updatedAt": "2026-09-27T21:13:46.467Z",
+        "updatedAt": "2026-10-02T03:21:47.802Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -24734,8 +24782,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:13:46.467Z",
+        "publishedVersion": 3,
+        "publishedAt": "2026-10-02T03:21:47.802Z",
         "firstPublishedAt": "2026-09-27T21:13:46.467Z",
         "createdBy": {
           "sys": {
@@ -24751,8 +24799,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 2,
+        "version": 4,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -30773,7 +30821,7 @@
         "id": "1oVM9UY4gFIRw12zzFycMA",
         "type": "Entry",
         "createdAt": "2026-09-27T21:13:07.479Z",
-        "updatedAt": "2026-09-27T21:13:52.508Z",
+        "updatedAt": "2026-10-02T03:21:44.882Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -30781,8 +30829,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 1,
-        "publishedAt": "2026-09-27T21:13:52.508Z",
+        "publishedVersion": 3,
+        "publishedAt": "2026-10-02T03:21:44.882Z",
         "firstPublishedAt": "2026-09-27T21:13:52.508Z",
         "createdBy": {
           "sys": {
@@ -30798,8 +30846,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 2,
+        "publishedCounter": 2,
+        "version": 4,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -33331,7 +33379,7 @@
         "id": "1BVtclOU8Zk3HKoy9hpoxB",
         "type": "Entry",
         "createdAt": "2026-09-27T21:13:07.513Z",
-        "updatedAt": "2026-09-28T19:58:29.057Z",
+        "updatedAt": "2026-10-09T16:41:31.643Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -33339,8 +33387,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 4,
-        "publishedAt": "2026-09-28T19:58:29.057Z",
+        "publishedVersion": 9,
+        "publishedAt": "2026-10-09T16:41:31.643Z",
         "firstPublishedAt": "2026-09-27T21:13:50.222Z",
         "createdBy": {
           "sys": {
@@ -33356,8 +33404,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 2,
-        "version": 5,
+        "publishedCounter": 4,
+        "version": 10,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -33450,7 +33498,7 @@
         "id": "6ducnMVbDcwyXH2R4eSdkO",
         "type": "Entry",
         "createdAt": "2026-09-27T21:13:07.541Z",
-        "updatedAt": "2026-09-28T19:58:29.116Z",
+        "updatedAt": "2026-10-09T16:41:31.695Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -33458,8 +33506,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 4,
-        "publishedAt": "2026-09-28T19:58:29.116Z",
+        "publishedVersion": 6,
+        "publishedAt": "2026-10-09T16:41:31.695Z",
         "firstPublishedAt": "2026-09-27T21:13:51.168Z",
         "createdBy": {
           "sys": {
@@ -33475,8 +33523,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 2,
-        "version": 5,
+        "publishedCounter": 3,
+        "version": 7,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -33521,107 +33569,107 @@
         },
         "body": {
           "en-US": {
+            "nodeType": "document",
             "data": {
             },
             "content": [
               {
+                "nodeType": "paragraph",
                 "data": {
                 },
                 "content": [
                   {
-                    "data": {
-                    },
+                    "nodeType": "text",
+                    "value": "This rich text field has limited styling options that include ",
                     "marks": [
                     ],
-                    "value": "This rich text field has limited styling options that include ",
-                    "nodeType": "text"
+                    "data": {
+                    }
                   },
                   {
-                    "data": {
-                    },
+                    "nodeType": "text",
+                    "value": "bold",
                     "marks": [
                       {
                         "type": "bold"
                       }
                     ],
-                    "value": "bold",
-                    "nodeType": "text"
+                    "data": {
+                    }
                   },
                   {
-                    "data": {
-                    },
+                    "nodeType": "text",
+                    "value": ", ",
                     "marks": [
                     ],
-                    "value": ", ",
-                    "nodeType": "text"
+                    "data": {
+                    }
                   },
                   {
-                    "data": {
-                    },
+                    "nodeType": "text",
+                    "value": "italic",
                     "marks": [
                       {
                         "type": "italic"
                       }
                     ],
-                    "value": "italic",
-                    "nodeType": "text"
+                    "data": {
+                    }
                   },
                   {
-                    "data": {
-                    },
+                    "nodeType": "text",
+                    "value": ", ",
                     "marks": [
                     ],
-                    "value": ", ",
-                    "nodeType": "text"
+                    "data": {
+                    }
                   },
                   {
-                    "data": {
-                    },
+                    "nodeType": "text",
+                    "value": "underline",
                     "marks": [
                       {
                         "type": "underline"
                       }
                     ],
-                    "value": "underline",
-                    "nodeType": "text"
+                    "data": {
+                    }
                   },
                   {
-                    "data": {
-                    },
+                    "nodeType": "text",
+                    "value": " and ",
                     "marks": [
                     ],
-                    "value": " and ",
-                    "nodeType": "text"
+                    "data": {
+                    }
                   },
                   {
+                    "nodeType": "hyperlink",
                     "data": {
                       "uri": "https://www.contentful.com/"
                     },
                     "content": [
                       {
-                        "data": {
-                        },
+                        "nodeType": "text",
+                        "value": "link",
                         "marks": [
                         ],
-                        "value": "link",
-                        "nodeType": "text"
+                        "data": {
+                        }
                       }
-                    ],
-                    "nodeType": "hyperlink"
+                    ]
                   },
                   {
-                    "data": {
-                    },
+                    "nodeType": "text",
+                    "value": ". Messages up to 500 characters can be displayed here although they may be truncated in certain design components like when set as the global announcement banner. This is because we want to offer flexibility with editorial capabilities while adhering to design system specifications. When unsure how an element displays in a given context, it's best to provided a reference site for all visual variations.",
                     "marks": [
                     ],
-                    "value": ". Messages up to 500 characters can be displayed here although they may be truncated in certain design components (like when set as the global announcement banner. This is because we want to offer flexibility with editorial capabilities while adhering to design system specifications. When unsure how an element displays in a given context, it's best to provided a reference site for all visual variations.",
-                    "nodeType": "text"
+                    "data": {
+                    }
                   }
-                ],
-                "nodeType": "paragraph"
+                ]
               }
-            ],
-            "nodeType": "document"
+            ]
           }
         }
       }
@@ -33644,7 +33692,7 @@
         "id": "4f6rYZZMLyEUDslQdlKpgG",
         "type": "Entry",
         "createdAt": "2026-09-27T21:13:08.517Z",
-        "updatedAt": "2026-09-28T20:04:17.030Z",
+        "updatedAt": "2026-10-09T16:41:22.396Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -33652,8 +33700,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 2,
-        "publishedAt": "2026-09-28T20:04:17.030Z",
+        "publishedVersion": 9,
+        "publishedAt": "2026-10-09T16:41:22.396Z",
         "firstPublishedAt": "2026-09-28T20:04:17.030Z",
         "createdBy": {
           "sys": {
@@ -33669,8 +33717,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 1,
-        "version": 3,
+        "publishedCounter": 2,
+        "version": 10,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -33763,6 +33811,24 @@
                 "type": "Link",
                 "linkType": "Entry",
                 "id": "m6CYIZirBYcWefcygP7Gb"
+              }
+            }
+          ]
+        },
+        "mobileNavigation": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "4jLLzOp3Ej3hUezr92OJgF"
+              }
+            },
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "2plMzRSHQQvVprIZ5VpvQ5"
               }
             }
           ]

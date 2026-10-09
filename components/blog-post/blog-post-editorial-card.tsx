@@ -5,7 +5,6 @@
  * `layout` prop controls which side the image renders on for Alternating Stack collections.
  */
 import type { Entry } from "contentful";
-import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
 import { usePreviewProps } from "@/components/preview";
@@ -19,6 +18,7 @@ import {
   CardThumbnail,
   CardTitle,
 } from "@/components/ui/card";
+import { Link } from "@/components/ui/link";
 import { resolveEntryUrl } from "@/lib/contentful";
 import { cn, formatPublishDate } from "@/lib/utils";
 import type { TypeBlogPostSkeleton } from "@/types/contentful";

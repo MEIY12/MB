@@ -6,10 +6,9 @@
  */
 "use client";
 
-import Link from "next/link";
-
 import { useMicrocopy } from "@/components/global-settings";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/components/ui/link";
 import { buildQueryString } from "@/lib/utils";
 
 // =============================================================================

@@ -15,9 +15,9 @@ Runs `.claude/skills/setup-content-preview/setup-content-preview.ts`, which:
 2. Splits them by routing style, using `CONTENT_TYPES` in `lib/contentful/config.ts` (the same map `app/api/enable-draft/route.ts` uses):
    - Content types with a real route `prefix` (e.g. `blogPost`, `person`) → slug-based URL.
    - Everything else (embedded/component content types) → id-based URL.
-3. Replaces any existing `"Localhost"` preview environment in the space and creates a new one with all the resolved URLs.
+3. Replaces any existing `"Localhost"` and `"Localhost Mobile"` preview environments and creates both. The mobile one uses the same URLs plus `&channel=mobile`, so "Open preview → Localhost Mobile" lands on `/{locale}/mobile/...` inside the phone frame (routes with no mobile twin fall back to web).
 
-Safe to re-run any time content types are added or removed — it always replaces the same named config rather than duplicating it. Leaves any differently-named preview environments (e.g. a deployed one) untouched.
+Safe to re-run any time content types are added or removed — it always replaces the same named config rather than duplicating it. Leaves any other differently-named preview environments (e.g. a deployed one) untouched.
 
 ## Prerequisites
 

@@ -11,11 +11,10 @@
  */
 "use client";
 
-import Link from "next/link";
-
 import { useGlobalSettings } from "@/components/global-settings";
 import { ComponentResolver } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/components/ui/link";
 
 // =============================================================================
 // Page Component

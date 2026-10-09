@@ -4,8 +4,6 @@
  * Renders a CallToAction as an inline block within rich text (`layoutType="embedded-block"`).
  * Small horizontal card: thumbnail, heading, body, single CTA.
  */
-import Link from "next/link";
-
 import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { ContentfulPlainText } from "@/components/rich-text";
@@ -19,6 +17,7 @@ import {
   CardThumbnail,
   CardTitle,
 } from "@/components/ui/card";
+import { Link } from "@/components/ui/link";
 import { extractClickThroughButtons } from "@/lib/contentful";
 import { cn } from "@/lib/utils";
 import type { TypeCallToActionSkeleton } from "@/types/contentful";

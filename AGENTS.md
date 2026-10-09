@@ -27,6 +27,9 @@ app/
 │   │   ├── person/[slug]/page.tsx
 │   │   ├── support/[slug]/page.tsx
 │   │   └── sitemap/page.tsx
+│   ├── mobile/                   # Phone-frame preview of the same pages (see docs/patterns/mobile-preview.md)
+│   │   ├── layout.tsx            # PhoneFrame + RenderModeProvider("mobile") + tab bar
+│   │   └── …/page.tsx            # One-line re-exports of the (site) pages
 │   └── component/                # Outside (site) — no nav/footer
 │       ├── layout.tsx            # Minimal preview shell
 │       └── [id]/page.tsx         # Draft-only isolated component preview
@@ -239,6 +242,10 @@ export default blogPostConfig;
 - The `CollectionLayoutType` string keys in `layoutRegistry` must match the Contentful dropdown field's option values **exactly**. There's no compile-time link between the CMS field and this registry — a mismatched or renamed dropdown option fails silently (falls through to the default case in `resolveItemLayoutType`) rather than a build error.
 - The `collection` content type has its own CMS `layout` values (`Carousel (Full)`, `Carousel (Multi)`, `Alternating Stack`, …) that `components/collection/collection.tsx` maps onto these registry keys — see `docs/components/layouts.md`.
 - `resolveItemLayoutType(layout, itemCount, { isCurated })` maps a collection layout to the per-entry `LayoutType` its items should render with (e.g. `Carousel` → `editorial`, `Accordion` → `accordion`). See the resolution table in `layout-registry.ts`'s JSDoc for the full mapping.
+
+### Mobile variants
+
+The `/[locale]/mobile/*` route renders the same pages in a phone frame. Content links must use `Link` from `@/components/ui/link` (not `next/link`) so they stay inside `/mobile`. To restyle for mobile, prefer the `mobile:` Tailwind variant, then a `mobile` map in the content type's config with a `*.mobile.tsx` component. Details: `docs/patterns/mobile-preview.md`.
 
 ### Inspector mode tagging (temporary)
 

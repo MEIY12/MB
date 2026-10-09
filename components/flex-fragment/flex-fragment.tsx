@@ -4,8 +4,6 @@
  * A flexible content fragment with heading, body, and call-to-action buttons.
  * Similar to CallToAction but without media, ideal for feature highlights and content blocks.
  */
-import Link from "next/link";
-
 import { usePreviewProps } from "@/components/preview";
 import type { TypedEntry, WithClassName } from "@/components/rendering";
 import { ContentfulRichText } from "@/components/rich-text";
@@ -19,6 +17,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { IconText } from "@/components/ui/icon-text";
+import { Link } from "@/components/ui/link";
 import { extractClickThroughButtons } from "@/lib/contentful";
 import { cn } from "@/lib/utils";
 import type { TypeFlexFragmentSkeleton } from "@/types/contentful";

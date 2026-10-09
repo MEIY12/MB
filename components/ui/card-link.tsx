@@ -4,8 +4,7 @@
  * A clickable card wrapper with hover effects.
  * Used for linking to content pages in lists and grids.
  */
-import Link from "next/link";
-
+import { Link } from "@/components/ui/link";
 import { cn } from "@/lib/utils";
 
 import { Card } from "./card";

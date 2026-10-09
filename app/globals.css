@@ -11,6 +11,7 @@
  *   4. Base Layer                - Apply defaults using Tailwind utilities
  *   5. Custom Utilities          - Container overrides, shared layout helpers
  *   6. Component Styles          - Prose/typography customizations
+ *   7. Mobile Channel            - Scoped overrides for the /mobile phone frame
  *
  * RELATED FILES (auto-derived from tokens above):
  *   - styles/theme-bridge.css    - Registers tokens with Tailwind (@theme)
@@ -26,6 +27,10 @@
 @import "./styles/prose-theming.css";
 
 @custom-variant dark (&:is(.dark *));
+/* `mobile:` variant — applies inside the phone frame (see section 7). Declared after
+   Tailwind's built-ins so it wins over `md:`/`lg:` for the same property, e.g.
+   `md:grid-cols-2 mobile:grid-cols-1`. */
+@custom-variant mobile (&:is([data-render-mode="mobile"] *));
 @plugin "@tailwindcss/typography";
 
 /* =============================================================================
@@ -397,4 +402,103 @@ section .fullBleed {
   [data-component="media-wrapper"][data-variant="cover"],
 [data-component="collection"] [data-layout="carousel"] [data-slot="card"] {
   max-height: 500px;
+}
+
+/* =============================================================================
+ * 7. MOBILE CHANNEL
+ * =============================================================================
+ * Everything under `[data-render-mode="mobile"]` (set by components/mobile/
+ * phone-frame.tsx) is the phone preview. Three tools, from least to most work:
+ *
+ *   1. Type scale: the --text-* tokens are redefined one step smaller below, so
+ *      every existing `text-lg`, `text-3xl`, … shrinks automatically.
+ *   2. `mobile:` variant: per-element tweaks without a new component, e.g.
+ *      <div className="grid-cols-2 mobile:grid-cols-1 p-8 mobile:p-4">.
+ *   3. `*.mobile.tsx` variants registered in a config's `mobile` map, for when
+ *      the markup itself should differ. See docs/patterns/mobile-preview.md.
+ *
+ * NOTE: `sm:`/`md:`/`lg:` follow the BROWSER window, not the 390px frame, so on
+ * a desktop monitor they all "match" inside the phone. Pair them with `mobile:`
+ * (or use container queries) wherever a layout must collapse.
+ * ============================================================================= */
+[data-render-mode="mobile"] {
+  /* Type scale — one step down from Tailwind's defaults. */
+  --text-xs: 0.6875rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.125rem;
+  --text-2xl: 1.25rem;
+  --text-3xl: 1.5rem;
+  --text-4xl: 1.75rem;
+  --text-5xl: 2.25rem;
+  --text-6xl: 2.75rem;
+
+  /* Tighter page rhythm */
+  --page-padding-x: 1rem;
+  --page-gap: 1.25rem;
+}
+
+/* Section rhythm (sections with their own background keep managing it via padding) */
+[data-render-mode="mobile"] section:not(:has(> [class*="bg-"])) {
+  margin-block: 3rem;
+}
+
+/* `100vw` is the browser window, not the phone — "full bleed" means the frame's width here. */
+[data-render-mode="mobile"] .fullBleed,
+[data-render-mode="mobile"] .w-screen {
+  left: 0;
+  width: 100%;
+  transform: none; /* .fullBleed centers with transform */
+  --tw-translate-x: 0; /* Tailwind's -translate-x-1/2 centers with the separate `translate` property */
+}
+
+/*
+ * Dynamic Island clearance. The top item paints edge to edge under the island
+ * but its content starts below it. Which element is "on top" varies:
+ *   1. an announcement (alert)            -> first alert gets the padding
+ *   2. a banded header/hero (.fullBleed)  -> that band gets the padding
+ *   3. anything else (e.g. person page)   -> <main> gets the padding
+ */
+[data-render-mode="mobile"] {
+  --island-inset: 3.25rem;
+}
+
+[data-render-mode="mobile"] [data-slot="mobile-announcements"] > :first-child [role="alert"] {
+  padding-top: calc(var(--island-inset) + 0.5rem);
+}
+
+/* Without an announcement, the page's own top band clears the island */
+[data-render-mode="mobile"] div:not([data-has-announcement]) > main article > header.fullBleed,
+[data-render-mode="mobile"]
+  div:not([data-has-announcement])
+  > main
+  article
+  > h1.srOnly
+  + .fullBleed {
+  padding-top: var(--island-inset);
+}
+
+/* Plain-text first item (e.g. person page): <main> clears the island itself */
+[data-render-mode="mobile"] div:not([data-has-announcement]) > main {
+  padding-top: var(--island-inset);
+}
+
+/* ...unless a band is already the top item and handles it above */
+[data-render-mode="mobile"]
+  div:not([data-has-announcement])
+  > main:has(article > header.fullBleed, article > h1.srOnly + .fullBleed) {
+  padding-top: 0;
+}
+
+/* Hard-coded section heading size from section 5 */
+[data-render-mode="mobile"] .sectionHeading {
+  font-size: 1.25rem;
+  margin-block-end: 1.25rem;
+}
+
+/* Single-column page body: the sidebar/reading-column grid is a desktop pattern */
+[data-render-mode="mobile"] .pageBody {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 1.5rem;
 }

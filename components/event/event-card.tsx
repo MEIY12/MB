@@ -4,13 +4,13 @@
  * Type-specific card (`layoutType="card"`) — image, title, date, View Event button.
  */
 import type { Entry } from "contentful";
-import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
 import { usePreviewProps } from "@/components/preview";
 import { ComponentResolver, type TypedEntry, type WithClassName } from "@/components/rendering";
 import { Button } from "@/components/ui/button";
 import { Card, CardFooter, CardHeader, CardThumbnail, CardTitle } from "@/components/ui/card";
+import { Link } from "@/components/ui/link";
 import { resolveEntryUrl } from "@/lib/contentful";
 import { cn, formatEventDateTime } from "@/lib/utils";
 import type { TypeEventSkeleton } from "@/types/contentful";

@@ -87,7 +87,10 @@ export function CarouselLayout({
         {items.map((item) => (
           <CarouselItem
             key={item.sys.id}
-            className={cn("h-auto", isMulti && "basis-full pl-4 sm:basis-1/2 lg:basis-1/3")}
+            className={cn(
+              "h-auto",
+              isMulti && "mobile:basis-1/2 basis-full pl-4 sm:basis-1/2 lg:basis-1/3"
+            )}
           >
             <div className={cn("h-full")}>
               <ComponentResolver data={item} layoutType={resolvedItemLayoutType} />
@@ -95,8 +98,8 @@ export function CarouselLayout({
           </CarouselItem>
         ))}
       </CarouselContent>
-      <CarouselPrevious className={cn("hidden md:flex", isMulti && "-left-12")} />
-      <CarouselNext className={cn("hidden md:flex", isMulti && "-right-12")} />
+      <CarouselPrevious className={cn("mobile:hidden hidden md:flex", isMulti && "-left-12")} />
+      <CarouselNext className={cn("mobile:hidden hidden md:flex", isMulti && "-right-12")} />
       <CarouselDots />
     </Carousel>
   );

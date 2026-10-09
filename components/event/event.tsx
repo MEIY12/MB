@@ -4,8 +4,6 @@
  * Renders an event page from Contentful with title, date, location, and RSVP.
  * Used automatically by ComponentResolver for "event" content type.
  */
-import Link from "next/link";
-
 import { useMicrocopy } from "@/components/global-settings";
 import { usePreviewProps } from "@/components/preview";
 import {
@@ -18,6 +16,7 @@ import {
 import { ContentfulRichText } from "@/components/rich-text";
 import { Breadcrumb } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/components/ui/link";
 import { CONTENT_TYPES } from "@/lib/contentful";
 import type { GeocodedAddress } from "@/lib/geocoding";
 import { cn, formatEventDateTime } from "@/lib/utils";

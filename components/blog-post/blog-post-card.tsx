@@ -4,7 +4,6 @@
  * Type-specific card (`layoutType="card"`) — image, title, publish date only.
  */
 import type { Entry } from "contentful";
-import Link from "next/link";
 
 import { useMicrocopy } from "@/components/global-settings";
 import { usePreviewProps } from "@/components/preview";
@@ -18,6 +17,7 @@ import {
   CardThumbnail,
   CardTitle,
 } from "@/components/ui/card";
+import { Link } from "@/components/ui/link";
 import { resolveEntryUrl } from "@/lib/contentful";
 import { cn } from "@/lib/utils";
 import type { TypeBlogPostSkeleton } from "@/types/contentful";

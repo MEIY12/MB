@@ -47,10 +47,10 @@ function getOptimalColumns(count: number): number {
 /** Grid column classes based on column count */
 const gridColumnClasses: Record<number, string> = {
   1: "grid-cols-1",
-  2: "grid-cols-1 md:grid-cols-2",
-  3: "grid-cols-1 md:grid-cols-3",
-  4: "grid-cols-1 md:grid-cols-2 lg:grid-cols-4",
-  5: "grid-cols-1 md:grid-cols-2 lg:grid-cols-5",
+  2: "grid-cols-1 md:grid-cols-2 mobile:grid-cols-2 mobile:gap-3",
+  3: "grid-cols-1 md:grid-cols-3 mobile:grid-cols-2 mobile:gap-3",
+  4: "grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mobile:grid-cols-2 mobile:gap-3",
+  5: "grid-cols-1 md:grid-cols-2 lg:grid-cols-5 mobile:grid-cols-2 mobile:gap-3",
 };
 
 /** Returns appropriate grid classes for a given item count */
@@ -67,7 +67,7 @@ export function getGridClasses(itemCount: number): string {
 export const gridVariants = cva("grid gap-6", {
   variants: {
     variant: {
-      default: "grid-cols-1 md:grid-cols-2 lg:grid-cols-3",
+      default: "grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mobile:grid-cols-2 mobile:gap-3",
       block: "grid-cols-1",
     },
   },

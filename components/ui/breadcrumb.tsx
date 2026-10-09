@@ -4,7 +4,7 @@
  * Renders accessible breadcrumb navigation for content pages.
  * Supports multiple levels and can be extended with separators or structured data.
  */
-import Link from "next/link";
+import { Link } from "@/components/ui/link";
 
 // =============================================================================
 // Types

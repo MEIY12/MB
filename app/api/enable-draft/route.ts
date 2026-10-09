@@ -14,6 +14,8 @@
  * - locale: The locale to preview (defaults to en-US)
  * - ctype: The content type (uniquePage, blogPost, etc.)
  * - timeline: Optional Contentful Timeline preview token for a scheduled Release
+ * - channel: Optional. `mobile` redirects into the phone preview (/{locale}/mobile/...)
+ *   when the target route has a mobile twin; anything else uses the normal web route.
  */
 import type { Entry } from "contentful";
 import { cookies, draftMode } from "next/headers";
@@ -24,6 +26,7 @@ import { NextResponse } from "next/server";
 import { CONTENT_TYPES, DEFAULT_LOCALE } from "@/lib/contentful/config";
 import { getContentById, getContentBySlug } from "@/lib/contentful/queries";
 import { buildPathFromParentChain, getSlug } from "@/lib/contentful/utils";
+import { hasMobileView, toMobilePath } from "@/lib/mobile-path";
 
 // =============================================================================
 // Route Handler
@@ -39,6 +42,7 @@ export async function GET(request: Request) {
   const bypass = searchParams.get("x-vercel-protection-bypass") ?? "";
   const contentType = searchParams.get("ctype");
   const timeline = searchParams.get("timeline") ?? undefined;
+  const channel = searchParams.get("channel");
 
   // 2. Validate required parameters
   if (!secret || !locale || !contentType) {
@@ -123,7 +127,12 @@ export async function GET(request: Request) {
         ? ""
         : `/${path}`
       : `${pathPrefix}/${path}`;
-  const redirectUrl = `${origin}/${locale}${redirectPath}${queryString ? `?${queryString}` : ""}`;
+  // channel=mobile → same page inside the phone preview (only when a mobile twin exists)
+  const channelPath =
+    channel === "mobile" && hasMobileView(redirectPath || "/")
+      ? toMobilePath(redirectPath || "/")
+      : redirectPath;
+  const redirectUrl = `${origin}/${locale}${channelPath === "/" ? "" : channelPath}${queryString ? `?${queryString}` : ""}`;
 
   const response = NextResponse.redirect(redirectUrl);
 

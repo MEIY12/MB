@@ -1,11 +1,13 @@
 /**
  * Content Preview URL Setup Script
  *
- * Creates a "Local Development" Content Preview configuration in the Contentful
- * space via the Management API, wiring every content type to the correct
+ * Creates two Content Preview configurations in the Contentful space via the
+ * Management API — "Localhost" (web) and "Localhost Mobile" (the same URLs plus
+ * `&channel=mobile`, which makes /api/enable-draft redirect into the phone
+ * preview at /{locale}/mobile/...). Every content type is wired to the correct
  * /api/enable-draft URL (slug-based for routed content types, id-based for
- * embedded/component ones). Replaces any existing "Local Development" preview
- * environment, so it's safe to re-run whenever content types change.
+ * embedded/component ones). Replaces any existing environment with the same
+ * names, so it's safe to re-run whenever content types change.
  *
  * Prerequisites:
  * - Set the following environment variables in your .env file:
@@ -20,7 +22,11 @@
 import { CONTENT_TYPES } from "../../../lib/contentful/config";
 import { getEnvironment, getSpaceId } from "../../../lib/contentful/env";
 
-const PREVIEW_ENVIRONMENT_NAME = "Localhost";
+/** One preview environment per channel; `channel` is appended to the enable-draft URL. */
+const PREVIEW_ENVIRONMENTS = [
+  { name: "Localhost", channel: undefined },
+  { name: "Localhost Mobile", channel: "mobile" },
+] as const;
 const LOCAL_BASE_URL = "http://localhost:3000";
 
 const spaceId = getSpaceId();
@@ -88,11 +94,13 @@ const SLUG_BASED_URL = `${LOCAL_BASE_URL}/api/enable-draft?ctype={entry.sys.cont
 const ID_BASED_URL = `${LOCAL_BASE_URL}/api/enable-draft?ctype={entry.sys.contentType.sys.id}&id={entry.sys.id}&locale={locale}&secret=${previewSecret}&timeline={timeline}`;
 
 /** Picks the shared preview URL for one content type, per its routing style. */
-function buildPreviewUrl(contentTypeId: string): string {
+function buildPreviewUrl(contentTypeId: string, channel?: string): string {
   const prefix = CONTENT_TYPES[contentTypeId]?.prefix;
   const isRouted = prefix !== undefined && prefix !== "/component";
+  const url = isRouted ? SLUG_BASED_URL : ID_BASED_URL;
 
-  return isRouted ? SLUG_BASED_URL : ID_BASED_URL;
+  // Same string for every content type in a channel, so Contentful still groups them.
+  return channel ? `${url}&channel=${channel}` : url;
 }
 
 async function main() {
@@ -101,37 +109,42 @@ async function main() {
     `/spaces/${spaceId}/environments/${environmentId}/content_types?limit=1000`
   );
 
-  const configurations: PreviewEnvironmentConfiguration[] = contentTypes.map(({ sys }) => ({
-    entityId: sys.id,
-    entityType: "ContentType",
-    enabled: true,
-    example: false,
-    url: buildPreviewUrl(sys.id),
-  }));
-
-  const slugBased = configurations.filter((c) => c.url.includes("&slug=")).length;
-  const idBased = configurations.length - slugBased;
-
-  // 2. Replace any existing "Local Development" preview environment (space-level resource).
+  // 2. Replace any existing preview environments with our names (space-level resource).
   const { items: existing } = await cma<{ items: PreviewEnvironmentItem[] }>(
     `/spaces/${spaceId}/preview_environments`
   );
+  const ourNames = PREVIEW_ENVIRONMENTS.map((e) => e.name) as string[];
 
-  for (const env of existing.filter((e) => e.name === PREVIEW_ENVIRONMENT_NAME)) {
+  for (const env of existing.filter((e) => ourNames.includes(e.name))) {
     await cma(`/spaces/${spaceId}/preview_environments/${env.sys.id}`, { method: "DELETE" });
   }
 
-  // 3. Create the new preview environment with all configurations in one call.
-  await cma(`/spaces/${spaceId}/preview_environments`, {
-    method: "POST",
-    body: JSON.stringify({ name: PREVIEW_ENVIRONMENT_NAME, configurations }),
-  });
+  // 3. Create one preview environment per channel, all configurations in one call each.
+  let slugBased = 0;
+  let idBased = 0;
+  for (const { name, channel } of PREVIEW_ENVIRONMENTS) {
+    const configurations: PreviewEnvironmentConfiguration[] = contentTypes.map(({ sys }) => ({
+      entityId: sys.id,
+      entityType: "ContentType",
+      enabled: true,
+      example: false,
+      url: buildPreviewUrl(sys.id, channel),
+    }));
+
+    slugBased = configurations.filter((c) => c.url.includes("&slug=")).length;
+    idBased = configurations.length - slugBased;
+
+    await cma(`/spaces/${spaceId}/preview_environments`, {
+      method: "POST",
+      body: JSON.stringify({ name, configurations }),
+    });
+  }
 
   console.log(`
 ╔════════════════════════════════════════════════════════════════╗
 ║              Content Preview Setup Complete                    ║
 ╠════════════════════════════════════════════════════════════════╣
-║ Preview environment: "${PREVIEW_ENVIRONMENT_NAME}"${" ".repeat(21)}║
+║ Preview environments: ${ourNames.join(", ").padEnd(40)} ║
 ║ Slug-based URLs:  ${String(slugBased).padEnd(46)} ║
 ║ Id-based URLs:    ${String(idBased).padEnd(46)} ║
 ╚════════════════════════════════════════════════════════════════╝
