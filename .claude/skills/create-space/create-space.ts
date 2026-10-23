@@ -13,7 +13,7 @@
  *   - CONTENTFUL_MANAGEMENT_API_TOKEN
  *
  * Usage:
- *   bun run .claude/skills/create-space/create-space.ts --name="Some Space Name"
+ *   bun run .claude/skills/create-space/create-space.ts --name="Some Space Name" [--skip-environments]
  */
 import { getOrgId } from "../../../lib/contentful/env";
 
@@ -49,6 +49,9 @@ if (!spaceName) {
 `);
   process.exit(1);
 }
+
+/** `--skip-environments`: no `main` alias and no `empty` env — use the default `master` only. */
+const skipEnvironments = process.argv.includes("--skip-environments");
 
 const CMA_BASE = "https://api.contentful.com";
 const MAIN_ENV_ID = "main";
@@ -141,7 +144,7 @@ async function main() {
   // is non-fatal — fall back to "master" and keep going if it fails.
   let environmentId = "master";
   let aliasCreated = false;
-  try {
+  if (!skipEnvironments) try {
     await cma(`/spaces/${spaceId}/optin/environment-aliases`, {
       method: "PUT",
       body: JSON.stringify({ newEnvironmentId: MAIN_ENV_ID }),
@@ -158,7 +161,7 @@ async function main() {
 
   // 3. Create an "empty" environment alongside it. Also non-fatal.
   let emptyEnvCreated = false;
-  try {
+  if (!skipEnvironments) try {
     await cma(`/spaces/${spaceId}/environments/${EMPTY_ENV_ID}`, {
       method: "PUT",
       body: JSON.stringify({ name: EMPTY_ENV_ID }),
