@@ -27,6 +27,9 @@ Then, in the same up-front round — ask all of the below together (e.g. via `As
    - If creating new (or none is set), ask for a space name.
 2. **Content:** Content model only, or content model + example content? (Maps to `--content-model-only`.)
 3. **Personalization:** Set up Contentful Personalization (Ninetailed) too? (yes/no — the other three provisioning skills below always run.)
+4. **Content workflow:** Set up a content review workflow too? (yes/no.) If yes, in the same round:
+   - Which content types should it apply to? Read `setup/content-setup.json`'s `contentTypes[]` (id + name) and ask via multi-select, with "All content types" as the default option.
+   - Keep the default steps (In Progress → Needs Review → Ready to Publish — "Needs Review" gets an auto-assigned task notification) or supply a custom ordered, comma-separated list? (Plain question — this is free-form, not a fixed choice.)
 
 ## Step 2: Run, in this exact order, with no further prompts
 
@@ -37,13 +40,14 @@ Then, in the same up-front round — ask all of the below together (e.g. via `As
    - `setup-content-timeline` (`.claude/skills/setup-content-timeline/setup-content-timeline.ts`)
    - `setup-content-preview` (`.claude/skills/setup-content-preview/setup-content-preview.ts`)
    - `setup-content-personalization` (`.claude/skills/setup-content-personalization/setup-content-personalization.ts`) — only if the user opted in.
+   - `setup-content-workflow` (`.claude/skills/setup-content-workflow/setup-content-workflow.ts [--content-types=...] [--steps=...]`) — only if the user opted in.
 
 Run each step with `Bash`, exactly as a user would run it manually. If a step fails, keep going with the remaining independent steps (steps 3's four scripts don't depend on each other) rather than aborting the whole run, but report the failure clearly.
 
 ## At the end
 
-Report a summary of what succeeded, failed, or was skipped (e.g. personalization skipped by choice, or content-model-only chosen so no entries were imported). Remind the user to restart `bun run dev` if it was already running, since `.env` changes aren't hot-reloaded.
+Report a summary of what succeeded, failed, or was skipped (e.g. personalization skipped by choice, content workflow skipped by choice, or content-model-only chosen so no entries were imported). Remind the user to restart `bun run dev` if it was already running, since `.env` changes aren't hot-reloaded.
 
 ## Running steps individually
 
-Every step above is also a standalone skill — a user can invoke `create-space`, `import-content-model`, `setup-apps`, `setup-content-timeline`, `setup-content-preview`, or `setup-content-personalization` directly without going through this orchestrator.
+Every step above is also a standalone skill — a user can invoke `create-space`, `import-content-model`, `setup-apps`, `setup-content-timeline`, `setup-content-preview`, `setup-content-personalization`, or `setup-content-workflow` directly without going through this orchestrator.
