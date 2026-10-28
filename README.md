@@ -101,6 +101,17 @@ To update installed skills later: `bun run skills:update`
 
 Repo-specific patterns for _this_ codebase (queries, URL helpers, anti-patterns) live in [`AGENTS.md`](./AGENTS.md). Repo-owned skills you write yourself can live in `.agents/skills/` and be committed directly — only third-party skills installed via the CLI go there by default.
 
+## Clearing a Space
+
+Two standalone, destructive skills for wiping a space between demos or before a content-model change. Neither is part of the `setup-demo-space` chain — run them yourself, on purpose, when you actually want to delete something.
+
+| Skill                 | What it does                                                                                                                  | Run standalone                                                             |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- |
+| `delete-content`      | Deletes entries and/or assets — everything, scoped to one content type (entries only), or just entries / just assets.        | `bun run .claude/skills/delete-content/delete-content.ts [options]`       |
+| `delete-content-types` | Deletes content type definitions — all of them, or one by id. Skips (and reports) any type that still has entries.           | `bun run .claude/skills/delete-content-types/delete-content-types.ts [options]` |
+
+Both require typing `DELETE` at a confirmation prompt (skip with `--yes`), support `--dry-run` to preview the banner without deleting anything, and retry on rate limits. If a content type still has entries, `delete-content-types` tells you the exact `delete-content --content-type=<id>` command to clear it first. See each skill's `SKILL.md` ([delete-content](./.claude/skills/delete-content/SKILL.md), [delete-content-types](./.claude/skills/delete-content-types/SKILL.md)) for the full flag reference.
+
 ## Available Scripts
 
 | Script                   | Description                                                  |
