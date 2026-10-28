@@ -885,7 +885,7 @@
         "id": "contentHub",
         "type": "ContentType",
         "createdAt": "2026-10-09T17:31:44.299Z",
-        "updatedAt": "2026-10-27T20:40:45.373Z",
+        "updatedAt": "2026-10-27T21:29:34.753Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -893,8 +893,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-27T20:40:45.373Z",
+        "publishedVersion": 5,
+        "publishedAt": "2026-10-27T21:29:34.753Z",
         "firstPublishedAt": "2026-10-09T17:31:49.519Z",
         "createdBy": {
           "sys": {
@@ -910,8 +910,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 2,
-        "version": 4,
+        "publishedCounter": 3,
+        "version": 6,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -1015,8 +1015,8 @@
           "omitted": false
         },
         {
-          "id": "editorialThumbnail",
-          "name": "Editorial thumbnail",
+          "id": "media",
+          "name": "Media",
           "type": "Link",
           "localized": false,
           "required": false,
@@ -1443,7 +1443,7 @@
         "id": "supportArticle",
         "type": "ContentType",
         "createdAt": "2026-10-09T17:31:45.205Z",
-        "updatedAt": "2026-10-27T20:40:47.482Z",
+        "updatedAt": "2026-10-27T21:31:26.407Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -1451,8 +1451,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-27T20:40:47.482Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-27T21:31:26.407Z",
         "firstPublishedAt": "2026-10-09T17:31:50.520Z",
         "createdBy": {
           "sys": {
@@ -1468,8 +1468,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 2,
-        "version": 4,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -1654,7 +1654,7 @@
         "id": "blogPost",
         "type": "ContentType",
         "createdAt": "2026-10-09T17:31:45.207Z",
-        "updatedAt": "2026-10-27T20:40:46.116Z",
+        "updatedAt": "2026-10-27T22:05:39.188Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -1662,8 +1662,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-27T20:40:46.116Z",
+        "publishedVersion": 9,
+        "publishedAt": "2026-10-27T22:05:39.188Z",
         "firstPublishedAt": "2026-10-09T17:31:49.908Z",
         "createdBy": {
           "sys": {
@@ -1679,8 +1679,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 2,
-        "version": 4,
+        "publishedCounter": 5,
+        "version": 10,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -1788,8 +1788,8 @@
           "omitted": false
         },
         {
-          "id": "editorialThumbnail",
-          "name": "Editorial thumbnail",
+          "id": "media",
+          "name": "Media",
           "type": "Link",
           "localized": false,
           "required": false,
@@ -1932,7 +1932,7 @@
         "id": "location",
         "type": "ContentType",
         "createdAt": "2026-10-09T17:31:45.208Z",
-        "updatedAt": "2026-10-27T20:40:48.078Z",
+        "updatedAt": "2026-10-27T22:06:44.604Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -1940,8 +1940,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-27T20:40:48.078Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-27T22:06:44.604Z",
         "firstPublishedAt": "2026-10-09T17:31:50.861Z",
         "createdBy": {
           "sys": {
@@ -1957,8 +1957,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 2,
-        "version": 4,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -2009,8 +2009,8 @@
           "omitted": false
         },
         {
-          "id": "editorialThumbnail",
-          "name": "Editorial thumbnail",
+          "id": "media",
+          "name": "Media",
           "type": "Link",
           "localized": false,
           "required": false,
@@ -2139,7 +2139,7 @@
         "id": "caseStudy",
         "type": "ContentType",
         "createdAt": "2026-10-09T17:31:45.213Z",
-        "updatedAt": "2026-10-27T20:40:46.747Z",
+        "updatedAt": "2026-10-27T22:06:00.079Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -2147,8 +2147,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-27T20:40:46.747Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-27T22:06:00.079Z",
         "firstPublishedAt": "2026-10-09T17:31:50.219Z",
         "createdBy": {
           "sys": {
@@ -2164,8 +2164,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 2,
-        "version": 4,
+        "publishedCounter": 6,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -2249,8 +2249,8 @@
           "omitted": false
         },
         {
-          "id": "editorialThumbnail",
-          "name": "Editorial thumbnail",
+          "id": "media",
+          "name": "Media",
           "type": "Link",
           "localized": false,
           "required": false,
@@ -2583,7 +2583,7 @@
         "id": "person",
         "type": "ContentType",
         "createdAt": "2026-10-09T17:31:45.231Z",
-        "updatedAt": "2026-10-27T20:40:49.364Z",
+        "updatedAt": "2026-10-27T21:24:15.409Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -2591,8 +2591,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-27T20:40:49.364Z",
+        "publishedVersion": 5,
+        "publishedAt": "2026-10-27T21:24:15.409Z",
         "firstPublishedAt": "2026-10-09T17:31:51.446Z",
         "createdBy": {
           "sys": {
@@ -2608,8 +2608,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 2,
-        "version": 4,
+        "publishedCounter": 3,
+        "version": 6,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -2945,7 +2945,7 @@
         "id": "event",
         "type": "ContentType",
         "createdAt": "2026-10-09T17:31:45.252Z",
-        "updatedAt": "2026-10-27T20:40:48.710Z",
+        "updatedAt": "2026-10-27T22:06:16.541Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -2953,8 +2953,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-27T20:40:48.710Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-27T22:06:16.541Z",
         "firstPublishedAt": "2026-10-09T17:31:51.160Z",
         "createdBy": {
           "sys": {
@@ -2970,8 +2970,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 2,
-        "version": 4,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -3025,8 +3025,8 @@
           "omitted": false
         },
         {
-          "id": "editorialThumbnail",
-          "name": "Editorial thumbnail",
+          "id": "media",
+          "name": "Media",
           "type": "Link",
           "localized": false,
           "required": false,
@@ -3533,8 +3533,8 @@
           "omitted": false
         },
         {
-          "id": "editorialThumbnail",
-          "name": "Editorial thumbnail",
+          "id": "media",
+          "name": "Media",
           "type": "Link",
           "localized": false,
           "required": false,
@@ -4496,7 +4496,7 @@
         "id": "uniquePage",
         "type": "ContentType",
         "createdAt": "2026-10-09T17:31:47.205Z",
-        "updatedAt": "2026-10-27T20:40:55.151Z",
+        "updatedAt": "2026-10-27T21:23:25.760Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -4504,8 +4504,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 3,
-        "publishedAt": "2026-10-27T20:40:55.151Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-27T21:23:25.760Z",
         "firstPublishedAt": "2026-10-09T17:31:54.235Z",
         "createdBy": {
           "sys": {
@@ -4521,8 +4521,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 2,
-        "version": 4,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -4610,8 +4610,8 @@
           "omitted": false
         },
         {
-          "id": "editorialThumbnail",
-          "name": "Editorial thumbnail",
+          "id": "media",
+          "name": "Media",
           "type": "Link",
           "localized": false,
           "required": false,
@@ -6337,7 +6337,7 @@
             "linkType": "Space"
           }
         },
-        "version": 3,
+        "version": 5,
         "createdAt": "2026-10-09T17:31:49.621Z",
         "createdBy": {
           "sys": {
@@ -6346,7 +6346,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-27T20:40:45.486Z",
+        "updatedAt": "2026-10-27T21:29:35.291Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6404,7 +6404,7 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "editorialThumbnail",
+          "fieldId": "media",
           "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
         },
@@ -6424,6 +6424,68 @@
         {
           "fieldId": "displayOrder",
           "widgetId": "dropdown",
+          "widgetNamespace": "builtin"
+        }
+      ],
+      "editorLayout": [
+        {
+          "name": "Content",
+          "items": [
+            {
+              "fieldId": "internalName"
+            },
+            {
+              "fieldId": "parent"
+            },
+            {
+              "fieldId": "title"
+            },
+            {
+              "fieldId": "slug"
+            },
+            {
+              "fieldId": "hero"
+            },
+            {
+              "fieldId": "content"
+            },
+            {
+              "fieldId": "displayOrder"
+            },
+            {
+              "name": "Metadata & Teaser",
+              "items": [
+                {
+                  "fieldId": "seoMetadata"
+                },
+                {
+                  "fieldId": "teaser"
+                },
+                {
+                  "fieldId": "media"
+                }
+              ],
+              "groupId": "metadataTeaser"
+            }
+          ],
+          "groupId": "content"
+        }
+      ],
+      "groupControls": [
+        {
+          "groupId": "content",
+          "settings": {
+          },
+          "widgetId": "topLevelTab",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "groupId": "metadataTeaser",
+          "settings": {
+            "helpText": "Add metadata  & Teaser content for the page.",
+            "collapsedByDefault": true
+          },
+          "widgetId": "fieldset",
           "widgetNamespace": "builtin"
         }
       ]
@@ -6605,7 +6667,7 @@
             "linkType": "Space"
           }
         },
-        "version": 3,
+        "version": 7,
         "createdAt": "2026-10-09T17:31:50.613Z",
         "createdBy": {
           "sys": {
@@ -6614,7 +6676,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-27T20:40:47.599Z",
+        "updatedAt": "2026-10-27T21:31:26.953Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6700,6 +6762,59 @@
           "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
         }
+      ],
+      "editorLayout": [
+        {
+          "name": "Content",
+          "items": [
+            {
+              "fieldId": "internalName"
+            },
+            {
+              "fieldId": "title"
+            },
+            {
+              "fieldId": "slug"
+            },
+            {
+              "fieldId": "body"
+            },
+            {
+              "fieldId": "frequentlyAskedQuestions"
+            },
+            {
+              "name": "Metadata & Teaser",
+              "items": [
+                {
+                  "fieldId": "seoMetadata"
+                },
+                {
+                  "fieldId": "teaser"
+                }
+              ],
+              "groupId": "metadataTeaser"
+            }
+          ],
+          "groupId": "content"
+        }
+      ],
+      "groupControls": [
+        {
+          "groupId": "content",
+          "settings": {
+          },
+          "widgetId": "topLevelTab",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "groupId": "metadataTeaser",
+          "settings": {
+            "helpText": "Add metadata  & Teaser content for the page.",
+            "collapsedByDefault": true
+          },
+          "widgetId": "fieldset",
+          "widgetNamespace": "builtin"
+        }
       ]
     },
     {
@@ -6713,7 +6828,7 @@
             "linkType": "Space"
           }
         },
-        "version": 3,
+        "version": 9,
         "createdAt": "2026-10-09T17:31:50.004Z",
         "createdBy": {
           "sys": {
@@ -6722,7 +6837,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-27T20:40:46.216Z",
+        "updatedAt": "2026-10-27T22:05:39.847Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6801,7 +6916,7 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "editorialThumbnail",
+          "fieldId": "media",
           "settings": {
             "helpText": "Specify an image to be used as the hero and across all referenced instances.",
             "showLinkEntityAction": true,
@@ -6839,6 +6954,68 @@
           "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
         }
+      ],
+      "editorLayout": [
+        {
+          "name": "Content",
+          "items": [
+            {
+              "fieldId": "internalName"
+            },
+            {
+              "fieldId": "title"
+            },
+            {
+              "fieldId": "media"
+            },
+            {
+              "fieldId": "publishDate"
+            },
+            {
+              "fieldId": "author"
+            },
+            {
+              "fieldId": "slug"
+            },
+            {
+              "fieldId": "body"
+            },
+            {
+              "fieldId": "relatedContent"
+            },
+            {
+              "name": "Metadata & Teaser",
+              "items": [
+                {
+                  "fieldId": "seoMetadata"
+                },
+                {
+                  "fieldId": "teaser"
+                }
+              ],
+              "groupId": "metadataTeaser"
+            }
+          ],
+          "groupId": "content"
+        }
+      ],
+      "groupControls": [
+        {
+          "groupId": "content",
+          "settings": {
+          },
+          "widgetId": "topLevelTab",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "groupId": "metadataTeaser",
+          "settings": {
+            "helpText": "Add metadata  & Teaser content for the page.",
+            "collapsedByDefault": true
+          },
+          "widgetId": "fieldset",
+          "widgetNamespace": "builtin"
+        }
       ]
     },
     {
@@ -6852,7 +7029,7 @@
             "linkType": "Space"
           }
         },
-        "version": 3,
+        "version": 7,
         "createdAt": "2026-10-09T17:31:50.945Z",
         "createdBy": {
           "sys": {
@@ -6861,7 +7038,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-27T20:40:48.194Z",
+        "updatedAt": "2026-10-27T22:06:45.185Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6911,7 +7088,7 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "editorialThumbnail",
+          "fieldId": "media",
           "settings": {
             "helpText": "Specify an image to be used across all referenced instances.",
             "showLinkEntityAction": true,
@@ -6956,6 +7133,11 @@
           "widgetNamespace": "builtin"
         },
         {
+          "fieldId": "operatingHours",
+          "widgetId": "5fz65P27iDtUFLF3LQwOdW",
+          "widgetNamespace": "app"
+        },
+        {
           "fieldId": "seoMetadata",
           "settings": {
             "helpText": "Specify unique search engine optimization content. If empty, default SEO provided by the Global Settings cType. ",
@@ -6964,11 +7146,68 @@
           },
           "widgetId": "entryLinkEditor",
           "widgetNamespace": "builtin"
+        }
+      ],
+      "editorLayout": [
+        {
+          "name": "Content",
+          "items": [
+            {
+              "fieldId": "internalName"
+            },
+            {
+              "fieldId": "locationName"
+            },
+            {
+              "fieldId": "slug"
+            },
+            {
+              "fieldId": "media"
+            },
+            {
+              "fieldId": "alert"
+            },
+            {
+              "fieldId": "address"
+            },
+            {
+              "fieldId": "phone"
+            },
+            {
+              "fieldId": "email"
+            },
+            {
+              "fieldId": "operatingHours"
+            },
+            {
+              "name": "Metadata & Teaser",
+              "items": [
+                {
+                  "fieldId": "seoMetadata"
+                }
+              ],
+              "groupId": "metadataTeaser"
+            }
+          ],
+          "groupId": "content"
+        }
+      ],
+      "groupControls": [
+        {
+          "groupId": "content",
+          "settings": {
+          },
+          "widgetId": "topLevelTab",
+          "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "operatingHours",
-          "widgetId": "5fz65P27iDtUFLF3LQwOdW",
-          "widgetNamespace": "app"
+          "groupId": "metadataTeaser",
+          "settings": {
+            "helpText": "Add metadata  & Teaser content for the page.",
+            "collapsedByDefault": true
+          },
+          "widgetId": "fieldset",
+          "widgetNamespace": "builtin"
         }
       ]
     },
@@ -6983,7 +7222,7 @@
             "linkType": "Space"
           }
         },
-        "version": 3,
+        "version": 11,
         "createdAt": "2026-10-09T17:31:50.303Z",
         "createdBy": {
           "sys": {
@@ -6992,7 +7231,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-27T20:40:46.870Z",
+        "updatedAt": "2026-10-27T22:06:00.741Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -7053,7 +7292,7 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "editorialThumbnail",
+          "fieldId": "media",
           "settings": {
             "helpText": "Specify an image to be used as the hero and across all referenced instances.",
             "showLinkEntityAction": true,
@@ -7127,6 +7366,74 @@
             "showCreateEntityAction": true
           },
           "widgetId": "entryLinkEditor",
+          "widgetNamespace": "builtin"
+        }
+      ],
+      "editorLayout": [
+        {
+          "name": "Content",
+          "items": [
+            {
+              "fieldId": "internalName"
+            },
+            {
+              "fieldId": "customer"
+            },
+            {
+              "fieldId": "title"
+            },
+            {
+              "fieldId": "slug"
+            },
+            {
+              "fieldId": "media"
+            },
+            {
+              "fieldId": "challenge"
+            },
+            {
+              "fieldId": "outcome"
+            },
+            {
+              "fieldId": "metrics"
+            },
+            {
+              "fieldId": "customerQuote"
+            },
+            {
+              "fieldId": "editorializedStory"
+            },
+            {
+              "fieldId": "relatedContent"
+            },
+            {
+              "name": "Metadata & Teaser",
+              "items": [
+                {
+                  "fieldId": "seoMetadata"
+                }
+              ],
+              "groupId": "metadataTeaser"
+            }
+          ],
+          "groupId": "content"
+        }
+      ],
+      "groupControls": [
+        {
+          "groupId": "content",
+          "settings": {
+          },
+          "widgetId": "topLevelTab",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "groupId": "metadataTeaser",
+          "settings": {
+            "helpText": "Add metadata  & Teaser content for the page.",
+            "collapsedByDefault": true
+          },
+          "widgetId": "fieldset",
           "widgetNamespace": "builtin"
         }
       ]
@@ -7215,7 +7522,7 @@
             "linkType": "Space"
           }
         },
-        "version": 3,
+        "version": 5,
         "createdAt": "2026-10-09T17:31:51.528Z",
         "createdBy": {
           "sys": {
@@ -7224,7 +7531,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-27T20:40:49.494Z",
+        "updatedAt": "2026-10-27T21:24:16.020Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -7454,7 +7761,13 @@
               "groupId": "contactDetails"
             },
             {
-              "fieldId": "seoMetadata"
+              "name": "Metadata & Teaser",
+              "items": [
+                {
+                  "fieldId": "seoMetadata"
+                }
+              ],
+              "groupId": "metadataTeaser"
             }
           ],
           "groupId": "content"
@@ -7476,6 +7789,15 @@
           },
           "widgetId": "fieldset",
           "widgetNamespace": "builtin"
+        },
+        {
+          "groupId": "metadataTeaser",
+          "settings": {
+            "helpText": "Add metadata  & Teaser content for the page.",
+            "collapsedByDefault": true
+          },
+          "widgetId": "fieldset",
+          "widgetNamespace": "builtin"
         }
       ]
     },
@@ -7490,7 +7812,7 @@
             "linkType": "Space"
           }
         },
-        "version": 3,
+        "version": 7,
         "createdAt": "2026-10-09T17:31:51.247Z",
         "createdBy": {
           "sys": {
@@ -7499,7 +7821,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-27T20:40:48.838Z",
+        "updatedAt": "2026-10-27T22:06:17.084Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -7548,7 +7870,7 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "editorialThumbnail",
+          "fieldId": "media",
           "settings": {
             "helpText": "Specify an image to be used across all referenced instances.",
             "showLinkEntityAction": true,
@@ -7636,6 +7958,77 @@
             "showCreateEntityAction": true
           },
           "widgetId": "entryLinkEditor",
+          "widgetNamespace": "builtin"
+        }
+      ],
+      "editorLayout": [
+        {
+          "name": "Content",
+          "items": [
+            {
+              "fieldId": "internalName"
+            },
+            {
+              "fieldId": "title"
+            },
+            {
+              "fieldId": "slug"
+            },
+            {
+              "fieldId": "media"
+            },
+            {
+              "fieldId": "eventLocation"
+            },
+            {
+              "fieldId": "virtualEvent"
+            },
+            {
+              "fieldId": "indexing"
+            },
+            {
+              "fieldId": "rsvpLink"
+            },
+            {
+              "fieldId": "eventStart"
+            },
+            {
+              "fieldId": "duration"
+            },
+            {
+              "fieldId": "eventDescription"
+            },
+            {
+              "name": "Metadata & Teaser",
+              "items": [
+                {
+                  "fieldId": "seoMetadata"
+                },
+                {
+                  "fieldId": "teaser"
+                }
+              ],
+              "groupId": "metadataTeaser"
+            }
+          ],
+          "groupId": "content"
+        }
+      ],
+      "groupControls": [
+        {
+          "groupId": "content",
+          "settings": {
+          },
+          "widgetId": "topLevelTab",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "groupId": "metadataTeaser",
+          "settings": {
+            "helpText": "Add metadata  & Teaser content for the page.",
+            "collapsedByDefault": true
+          },
+          "widgetId": "fieldset",
           "widgetNamespace": "builtin"
         }
       ]
@@ -7832,7 +8225,7 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "editorialThumbnail",
+          "fieldId": "media",
           "settings": {
             "helpText": "Specify an image to be used across all referenced instances.",
             "showLinkEntityAction": true,
@@ -8332,7 +8725,7 @@
             "linkType": "Space"
           }
         },
-        "version": 3,
+        "version": 7,
         "createdAt": "2026-10-09T17:31:54.335Z",
         "createdBy": {
           "sys": {
@@ -8341,7 +8734,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-27T20:40:55.263Z",
+        "updatedAt": "2026-10-27T21:23:26.379Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8409,7 +8802,7 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "editorialThumbnail",
+          "fieldId": "media",
           "settings": {
             "helpText": "Specify an image to be used across all referenced instances.",
             "showLinkEntityAction": true,
@@ -8448,6 +8841,65 @@
             "showCreateEntityAction": true
           },
           "widgetId": "entryLinkEditor",
+          "widgetNamespace": "builtin"
+        }
+      ],
+      "editorLayout": [
+        {
+          "name": "Content",
+          "items": [
+            {
+              "fieldId": "internalName"
+            },
+            {
+              "fieldId": "parent"
+            },
+            {
+              "fieldId": "title"
+            },
+            {
+              "fieldId": "slug"
+            },
+            {
+              "fieldId": "hero"
+            },
+            {
+              "fieldId": "content"
+            },
+            {
+              "name": "Metadata & Teaser",
+              "items": [
+                {
+                  "fieldId": "seoMetadata"
+                },
+                {
+                  "fieldId": "teaser"
+                },
+                {
+                  "fieldId": "media"
+                }
+              ],
+              "groupId": "metadataTeaser"
+            }
+          ],
+          "groupId": "content"
+        }
+      ],
+      "groupControls": [
+        {
+          "groupId": "content",
+          "settings": {
+          },
+          "widgetId": "topLevelTab",
+          "widgetNamespace": "builtin"
+        },
+        {
+          "groupId": "metadataTeaser",
+          "settings": {
+            "helpText": "Add metadata  & Teaser content for the page.",
+            "collapsedByDefault": true
+          },
+          "widgetId": "fieldset",
           "widgetNamespace": "builtin"
         }
       ]
@@ -9878,7 +10330,7 @@
         "teaser": {
           "en-US": "A content hub is a collection that dynamically gathers items around a specific topic or theme with the ability to have sorting and filtering options."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -9976,7 +10428,7 @@
         "teaser": {
           "en-US": "A content hub is a collection that dynamically gathers items around a specific topic or theme with the ability to have sorting and filtering options."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -10190,7 +10642,7 @@
         "teaser": {
           "en-US": "A content hub is a collection that dynamically gathers items around a specific topic or theme with the ability to have sorting and filtering options."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -16425,7 +16877,7 @@
         "slug": {
           "en-US": "berlin-office"
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -16928,7 +17380,7 @@
         "teaser": {
           "en-US": "A content hub is a collection that dynamically gathers items around a specific topic or theme with the ability to have sorting and filtering options."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -17035,7 +17487,7 @@
         "teaser": {
           "en-US": "A content hub is a collection that dynamically gathers items around a specific topic or theme with the ability to have sorting and filtering options."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -17719,7 +18171,7 @@
         "slug": {
           "en-US": "london-office"
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -17826,7 +18278,7 @@
         "teaser": {
           "en-US": "A content hub is a collection that dynamically gathers items around a specific topic or theme with the ability to have sorting and filtering options."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -17998,7 +18450,7 @@
         "slug": {
           "en-US": "event-example-1"
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -20866,7 +21318,7 @@
         "teaser": {
           "en-US": "Collections enable you to group items together while providing additional context. A dynamic collection gathers items dynamically based on specific attributes or parameters."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -21058,7 +21510,7 @@
         "teaser": {
           "en-US": "This entry showcases all of the features of a blog post. This plaintext teaser can contain up to 200 characters and is used as a preview for cross promotion of this entry."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -21158,7 +21610,7 @@
         "slug": {
           "en-US": "case-study-1"
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -23625,7 +24077,7 @@
         "teaser": {
           "en-US": "This entry showcases all of the features of a blog post. This plaintext teaser can contain up to 200 characters and is used as a preview for cross promotion of this entry."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -26424,7 +26876,7 @@
         "teaser": {
           "en-US": "404 Error. Page Not found."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -26615,7 +27067,7 @@
         "theme": {
           "en-US": "Default"
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -26824,7 +27276,7 @@
         "teaser": {
           "en-US": "A content hub is a collection that dynamically gathers items around a specific topic or theme with the ability to have sorting and filtering options."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -27156,7 +27608,7 @@
         "teaser": {
           "en-US": "Contentful Blueprints are a strategic resource to help users and teams implement Contentful efficiently and correctly, with clear, actionable examples and guidance."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -27593,7 +28045,7 @@
         "teaser": {
           "en-US": "This entry showcases all of the features of a blog post. This plaintext teaser can contain up to 200 characters and is used as a preview for cross promotion of this entry."
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -30149,7 +30601,7 @@
         "slug": {
           "en-US": "case-study-2"
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",
@@ -30544,7 +30996,7 @@
         "slug": {
           "en-US": "case-study-3"
         },
-        "editorialThumbnail": {
+        "media": {
           "en-US": {
             "sys": {
               "type": "Link",

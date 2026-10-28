@@ -66,7 +66,7 @@ export function ContentHub({
 }: ContentHubProps) {
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { internalName, hero, title, editorialThumbnail, content, displayOrder } = fields;
+  const { internalName, hero, content, displayOrder } = fields;
   const hasHero = hero && hero.length > 0;
   const { getByKey } = useMicrocopy();
   const isDraftMode = useDraftMode();
@@ -137,31 +137,13 @@ export function ContentHub({
       )}
       {internalName && <h1 className="srOnly">{internalName}</h1>}
 
-      {hasHero ? (
+      {hasHero && (
         <div className="fullBleed">
           {hero.length === 1 ? (
             <ComponentResolver data={hero[0]} layoutType="hero" />
           ) : (
             <LayoutResolver layout="Carousel" items={hero as CollectionItem[]} />
           )}
-        </div>
-      ) : (
-        <div
-          className="fullBleed bg-muted flex flex-col items-center justify-center gap-4 px-8 py-16"
-          data-component="content-hub"
-          data-variant="page-hero"
-        >
-          {editorialThumbnail && (
-            <div
-              className="relative aspect-video w-full max-w-2xl overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full"
-              {...getProps("editorialThumbnail")}
-            >
-              <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
-            </div>
-          )}
-          <h1 className="text-center text-4xl font-bold" {...getProps("title")}>
-            {title}
-          </h1>
         </div>
       )}
 
