@@ -23,11 +23,29 @@ Runs `.claude/skills/setup-content-workflow/setup-content-workflow.ts`, which:
    action assigned to the CMA token's own user (`GET /users/me`), so an
    entry landing on that step creates a Contentful task. Any other step
    gets no actions.
+   Each step also gets a color (`cf-color-1`…`cf-color-6` annotations) by
+   position, cycling past six steps.
 4. Creates the `"Content Review"` workflow definition, or — if one by that
-   name already exists — updates its steps and `appliesTo` in place.
+   name already exists — updates its steps and `appliesTo` in place
+   (existing steps are matched by name so their ids, and any entries sitting
+   on them, are kept).
+5. Reconciles the **Workflows sidebar widget** with the scope: added to the
+   sidebar of every in-scope content type that lacks it, removed from every
+   other content type. `setup/content-setup.json` may already carry the
+   widget on all types (it's exported from the source space), so with "All
+   content types" this usually changes nothing; with a subset it trims the
+   rest.
 
-Safe to re-run: the app install is an idempotent PUT, and the workflow
-definition is looked up by name and updated rather than duplicated.
+Safe to re-run: the app install is an idempotent PUT, the workflow
+definition is looked up by name and updated rather than duplicated, and the
+sidebar step only writes content types that need to change.
+
+## Opting out
+
+`--remove` skips the app install and workflow entirely and just strips the
+Workflows widget from every content type's sidebar. `setup-demo-space` runs
+this when the user declines a workflow, because the imported content model
+may reference the widget for an app that was never installed.
 
 ## Choosing content types and steps
 
@@ -67,6 +85,9 @@ bun run .claude/skills/setup-content-workflow/setup-content-workflow.ts --conten
 
 # Custom steps (no task action attached — no step is named "Needs Review")
 bun run .claude/skills/setup-content-workflow/setup-content-workflow.ts --steps="Draft Review,Legal Sign-off,Ready to Publish"
+
+# Opt out: remove the widget from all sidebars, create nothing
+bun run .claude/skills/setup-content-workflow/setup-content-workflow.ts --remove
 
 # Both
 bun run .claude/skills/setup-content-workflow/setup-content-workflow.ts --content-types=blogPost --steps="In Progress,Needs Review,Ready to Publish"

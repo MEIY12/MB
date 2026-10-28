@@ -12,7 +12,7 @@
         "id": "microcopy",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:00.698Z",
-        "updatedAt": "2026-10-28T00:09:29.034Z",
+        "updatedAt": "2026-10-28T18:59:14.654Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -20,8 +20,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:29.034Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:14.654Z",
         "firstPublishedAt": "2026-10-27T22:41:04.499Z",
         "createdBy": {
           "sys": {
@@ -37,8 +37,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -121,7 +121,7 @@
         "id": "globalSettings",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:00.699Z",
-        "updatedAt": "2026-10-28T00:09:30.871Z",
+        "updatedAt": "2026-10-28T18:59:14.998Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -129,8 +129,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:30.871Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:14.998Z",
         "firstPublishedAt": "2026-10-27T22:41:06.246Z",
         "createdBy": {
           "sys": {
@@ -146,8 +146,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -450,7 +450,7 @@
         "id": "navigationItem",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:00.699Z",
-        "updatedAt": "2026-10-28T00:09:28.620Z",
+        "updatedAt": "2026-10-28T18:59:15.326Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -458,8 +458,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:28.620Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:15.326Z",
         "firstPublishedAt": "2026-10-27T22:41:03.978Z",
         "createdBy": {
           "sys": {
@@ -475,8 +475,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -663,7 +663,7 @@
         "id": "contentHub",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:00.700Z",
-        "updatedAt": "2026-10-28T00:09:30.435Z",
+        "updatedAt": "2026-10-28T18:59:15.634Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -671,8 +671,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:30.435Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:15.634Z",
         "firstPublishedAt": "2026-10-27T22:41:05.901Z",
         "createdBy": {
           "sys": {
@@ -688,8 +688,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -892,7 +892,7 @@
         "id": "disclaimer",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:00.706Z",
-        "updatedAt": "2026-10-28T00:09:29.410Z",
+        "updatedAt": "2026-10-28T18:59:15.963Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -900,8 +900,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:29.410Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:15.963Z",
         "firstPublishedAt": "2026-10-27T22:41:04.867Z",
         "createdBy": {
           "sys": {
@@ -917,8 +917,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -1029,7 +1029,7 @@
         "id": "seo",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:00.808Z",
-        "updatedAt": "2026-10-28T00:09:30.120Z",
+        "updatedAt": "2026-10-28T18:59:16.320Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -1037,8 +1037,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:30.120Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:16.320Z",
         "firstPublishedAt": "2026-10-27T22:41:05.576Z",
         "createdBy": {
           "sys": {
@@ -1054,8 +1054,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -1273,7 +1273,7 @@
         "id": "organization",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:00.816Z",
-        "updatedAt": "2026-10-28T00:09:29.801Z",
+        "updatedAt": "2026-10-28T18:59:16.639Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -1281,8 +1281,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:29.801Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:16.639Z",
         "firstPublishedAt": "2026-10-27T22:41:05.191Z",
         "createdBy": {
           "sys": {
@@ -1298,8 +1298,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -1443,7 +1443,7 @@
         "id": "blogPost",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:01.649Z",
-        "updatedAt": "2026-10-28T00:09:31.592Z",
+        "updatedAt": "2026-10-28T18:59:17.220Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -1451,8 +1451,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:31.592Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:17.220Z",
         "firstPublishedAt": "2026-10-27T22:41:06.940Z",
         "createdBy": {
           "sys": {
@@ -1468,8 +1468,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -1721,7 +1721,7 @@
         "id": "location",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:01.664Z",
-        "updatedAt": "2026-10-28T00:09:31.946Z",
+        "updatedAt": "2026-10-28T18:59:17.561Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -1729,8 +1729,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:31.946Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:17.561Z",
         "firstPublishedAt": "2026-10-27T22:41:07.374Z",
         "createdBy": {
           "sys": {
@@ -1746,8 +1746,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -1928,7 +1928,7 @@
         "id": "person",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:01.668Z",
-        "updatedAt": "2026-10-28T00:09:33.066Z",
+        "updatedAt": "2026-10-28T18:59:17.875Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -1936,8 +1936,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:33.066Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:17.875Z",
         "firstPublishedAt": "2026-10-27T22:41:08.421Z",
         "createdBy": {
           "sys": {
@@ -1953,8 +1953,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -2290,7 +2290,7 @@
         "id": "event",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:01.672Z",
-        "updatedAt": "2026-10-28T00:09:33.390Z",
+        "updatedAt": "2026-10-28T18:59:18.216Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -2298,8 +2298,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:33.390Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:18.216Z",
         "firstPublishedAt": "2026-10-27T22:41:08.766Z",
         "createdBy": {
           "sys": {
@@ -2315,8 +2315,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -2592,7 +2592,7 @@
         "id": "caseStudy",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:01.673Z",
-        "updatedAt": "2026-10-28T00:09:32.353Z",
+        "updatedAt": "2026-10-28T18:59:18.628Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -2600,8 +2600,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:32.353Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:18.628Z",
         "firstPublishedAt": "2026-10-27T22:41:07.723Z",
         "createdBy": {
           "sys": {
@@ -2617,8 +2617,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -2924,7 +2924,7 @@
         "id": "quote",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:01.674Z",
-        "updatedAt": "2026-10-28T00:09:32.711Z",
+        "updatedAt": "2026-10-28T18:59:18.975Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -2932,8 +2932,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:32.711Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:18.975Z",
         "firstPublishedAt": "2026-10-27T22:41:08.083Z",
         "createdBy": {
           "sys": {
@@ -2949,8 +2949,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -3036,7 +3036,7 @@
         "id": "supportArticle",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:01.692Z",
-        "updatedAt": "2026-10-28T00:09:31.229Z",
+        "updatedAt": "2026-10-28T18:59:19.310Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -3044,8 +3044,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:31.229Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:19.310Z",
         "firstPublishedAt": "2026-10-27T22:41:06.607Z",
         "createdBy": {
           "sys": {
@@ -3061,8 +3061,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -3247,7 +3247,7 @@
         "id": "dynamicCollection",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:02.623Z",
-        "updatedAt": "2026-10-28T00:09:33.878Z",
+        "updatedAt": "2026-10-28T18:59:19.870Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -3255,8 +3255,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:33.878Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:19.870Z",
         "firstPublishedAt": "2026-10-27T22:41:09.114Z",
         "createdBy": {
           "sys": {
@@ -3272,8 +3272,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -3456,7 +3456,7 @@
         "id": "factoid",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:02.629Z",
-        "updatedAt": "2026-10-28T00:09:35.138Z",
+        "updatedAt": "2026-10-28T18:59:20.624Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -3464,8 +3464,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:35.138Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:20.624Z",
         "firstPublishedAt": "2026-10-27T22:41:10.152Z",
         "createdBy": {
           "sys": {
@@ -3481,8 +3481,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -3551,7 +3551,7 @@
         "id": "link",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:02.641Z",
-        "updatedAt": "2026-10-28T00:09:34.721Z",
+        "updatedAt": "2026-10-28T18:59:20.942Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -3559,8 +3559,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:34.721Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:20.942Z",
         "firstPublishedAt": "2026-10-27T22:41:09.818Z",
         "createdBy": {
           "sys": {
@@ -3576,8 +3576,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -3676,7 +3676,7 @@
         "id": "flexFragment",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:02.645Z",
-        "updatedAt": "2026-10-28T00:09:35.862Z",
+        "updatedAt": "2026-10-28T18:59:21.304Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -3684,8 +3684,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:35.862Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:21.304Z",
         "firstPublishedAt": "2026-10-27T22:41:10.827Z",
         "createdBy": {
           "sys": {
@@ -3701,8 +3701,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -3859,7 +3859,7 @@
         "id": "callToAction",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:02.656Z",
-        "updatedAt": "2026-10-28T00:09:34.347Z",
+        "updatedAt": "2026-10-28T18:59:21.614Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -3867,8 +3867,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:34.347Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:21.614Z",
         "firstPublishedAt": "2026-10-27T22:41:09.463Z",
         "createdBy": {
           "sys": {
@@ -3884,8 +3884,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -4080,7 +4080,7 @@
         "id": "alert",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:02.661Z",
-        "updatedAt": "2026-10-28T00:09:35.553Z",
+        "updatedAt": "2026-10-28T18:59:21.916Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -4088,8 +4088,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:35.553Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:21.916Z",
         "firstPublishedAt": "2026-10-27T22:41:10.486Z",
         "createdBy": {
           "sys": {
@@ -4105,8 +4105,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -4248,7 +4248,7 @@
         "id": "faqItem",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:02.663Z",
-        "updatedAt": "2026-10-28T00:09:36.196Z",
+        "updatedAt": "2026-10-28T18:59:22.512Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -4256,8 +4256,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:36.196Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:22.512Z",
         "firstPublishedAt": "2026-10-27T22:41:11.188Z",
         "createdBy": {
           "sys": {
@@ -4273,8 +4273,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -4406,7 +4406,7 @@
         "id": "nt_audience",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:03.636Z",
-        "updatedAt": "2026-10-28T00:09:37.618Z",
+        "updatedAt": "2026-10-28T18:59:22.890Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -4414,8 +4414,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:37.618Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:22.890Z",
         "firstPublishedAt": "2026-10-27T22:41:12.480Z",
         "createdBy": {
           "sys": {
@@ -4431,8 +4431,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -4518,7 +4518,7 @@
         "id": "collection",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:03.645Z",
-        "updatedAt": "2026-10-28T00:09:38.826Z",
+        "updatedAt": "2026-10-28T18:59:23.209Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -4526,8 +4526,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:38.826Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:23.209Z",
         "firstPublishedAt": "2026-10-27T22:41:13.659Z",
         "createdBy": {
           "sys": {
@@ -4543,8 +4543,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -4785,7 +4785,7 @@
         "id": "uniquePage",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:03.648Z",
-        "updatedAt": "2026-10-28T00:09:36.846Z",
+        "updatedAt": "2026-10-28T18:59:23.582Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -4793,8 +4793,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:36.846Z",
+        "publishedVersion": 9,
+        "publishedAt": "2026-10-28T18:59:23.582Z",
         "firstPublishedAt": "2026-10-27T22:41:11.823Z",
         "createdBy": {
           "sys": {
@@ -4810,8 +4810,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 5,
+        "version": 10,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -5011,7 +5011,7 @@
         "id": "nt_experience",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:03.656Z",
-        "updatedAt": "2026-10-28T00:09:38.065Z",
+        "updatedAt": "2026-10-28T18:59:23.898Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -5019,8 +5019,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:38.065Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:23.898Z",
         "firstPublishedAt": "2026-10-27T22:41:12.802Z",
         "createdBy": {
           "sys": {
@@ -5036,8 +5036,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -5177,7 +5177,7 @@
         "id": "banner",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:03.660Z",
-        "updatedAt": "2026-10-28T00:09:37.278Z",
+        "updatedAt": "2026-10-28T18:59:24.570Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -5185,8 +5185,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:37.278Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:24.570Z",
         "firstPublishedAt": "2026-10-27T22:41:12.159Z",
         "createdBy": {
           "sys": {
@@ -5202,8 +5202,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -5468,7 +5468,7 @@
         "id": "mediaWrapper",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:03.660Z",
-        "updatedAt": "2026-10-28T00:09:38.421Z",
+        "updatedAt": "2026-10-28T18:59:24.911Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -5476,8 +5476,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:38.421Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:24.911Z",
         "firstPublishedAt": "2026-10-27T22:41:13.255Z",
         "createdBy": {
           "sys": {
@@ -5493,8 +5493,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -5623,7 +5623,7 @@
         "id": "nt_mergetag",
         "type": "ContentType",
         "createdAt": "2026-10-27T22:41:03.677Z",
-        "updatedAt": "2026-10-28T00:09:36.524Z",
+        "updatedAt": "2026-10-28T18:59:25.339Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -5631,8 +5631,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:09:36.524Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T18:59:25.339Z",
         "firstPublishedAt": "2026-10-27T22:41:11.490Z",
         "createdBy": {
           "sys": {
@@ -5648,8 +5648,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -5755,7 +5755,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:04.611Z",
         "createdBy": {
           "sys": {
@@ -5764,7 +5764,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:07.082Z",
+        "updatedAt": "2026-10-28T18:59:29.685Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -5798,6 +5798,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -5859,7 +5863,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:06.368Z",
         "createdBy": {
           "sys": {
@@ -5868,7 +5872,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:06.049Z",
+        "updatedAt": "2026-10-28T18:59:29.694Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -5902,6 +5906,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -6051,7 +6059,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:04.259Z",
         "createdBy": {
           "sys": {
@@ -6060,7 +6068,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:07.172Z",
+        "updatedAt": "2026-10-28T18:59:29.671Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6094,6 +6102,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -6186,7 +6198,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:06.017Z",
         "createdBy": {
           "sys": {
@@ -6195,7 +6207,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:04.791Z",
+        "updatedAt": "2026-10-28T18:59:29.695Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6229,6 +6241,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -6376,7 +6392,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:04.977Z",
         "createdBy": {
           "sys": {
@@ -6385,7 +6401,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:04.802Z",
+        "updatedAt": "2026-10-28T18:59:29.677Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6419,6 +6435,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -6492,7 +6512,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:05.697Z",
         "createdBy": {
           "sys": {
@@ -6501,7 +6521,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:08.211Z",
+        "updatedAt": "2026-10-28T18:59:29.688Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6535,6 +6555,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -6669,7 +6693,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:05.318Z",
         "createdBy": {
           "sys": {
@@ -6678,7 +6702,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:07.112Z",
+        "updatedAt": "2026-10-28T18:59:29.744Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6712,6 +6736,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -6849,7 +6877,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:07.048Z",
         "createdBy": {
           "sys": {
@@ -6858,7 +6886,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:04.601Z",
+        "updatedAt": "2026-10-28T18:59:30.671Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -6892,6 +6920,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -7076,7 +7108,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:07.487Z",
         "createdBy": {
           "sys": {
@@ -7085,7 +7117,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:06.026Z",
+        "updatedAt": "2026-10-28T18:59:30.674Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -7119,6 +7151,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -7295,7 +7331,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:08.543Z",
         "createdBy": {
           "sys": {
@@ -7304,7 +7340,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:07.707Z",
+        "updatedAt": "2026-10-28T18:59:30.673Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -7338,6 +7374,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -7611,7 +7651,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:08.891Z",
         "createdBy": {
           "sys": {
@@ -7620,7 +7660,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:04.808Z",
+        "updatedAt": "2026-10-28T18:59:30.682Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -7654,6 +7694,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -7869,7 +7913,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:07.843Z",
         "createdBy": {
           "sys": {
@@ -7878,7 +7922,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:04.431Z",
+        "updatedAt": "2026-10-28T18:59:30.703Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -7912,6 +7956,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -8122,7 +8170,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:08.198Z",
         "createdBy": {
           "sys": {
@@ -8131,7 +8179,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:07.803Z",
+        "updatedAt": "2026-10-28T18:59:30.663Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8165,6 +8213,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -8221,7 +8273,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:06.719Z",
         "createdBy": {
           "sys": {
@@ -8230,7 +8282,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:07.918Z",
+        "updatedAt": "2026-10-28T18:59:30.696Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8264,6 +8316,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -8408,7 +8464,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:09.242Z",
         "createdBy": {
           "sys": {
@@ -8417,7 +8473,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:04.764Z",
+        "updatedAt": "2026-10-28T18:59:31.701Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8451,6 +8507,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -8539,7 +8599,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:10.247Z",
         "createdBy": {
           "sys": {
@@ -8548,7 +8608,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:05.293Z",
+        "updatedAt": "2026-10-28T18:59:31.673Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8582,6 +8642,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -8626,7 +8690,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:09.910Z",
         "createdBy": {
           "sys": {
@@ -8635,7 +8699,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:06.028Z",
+        "updatedAt": "2026-10-28T18:59:31.702Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8669,6 +8733,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -8737,7 +8805,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:10.936Z",
         "createdBy": {
           "sys": {
@@ -8746,7 +8814,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:06.062Z",
+        "updatedAt": "2026-10-28T18:59:31.685Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8780,6 +8848,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -8838,7 +8910,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:09.581Z",
         "createdBy": {
           "sys": {
@@ -8847,7 +8919,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:04.399Z",
+        "updatedAt": "2026-10-28T18:59:31.660Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -8907,6 +8979,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -8985,7 +9061,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:10.578Z",
         "createdBy": {
           "sys": {
@@ -8994,7 +9070,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:04.402Z",
+        "updatedAt": "2026-10-28T18:59:31.680Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -9054,6 +9130,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -9120,7 +9200,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:11.282Z",
         "createdBy": {
           "sys": {
@@ -9129,7 +9209,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:06.087Z",
+        "updatedAt": "2026-10-28T18:59:31.676Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -9163,6 +9243,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -9216,7 +9300,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:12.597Z",
         "createdBy": {
           "sys": {
@@ -9225,7 +9309,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:07.110Z",
+        "updatedAt": "2026-10-28T18:59:32.715Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -9288,6 +9372,10 @@
           "widgetNamespace": "app"
         },
         {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
+          "widgetNamespace": "app"
+        },
+        {
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
@@ -9337,7 +9425,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:13.990Z",
         "createdBy": {
           "sys": {
@@ -9346,7 +9434,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:04.764Z",
+        "updatedAt": "2026-10-28T18:59:32.672Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -9380,6 +9468,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -9433,7 +9525,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 12,
         "createdAt": "2026-10-27T22:41:11.941Z",
         "createdBy": {
           "sys": {
@@ -9442,7 +9534,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:07.693Z",
+        "updatedAt": "2026-10-28T18:59:32.668Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -9467,27 +9559,50 @@
       },
       "sidebar": [
         {
+          "settings": {
+          },
           "widgetId": "publication-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
+          "settings": {
+          },
           "widgetId": "content-preview-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
+          "settings": {
+          },
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
           "widgetNamespace": "app"
         },
         {
+          "settings": {
+          },
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
+          "widgetNamespace": "app"
+        },
+        {
+          "settings": {
+          },
           "widgetId": "incoming-links-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
+          "settings": {
+          },
           "widgetId": "translation-widget",
           "widgetNamespace": "sidebar-builtin"
         },
         {
+          "settings": {
+          },
           "widgetId": "versions-widget",
+          "widgetNamespace": "sidebar-builtin"
+        },
+        {
+          "disabled": true,
+          "widgetId": "releases-widget",
           "widgetNamespace": "sidebar-builtin"
         }
       ],
@@ -9649,7 +9764,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:12.908Z",
         "createdBy": {
           "sys": {
@@ -9658,7 +9773,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:07.540Z",
+        "updatedAt": "2026-10-28T18:59:32.672Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -9692,6 +9807,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -9755,7 +9874,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 10,
         "createdAt": "2026-10-27T22:41:12.268Z",
         "createdBy": {
           "sys": {
@@ -9764,7 +9883,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:04.409Z",
+        "updatedAt": "2026-10-28T18:59:32.688Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -9798,6 +9917,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -9856,12 +9979,7 @@
           "widgetNamespace": "builtin"
         },
         {
-          "fieldId": "contentPosition",
-          "settings": {
-            "helpText": "Where the heading, body, and buttons sit within the banner."
-          },
-          "widgetId": "2ODNwxJF7SfcvZrOcZCb3D",
-          "widgetNamespace": "app"
+          "fieldId": "contentPosition"
         },
         {
           "fieldId": "mediaPosition",
@@ -9953,7 +10071,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:13.369Z",
         "createdBy": {
           "sys": {
@@ -9962,7 +10080,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:06.085Z",
+        "updatedAt": "2026-10-28T18:59:32.663Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -9996,6 +10114,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -10081,7 +10203,7 @@
             "linkType": "Space"
           }
         },
-        "version": 7,
+        "version": 9,
         "createdAt": "2026-10-27T22:41:11.600Z",
         "createdBy": {
           "sys": {
@@ -10090,7 +10212,7 @@
             "linkType": "User"
           }
         },
-        "updatedAt": "2026-10-28T16:26:07.120Z",
+        "updatedAt": "2026-10-28T18:59:32.679Z",
         "updatedBy": {
           "sys": {
             "id": "4TufL3NRElci5VhmPhD3P6",
@@ -10124,6 +10246,10 @@
         },
         {
           "widgetId": "7CPoljE4C0HpsVZ7a7HrZG",
+          "widgetNamespace": "app"
+        },
+        {
+          "widgetId": "IzXGEKn1YcF831Z2r6TtN",
           "widgetNamespace": "app"
         },
         {
@@ -10171,7 +10297,7 @@
         "id": "4jkGLQFrt9Aa2M5gX466z4",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:34.193Z",
-        "updatedAt": "2026-10-28T00:11:16.496Z",
+        "updatedAt": "2026-10-28T19:01:04.506Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -10179,8 +10305,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:16.496Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:04.506Z",
         "firstPublishedAt": "2026-10-27T22:42:48.511Z",
         "createdBy": {
           "sys": {
@@ -10196,8 +10322,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -10356,7 +10482,7 @@
         "id": "44QIaimrIWb7CUdnrRakBs",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:34.206Z",
-        "updatedAt": "2026-10-28T00:11:16.827Z",
+        "updatedAt": "2026-10-28T19:01:04.913Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -10364,8 +10490,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:16.827Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:04.913Z",
         "firstPublishedAt": "2026-10-27T22:42:48.872Z",
         "createdBy": {
           "sys": {
@@ -10381,8 +10507,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -10574,7 +10700,7 @@
         "id": "2QCJy71CskOlW7goyeASAy",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:34.216Z",
-        "updatedAt": "2026-10-28T00:11:17.745Z",
+        "updatedAt": "2026-10-28T19:01:05.234Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -10582,8 +10708,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:17.745Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:05.234Z",
         "firstPublishedAt": "2026-10-27T22:42:49.845Z",
         "createdBy": {
           "sys": {
@@ -10599,8 +10725,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -10671,7 +10797,7 @@
         "id": "2nHjuiybsX73HmETbLbib7",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:34.225Z",
-        "updatedAt": "2026-10-28T00:11:18.016Z",
+        "updatedAt": "2026-10-28T19:01:05.685Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -10679,8 +10805,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:18.016Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:05.685Z",
         "firstPublishedAt": "2026-10-27T22:42:50.157Z",
         "createdBy": {
           "sys": {
@@ -10696,8 +10822,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -10776,7 +10902,7 @@
         "id": "3lgkRWzcKXcXMBLuOksD4t",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:34.247Z",
-        "updatedAt": "2026-10-28T00:11:17.426Z",
+        "updatedAt": "2026-10-28T19:01:05.986Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -10784,8 +10910,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:17.426Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:05.986Z",
         "firstPublishedAt": "2026-10-27T22:42:49.528Z",
         "createdBy": {
           "sys": {
@@ -10801,8 +10927,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -10873,7 +10999,7 @@
         "id": "411kkiz87nw8QBUkeRYiD2",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:34.253Z",
-        "updatedAt": "2026-10-28T00:11:17.118Z",
+        "updatedAt": "2026-10-28T19:01:06.357Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -10881,8 +11007,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:17.118Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:06.357Z",
         "firstPublishedAt": "2026-10-27T22:42:49.170Z",
         "createdBy": {
           "sys": {
@@ -10898,8 +11024,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -10986,7 +11112,7 @@
         "id": "107vxNRTXAhDpX3GgAwj3B",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:35.059Z",
-        "updatedAt": "2026-10-28T00:11:19.513Z",
+        "updatedAt": "2026-10-28T19:01:06.646Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -10994,8 +11120,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:19.513Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:06.646Z",
         "firstPublishedAt": "2026-10-27T22:42:51.727Z",
         "createdBy": {
           "sys": {
@@ -11011,8 +11137,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -11083,7 +11209,7 @@
         "id": "2w0pLYPEIKYlR4AahqFjWa",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:35.060Z",
-        "updatedAt": "2026-10-28T00:11:18.326Z",
+        "updatedAt": "2026-10-28T19:01:06.955Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -11091,8 +11217,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:18.326Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:06.955Z",
         "firstPublishedAt": "2026-10-27T22:42:50.454Z",
         "createdBy": {
           "sys": {
@@ -11108,8 +11234,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -11190,7 +11316,7 @@
         "id": "4wcD436UdHC8JYnZFsKdZp",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:35.077Z",
-        "updatedAt": "2026-10-28T00:11:18.617Z",
+        "updatedAt": "2026-10-28T19:01:07.242Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -11198,8 +11324,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:18.617Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:07.242Z",
         "firstPublishedAt": "2026-10-27T22:42:50.796Z",
         "createdBy": {
           "sys": {
@@ -11215,8 +11341,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -11288,7 +11414,7 @@
         "id": "2DzOiv3kg1IoUJBsZk9a7R",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:35.081Z",
-        "updatedAt": "2026-10-28T00:11:19.200Z",
+        "updatedAt": "2026-10-28T19:01:08.455Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -11296,8 +11422,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:19.200Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:08.455Z",
         "firstPublishedAt": "2026-10-27T22:42:51.431Z",
         "createdBy": {
           "sys": {
@@ -11313,8 +11439,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -11395,7 +11521,7 @@
         "id": "7ESCjGdBGwhcv2e5vDWqms",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:35.110Z",
-        "updatedAt": "2026-10-28T00:11:20.106Z",
+        "updatedAt": "2026-10-28T19:01:08.744Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -11403,8 +11529,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:20.106Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:08.744Z",
         "firstPublishedAt": "2026-10-27T22:42:52.363Z",
         "createdBy": {
           "sys": {
@@ -11420,8 +11546,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -11492,7 +11618,7 @@
         "id": "1NhiuuGt9aSfoj3iKrbU8f",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:36.067Z",
-        "updatedAt": "2026-10-28T00:11:20.422Z",
+        "updatedAt": "2026-10-28T19:01:09.028Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -11500,8 +11626,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:20.422Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:09.028Z",
         "firstPublishedAt": "2026-10-27T22:42:52.775Z",
         "createdBy": {
           "sys": {
@@ -11517,8 +11643,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -11589,7 +11715,7 @@
         "id": "3t5HxpfOJzsd4QHwKlqOgE",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:36.076Z",
-        "updatedAt": "2026-10-28T00:11:21.021Z",
+        "updatedAt": "2026-10-28T19:01:09.305Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -11597,8 +11723,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:21.021Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:09.305Z",
         "firstPublishedAt": "2026-10-27T22:42:53.463Z",
         "createdBy": {
           "sys": {
@@ -11614,8 +11740,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -11686,7 +11812,7 @@
         "id": "275zaKB7vzyIqhO7VVI9yB",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:36.095Z",
-        "updatedAt": "2026-10-28T00:11:20.711Z",
+        "updatedAt": "2026-10-28T19:01:09.584Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -11694,8 +11820,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:20.711Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:09.584Z",
         "firstPublishedAt": "2026-10-27T22:42:53.051Z",
         "createdBy": {
           "sys": {
@@ -11711,8 +11837,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -11783,7 +11909,7 @@
         "id": "3JoT02yclH3wGqag2jNa2b",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:36.096Z",
-        "updatedAt": "2026-10-28T00:11:21.343Z",
+        "updatedAt": "2026-10-28T19:01:09.847Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -11791,8 +11917,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:21.343Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:09.847Z",
         "firstPublishedAt": "2026-10-27T22:42:53.781Z",
         "createdBy": {
           "sys": {
@@ -11808,8 +11934,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -11890,7 +12016,7 @@
         "id": "5de8lFz3GBEJeIQghRDb6M",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:36.101Z",
-        "updatedAt": "2026-10-28T00:11:21.760Z",
+        "updatedAt": "2026-10-28T19:01:11.627Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -11898,8 +12024,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:21.760Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:11.627Z",
         "firstPublishedAt": "2026-10-27T22:42:54.090Z",
         "createdBy": {
           "sys": {
@@ -11915,8 +12041,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -14249,7 +14375,7 @@
         "id": "4YUcCVBCED78NqDWScpctJ",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:36.773Z",
-        "updatedAt": "2026-10-28T00:11:19.804Z",
+        "updatedAt": "2026-10-28T19:01:11.947Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -14257,8 +14383,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:19.804Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:11.947Z",
         "firstPublishedAt": "2026-10-27T22:42:52.008Z",
         "createdBy": {
           "sys": {
@@ -14274,8 +14400,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -14356,7 +14482,7 @@
         "id": "4iVrjaojpyr4fei1cKSkU4",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:36.820Z",
-        "updatedAt": "2026-10-28T00:11:18.899Z",
+        "updatedAt": "2026-10-28T19:01:12.232Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -14364,8 +14490,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:18.899Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:12.232Z",
         "firstPublishedAt": "2026-10-27T22:42:51.093Z",
         "createdBy": {
           "sys": {
@@ -14381,8 +14507,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -14463,7 +14589,7 @@
         "id": "7kBLHaJv2efctGPa2ABYCO",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:37.064Z",
-        "updatedAt": "2026-10-28T00:11:23.803Z",
+        "updatedAt": "2026-10-28T19:01:12.592Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -14471,8 +14597,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:23.803Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:12.592Z",
         "firstPublishedAt": "2026-10-27T22:42:55.944Z",
         "createdBy": {
           "sys": {
@@ -14488,8 +14614,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -14560,7 +14686,7 @@
         "id": "1NrVGkvyoR7fVzcTAfwZef",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:37.068Z",
-        "updatedAt": "2026-10-28T00:11:22.700Z",
+        "updatedAt": "2026-10-28T19:01:12.883Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -14568,8 +14694,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:22.700Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:12.883Z",
         "firstPublishedAt": "2026-10-27T22:42:54.967Z",
         "createdBy": {
           "sys": {
@@ -14585,8 +14711,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -14667,7 +14793,7 @@
         "id": "17Ck5vpmsUXGI1WXXEWBLl",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:37.074Z",
-        "updatedAt": "2026-10-28T00:11:23.058Z",
+        "updatedAt": "2026-10-28T19:01:13.151Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -14675,8 +14801,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:23.058Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:13.151Z",
         "firstPublishedAt": "2026-10-27T22:42:55.265Z",
         "createdBy": {
           "sys": {
@@ -14692,8 +14818,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -14764,7 +14890,7 @@
         "id": "5oEDcgvydggxWT2989abA1",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:37.076Z",
-        "updatedAt": "2026-10-28T00:11:24.080Z",
+        "updatedAt": "2026-10-28T19:01:13.426Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -14772,8 +14898,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:24.080Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:13.426Z",
         "firstPublishedAt": "2026-10-27T22:42:56.231Z",
         "createdBy": {
           "sys": {
@@ -14789,8 +14915,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -14861,7 +14987,7 @@
         "id": "7HUiw7P59bEe6spbSswyWz",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:37.084Z",
-        "updatedAt": "2026-10-28T00:11:23.320Z",
+        "updatedAt": "2026-10-28T19:01:13.689Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -14869,8 +14995,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:23.320Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:13.689Z",
         "firstPublishedAt": "2026-10-27T22:42:55.647Z",
         "createdBy": {
           "sys": {
@@ -14886,8 +15012,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -14958,7 +15084,7 @@
         "id": "7LLPrNcOe8B7chgshRAtDp",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:37.089Z",
-        "updatedAt": "2026-10-28T00:11:22.422Z",
+        "updatedAt": "2026-10-28T19:01:14.765Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -14966,8 +15092,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:22.422Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:14.765Z",
         "firstPublishedAt": "2026-10-27T22:42:54.676Z",
         "createdBy": {
           "sys": {
@@ -14983,8 +15109,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -15065,7 +15191,7 @@
         "id": "9I6YrOCOKrBeQCWZygvOv",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:37.164Z",
-        "updatedAt": "2026-10-28T00:11:22.119Z",
+        "updatedAt": "2026-10-28T19:01:15.039Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -15073,8 +15199,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:22.119Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:15.039Z",
         "firstPublishedAt": "2026-10-27T22:42:54.393Z",
         "createdBy": {
           "sys": {
@@ -15090,8 +15216,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -15172,7 +15298,7 @@
         "id": "62Wt7BIyZMHxfAjdXPLW7W",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:38.057Z",
-        "updatedAt": "2026-10-28T00:11:24.846Z",
+        "updatedAt": "2026-10-28T19:01:15.309Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -15180,8 +15306,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:24.846Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:15.309Z",
         "firstPublishedAt": "2026-10-27T22:42:56.808Z",
         "createdBy": {
           "sys": {
@@ -15197,8 +15323,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -15255,7 +15381,7 @@
         "id": "XWb5DMP2xkfKP4XtaFkV3",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:38.058Z",
-        "updatedAt": "2026-10-28T00:11:25.355Z",
+        "updatedAt": "2026-10-28T19:01:15.546Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -15263,8 +15389,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:25.355Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:15.546Z",
         "firstPublishedAt": "2026-10-27T22:42:57.329Z",
         "createdBy": {
           "sys": {
@@ -15280,8 +15406,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -15362,7 +15488,7 @@
         "id": "7BeI9MeQnF5Dw3KX8DdIV4",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:38.086Z",
-        "updatedAt": "2026-10-28T00:11:26.347Z",
+        "updatedAt": "2026-10-28T19:01:15.803Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -15370,8 +15496,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:26.347Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:15.803Z",
         "firstPublishedAt": "2026-10-27T22:42:58.217Z",
         "createdBy": {
           "sys": {
@@ -15387,8 +15513,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -15459,7 +15585,7 @@
         "id": "5S9mZqtivEvXkj4qnPQgGD",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:38.093Z",
-        "updatedAt": "2026-10-28T00:11:25.661Z",
+        "updatedAt": "2026-10-28T19:01:17.343Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -15467,8 +15593,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:25.661Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:17.343Z",
         "firstPublishedAt": "2026-10-27T22:42:57.650Z",
         "createdBy": {
           "sys": {
@@ -15484,8 +15610,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -15559,7 +15685,7 @@
         "id": "2tCZCZ1eazm8jFKg1KiZqZ",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:38.097Z",
-        "updatedAt": "2026-10-28T00:11:25.101Z",
+        "updatedAt": "2026-10-28T19:01:17.609Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -15567,8 +15693,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:25.101Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:17.609Z",
         "firstPublishedAt": "2026-10-27T22:42:57.057Z",
         "createdBy": {
           "sys": {
@@ -15584,8 +15710,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -15656,7 +15782,7 @@
         "id": "6cZFJSCPI0McsRubWP8p4p",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:38.097Z",
-        "updatedAt": "2026-10-28T00:11:24.477Z",
+        "updatedAt": "2026-10-28T19:01:17.871Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -15664,8 +15790,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:24.477Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:17.871Z",
         "firstPublishedAt": "2026-10-27T22:42:56.521Z",
         "createdBy": {
           "sys": {
@@ -15681,8 +15807,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -15763,7 +15889,7 @@
         "id": "6xrrhFxFCHGquELPKHT2Ka",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:38.100Z",
-        "updatedAt": "2026-10-28T00:11:25.942Z",
+        "updatedAt": "2026-10-28T19:01:18.152Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -15771,8 +15897,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:25.942Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:18.152Z",
         "firstPublishedAt": "2026-10-27T22:42:57.938Z",
         "createdBy": {
           "sys": {
@@ -15788,8 +15914,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -15867,7 +15993,7 @@
         "id": "3wqbuDp9pYEyZiqGvdKqg2",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:39.066Z",
-        "updatedAt": "2026-10-28T00:11:27.848Z",
+        "updatedAt": "2026-10-28T19:01:18.633Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -15875,8 +16001,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:27.848Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:18.633Z",
         "firstPublishedAt": "2026-10-27T22:42:59.616Z",
         "createdBy": {
           "sys": {
@@ -15892,8 +16018,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -15950,7 +16076,7 @@
         "id": "5rSIHukmFZUc9QY7bILu3",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:39.076Z",
-        "updatedAt": "2026-10-28T00:11:28.477Z",
+        "updatedAt": "2026-10-28T19:01:19.023Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -15958,8 +16084,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:28.477Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:19.023Z",
         "firstPublishedAt": "2026-10-27T22:43:00.219Z",
         "createdBy": {
           "sys": {
@@ -15975,8 +16101,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -16027,7 +16153,7 @@
         "id": "7LbsbynjLnwAOMndUtfN00",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:39.078Z",
-        "updatedAt": "2026-10-28T00:11:28.205Z",
+        "updatedAt": "2026-10-28T19:01:19.273Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -16035,8 +16161,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:28.205Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:19.273Z",
         "firstPublishedAt": "2026-10-27T22:42:59.939Z",
         "createdBy": {
           "sys": {
@@ -16052,8 +16178,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -16110,7 +16236,7 @@
         "id": "4EwTOUXh9u3UOZw7VONJwb",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:39.090Z",
-        "updatedAt": "2026-10-28T00:11:27.560Z",
+        "updatedAt": "2026-10-28T19:01:19.591Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -16118,8 +16244,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:27.560Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:19.591Z",
         "firstPublishedAt": "2026-10-27T22:42:59.352Z",
         "createdBy": {
           "sys": {
@@ -16135,8 +16261,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -16193,7 +16319,7 @@
         "id": "2Kjh4ObkImYqmLgUlSETVf",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:39.105Z",
-        "updatedAt": "2026-10-28T00:11:26.619Z",
+        "updatedAt": "2026-10-28T19:01:19.857Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -16201,8 +16327,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:26.619Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:19.857Z",
         "firstPublishedAt": "2026-10-27T22:42:58.505Z",
         "createdBy": {
           "sys": {
@@ -16218,8 +16344,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -16276,7 +16402,7 @@
         "id": "MBrhpZ0OjMJd4KktIJFRP",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:39.113Z",
-        "updatedAt": "2026-10-28T00:11:27.185Z",
+        "updatedAt": "2026-10-28T19:01:20.104Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -16284,8 +16410,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:27.185Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:20.104Z",
         "firstPublishedAt": "2026-10-27T22:42:59.066Z",
         "createdBy": {
           "sys": {
@@ -16301,8 +16427,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -16382,7 +16508,7 @@
         "id": "0ynSL9BRN1lyPsr6gfBdz",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:39.130Z",
-        "updatedAt": "2026-10-28T00:11:26.879Z",
+        "updatedAt": "2026-10-28T19:01:20.360Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -16390,8 +16516,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:26.879Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:20.360Z",
         "firstPublishedAt": "2026-10-27T22:42:58.775Z",
         "createdBy": {
           "sys": {
@@ -16407,8 +16533,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -16474,7 +16600,7 @@
         "id": "4TlZSEabVRKTjAKsButuc8",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:40.065Z",
-        "updatedAt": "2026-10-28T00:11:29.417Z",
+        "updatedAt": "2026-10-28T19:01:20.648Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -16482,8 +16608,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:29.417Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:20.648Z",
         "firstPublishedAt": "2026-10-27T22:43:01.057Z",
         "createdBy": {
           "sys": {
@@ -16499,8 +16625,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -16659,7 +16785,7 @@
         "id": "4of4zuY0wW48ETAc5AWzKu",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:40.082Z",
-        "updatedAt": "2026-10-28T00:11:30.613Z",
+        "updatedAt": "2026-10-28T19:01:20.908Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -16667,8 +16793,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:30.613Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:20.908Z",
         "firstPublishedAt": "2026-10-27T22:43:02.134Z",
         "createdBy": {
           "sys": {
@@ -16684,8 +16810,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -16739,7 +16865,7 @@
         "id": "6dsAkvqE5d8srEte5NOC36",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:40.093Z",
-        "updatedAt": "2026-10-28T00:11:30.294Z",
+        "updatedAt": "2026-10-28T19:01:21.184Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -16747,8 +16873,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:30.294Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:21.184Z",
         "firstPublishedAt": "2026-10-27T22:43:01.843Z",
         "createdBy": {
           "sys": {
@@ -16764,8 +16890,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -16836,7 +16962,7 @@
         "id": "6CnTXyd68pZ14w4F7Xm1TE",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:40.115Z",
-        "updatedAt": "2026-10-28T00:11:29.077Z",
+        "updatedAt": "2026-10-28T19:01:21.440Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -16844,8 +16970,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:29.077Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:21.440Z",
         "firstPublishedAt": "2026-10-27T22:43:00.797Z",
         "createdBy": {
           "sys": {
@@ -16861,8 +16987,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -16916,7 +17042,7 @@
         "id": "3jhZzpFAEc233HyQpVbP6F",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:40.124Z",
-        "updatedAt": "2026-10-28T00:11:28.788Z",
+        "updatedAt": "2026-10-28T19:01:21.718Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -16924,8 +17050,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:28.788Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:21.718Z",
         "firstPublishedAt": "2026-10-27T22:43:00.504Z",
         "createdBy": {
           "sys": {
@@ -16941,8 +17067,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -17062,7 +17188,7 @@
         "id": "1iAsBKzq54QegibteNiatV",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:40.154Z",
-        "updatedAt": "2026-10-28T00:11:29.681Z",
+        "updatedAt": "2026-10-28T19:01:21.998Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -17070,8 +17196,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:29.681Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:21.998Z",
         "firstPublishedAt": "2026-10-27T22:43:01.330Z",
         "createdBy": {
           "sys": {
@@ -17087,8 +17213,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -17247,7 +17373,7 @@
         "id": "hXcuOz5NS0x1mTjA7xFeG",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:40.174Z",
-        "updatedAt": "2026-10-28T00:11:30.030Z",
+        "updatedAt": "2026-10-28T19:01:22.286Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -17255,8 +17381,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:30.030Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:22.286Z",
         "firstPublishedAt": "2026-10-27T22:43:01.585Z",
         "createdBy": {
           "sys": {
@@ -17272,8 +17398,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -17432,7 +17558,7 @@
         "id": "1Fn1onZAjhQ13TAYcGwBWV",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:41.062Z",
-        "updatedAt": "2026-10-28T00:11:30.874Z",
+        "updatedAt": "2026-10-28T19:01:23.884Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -17440,8 +17566,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:30.874Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:23.884Z",
         "firstPublishedAt": "2026-10-27T22:43:02.400Z",
         "createdBy": {
           "sys": {
@@ -17457,8 +17583,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -17542,7 +17668,7 @@
         "id": "2cmtGK9YBqvZJEjhCxNu5H",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:41.064Z",
-        "updatedAt": "2026-10-28T00:11:32.864Z",
+        "updatedAt": "2026-10-28T19:01:24.253Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -17550,8 +17676,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:32.864Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:24.253Z",
         "firstPublishedAt": "2026-10-27T22:43:04.441Z",
         "createdBy": {
           "sys": {
@@ -17567,8 +17693,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -17639,7 +17765,7 @@
         "id": "UhOzNPSOUJ6uAlJhRtcee",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:41.076Z",
-        "updatedAt": "2026-10-28T00:11:31.265Z",
+        "updatedAt": "2026-10-28T19:01:24.534Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -17647,8 +17773,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:31.265Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:24.534Z",
         "firstPublishedAt": "2026-10-27T22:43:02.707Z",
         "createdBy": {
           "sys": {
@@ -17664,8 +17790,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -17743,7 +17869,7 @@
         "id": "7o11YevxFAHTXS3mHpyMpc",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:41.083Z",
-        "updatedAt": "2026-10-28T00:11:32.024Z",
+        "updatedAt": "2026-10-28T19:01:24.795Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -17751,8 +17877,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:32.024Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:24.795Z",
         "firstPublishedAt": "2026-10-27T22:43:03.299Z",
         "createdBy": {
           "sys": {
@@ -17768,8 +17894,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -17923,7 +18049,7 @@
         "id": "708edz1Av4AauVIvvr7Yd",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:41.091Z",
-        "updatedAt": "2026-10-28T00:11:32.319Z",
+        "updatedAt": "2026-10-28T19:01:25.093Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -17931,8 +18057,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:32.319Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:25.093Z",
         "firstPublishedAt": "2026-10-27T22:43:03.856Z",
         "createdBy": {
           "sys": {
@@ -17948,8 +18074,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -18030,7 +18156,7 @@
         "id": "4g7VJo3apGI085wPvscy4d",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:41.105Z",
-        "updatedAt": "2026-10-28T00:11:31.683Z",
+        "updatedAt": "2026-10-28T19:01:25.368Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -18038,8 +18164,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:31.683Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:25.368Z",
         "firstPublishedAt": "2026-10-27T22:43:03.016Z",
         "createdBy": {
           "sys": {
@@ -18055,8 +18181,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -18127,7 +18253,7 @@
         "id": "3vSKJTDDOGa8RZBvmUT3Il",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:41.122Z",
-        "updatedAt": "2026-10-28T00:11:32.601Z",
+        "updatedAt": "2026-10-28T19:01:25.649Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -18135,8 +18261,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:32.601Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:25.649Z",
         "firstPublishedAt": "2026-10-27T22:43:04.157Z",
         "createdBy": {
           "sys": {
@@ -18152,8 +18278,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -18234,7 +18360,7 @@
         "id": "6m7f1ZVdQt58NIv5Gn0RjP",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:42.070Z",
-        "updatedAt": "2026-10-28T00:11:34.381Z",
+        "updatedAt": "2026-10-28T19:01:25.933Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -18242,8 +18368,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:34.381Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:25.933Z",
         "firstPublishedAt": "2026-10-27T22:43:06.077Z",
         "createdBy": {
           "sys": {
@@ -18259,8 +18385,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -18331,7 +18457,7 @@
         "id": "2ZKG5gwkQOOECC57sqDC0n",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:42.084Z",
-        "updatedAt": "2026-10-28T00:11:34.670Z",
+        "updatedAt": "2026-10-28T19:01:26.665Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -18339,8 +18465,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:34.670Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:26.665Z",
         "firstPublishedAt": "2026-10-27T22:43:06.384Z",
         "createdBy": {
           "sys": {
@@ -18356,8 +18482,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -18426,7 +18552,7 @@
         "id": "52M3e85TsXPpuyez5tyXSJ",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:42.090Z",
-        "updatedAt": "2026-10-28T00:11:33.530Z",
+        "updatedAt": "2026-10-28T19:01:26.954Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -18434,8 +18560,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:33.530Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:26.954Z",
         "firstPublishedAt": "2026-10-27T22:43:05.049Z",
         "createdBy": {
           "sys": {
@@ -18451,8 +18577,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -18530,7 +18656,7 @@
         "id": "1I7nlQ5alN6tj4G5tgvxVN",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:42.104Z",
-        "updatedAt": "2026-10-28T00:11:33.157Z",
+        "updatedAt": "2026-10-28T19:01:27.253Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -18538,8 +18664,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:33.157Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:27.253Z",
         "firstPublishedAt": "2026-10-27T22:43:04.782Z",
         "createdBy": {
           "sys": {
@@ -18555,8 +18681,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -18627,7 +18753,7 @@
         "id": "6iaHveyrDVhISOeK7DuO8M",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:42.167Z",
-        "updatedAt": "2026-10-28T00:11:34.095Z",
+        "updatedAt": "2026-10-28T19:01:27.625Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -18635,8 +18761,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:34.095Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:27.625Z",
         "firstPublishedAt": "2026-10-27T22:43:05.763Z",
         "createdBy": {
           "sys": {
@@ -18652,8 +18778,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -18724,7 +18850,7 @@
         "id": "7qCQcFpRDwzZ55BSJBGa7H",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:42.212Z",
-        "updatedAt": "2026-10-28T00:11:33.816Z",
+        "updatedAt": "2026-10-28T19:01:27.975Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -18732,8 +18858,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:33.816Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:27.975Z",
         "firstPublishedAt": "2026-10-27T22:43:05.489Z",
         "createdBy": {
           "sys": {
@@ -18749,8 +18875,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -18821,7 +18947,7 @@
         "id": "54zLqjgodBW0Al00Sc38o0",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:42.225Z",
-        "updatedAt": "2026-10-28T00:11:34.997Z",
+        "updatedAt": "2026-10-28T19:01:28.301Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -18829,8 +18955,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:34.997Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:28.301Z",
         "firstPublishedAt": "2026-10-27T22:43:06.673Z",
         "createdBy": {
           "sys": {
@@ -18846,8 +18972,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -18928,7 +19054,7 @@
         "id": "5LsmkPL8qeXDgUUgxsgSne",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:43.078Z",
-        "updatedAt": "2026-10-28T00:11:36.194Z",
+        "updatedAt": "2026-10-28T19:01:28.620Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -18936,8 +19062,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:36.194Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:28.620Z",
         "firstPublishedAt": "2026-10-27T22:43:08.006Z",
         "createdBy": {
           "sys": {
@@ -18953,8 +19079,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -19013,7 +19139,7 @@
         "id": "2plMzRSHQQvVprIZ5VpvQ5",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:43.084Z",
-        "updatedAt": "2026-10-28T00:11:36.987Z",
+        "updatedAt": "2026-10-28T19:01:28.912Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -19021,8 +19147,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:36.987Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:28.912Z",
         "firstPublishedAt": "2026-10-27T22:43:08.805Z",
         "createdBy": {
           "sys": {
@@ -19038,8 +19164,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -19101,7 +19227,7 @@
         "id": "6umwSVBUeKmnC81BgyRVHy",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:43.084Z",
-        "updatedAt": "2026-10-28T00:11:36.468Z",
+        "updatedAt": "2026-10-28T19:01:29.204Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -19109,8 +19235,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:36.468Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:29.204Z",
         "firstPublishedAt": "2026-10-27T22:43:08.271Z",
         "createdBy": {
           "sys": {
@@ -19126,8 +19252,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -19178,7 +19304,7 @@
         "id": "29wgmUVKlgy6DuG4KvRsig",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:43.088Z",
-        "updatedAt": "2026-10-28T00:11:36.726Z",
+        "updatedAt": "2026-10-28T19:01:29.462Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -19186,8 +19312,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:36.726Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:29.462Z",
         "firstPublishedAt": "2026-10-27T22:43:08.533Z",
         "createdBy": {
           "sys": {
@@ -19203,8 +19329,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -19266,7 +19392,7 @@
         "id": "5pBpKqmmkWKXHkX2jiUYJu",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:43.091Z",
-        "updatedAt": "2026-10-28T00:11:35.587Z",
+        "updatedAt": "2026-10-28T19:01:29.747Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -19274,8 +19400,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:35.587Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:29.747Z",
         "firstPublishedAt": "2026-10-27T22:43:07.340Z",
         "createdBy": {
           "sys": {
@@ -19291,8 +19417,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -21696,7 +21822,7 @@
         "id": "3j10L5gMxDF01zrGKoemWD",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:43.104Z",
-        "updatedAt": "2026-10-28T00:11:35.308Z",
+        "updatedAt": "2026-10-28T19:01:30.927Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -21704,8 +21830,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:35.308Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:30.927Z",
         "firstPublishedAt": "2026-10-27T22:43:07.031Z",
         "createdBy": {
           "sys": {
@@ -21721,8 +21847,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -21773,7 +21899,7 @@
         "id": "3NYgFWqPjVbJFIAUPvTT7P",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:43.106Z",
-        "updatedAt": "2026-10-28T00:11:35.881Z",
+        "updatedAt": "2026-10-28T19:01:31.169Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -21781,8 +21907,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:35.881Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:31.169Z",
         "firstPublishedAt": "2026-10-27T22:43:07.709Z",
         "createdBy": {
           "sys": {
@@ -21798,8 +21924,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -21870,7 +21996,7 @@
         "id": "7eFSsaU09WxeMDB5zC63oT",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:44.086Z",
-        "updatedAt": "2026-10-28T00:11:38.127Z",
+        "updatedAt": "2026-10-28T19:01:45.103Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -21878,8 +22004,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:38.127Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:45.103Z",
         "firstPublishedAt": "2026-10-27T22:43:09.996Z",
         "createdBy": {
           "sys": {
@@ -21895,8 +22021,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -21958,7 +22084,7 @@
         "id": "55R8lHnxwdFIbKK0h72ir5",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:44.088Z",
-        "updatedAt": "2026-10-28T00:11:39.076Z",
+        "updatedAt": "2026-10-28T19:01:31.436Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -21966,8 +22092,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:39.076Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:31.436Z",
         "firstPublishedAt": "2026-10-27T22:43:10.905Z",
         "createdBy": {
           "sys": {
@@ -21983,8 +22109,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -22088,7 +22214,7 @@
         "id": "2xygrLNR51oFVO5NA5S1Ed",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:44.094Z",
-        "updatedAt": "2026-10-28T00:11:37.259Z",
+        "updatedAt": "2026-10-28T19:01:31.745Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -22096,8 +22222,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:37.259Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:31.745Z",
         "firstPublishedAt": "2026-10-27T22:43:09.073Z",
         "createdBy": {
           "sys": {
@@ -22113,8 +22239,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -22183,7 +22309,7 @@
         "id": "6ducnMVbDcwyXH2R4eSdkO",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:44.098Z",
-        "updatedAt": "2026-10-28T00:11:38.405Z",
+        "updatedAt": "2026-10-28T19:01:32.024Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -22191,8 +22317,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:38.405Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:32.024Z",
         "firstPublishedAt": "2026-10-27T22:43:10.288Z",
         "createdBy": {
           "sys": {
@@ -22208,8 +22334,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -22377,7 +22503,7 @@
         "id": "4s406n1sxO8LoYUeB6TruQ",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:44.107Z",
-        "updatedAt": "2026-10-28T00:11:37.532Z",
+        "updatedAt": "2026-10-28T19:01:32.354Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -22385,8 +22511,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:37.532Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:32.354Z",
         "firstPublishedAt": "2026-10-27T22:43:09.396Z",
         "createdBy": {
           "sys": {
@@ -22402,8 +22528,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -22472,7 +22598,7 @@
         "id": "6aeJf2zfRDZqhm7rklMOG6",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:44.114Z",
-        "updatedAt": "2026-10-28T00:11:38.731Z",
+        "updatedAt": "2026-10-28T19:01:42.725Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -22480,8 +22606,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:38.731Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:42.725Z",
         "firstPublishedAt": "2026-10-27T22:43:10.603Z",
         "createdBy": {
           "sys": {
@@ -22497,8 +22623,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -22597,7 +22723,7 @@
         "id": "2RasXsqc6VZLiOIKvO21as",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:44.176Z",
-        "updatedAt": "2026-10-28T00:11:37.830Z",
+        "updatedAt": "2026-10-28T19:01:32.616Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -22605,8 +22731,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:37.830Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:32.616Z",
         "firstPublishedAt": "2026-10-27T22:43:09.696Z",
         "createdBy": {
           "sys": {
@@ -22622,8 +22748,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -25216,7 +25342,7 @@
         "id": "1cU4ROKXUsP3CIhYCKjfv9",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:45.068Z",
-        "updatedAt": "2026-10-28T00:11:40.195Z",
+        "updatedAt": "2026-10-28T19:01:42.341Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -25224,8 +25350,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:40.195Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:42.341Z",
         "firstPublishedAt": "2026-10-27T22:43:12.072Z",
         "createdBy": {
           "sys": {
@@ -25241,8 +25367,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -25344,7 +25470,7 @@
         "id": "1BVtclOU8Zk3HKoy9hpoxB",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:45.069Z",
-        "updatedAt": "2026-10-28T00:11:39.334Z",
+        "updatedAt": "2026-10-28T19:01:33.605Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -25352,8 +25478,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:39.334Z",
+        "publishedVersion": 8,
+        "publishedAt": "2026-10-28T19:01:33.605Z",
         "firstPublishedAt": "2026-10-27T22:43:11.172Z",
         "createdBy": {
           "sys": {
@@ -25369,8 +25495,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 9,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -25415,6 +25541,17 @@
               "id": "2QCJy71CskOlW7goyeASAy"
             }
           }
+        },
+        "hero": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "7bDvhOFvTM1UNGK4xSnGzN"
+              }
+            }
+          ]
         },
         "content": {
           "en-US": [
@@ -25463,7 +25600,7 @@
         "id": "2aMjnRY0BTbOSNPFXkOpcR",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:45.075Z",
-        "updatedAt": "2026-10-28T00:11:40.539Z",
+        "updatedAt": "2026-10-28T19:01:33.977Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -25471,8 +25608,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:40.539Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:33.977Z",
         "firstPublishedAt": "2026-10-27T22:43:12.361Z",
         "createdBy": {
           "sys": {
@@ -25488,8 +25625,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -25620,7 +25757,7 @@
         "id": "2iACw0HXiLgNHxsSHPhQ4k",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:45.076Z",
-        "updatedAt": "2026-10-28T00:11:41.125Z",
+        "updatedAt": "2026-10-28T19:01:42.039Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -25628,8 +25765,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:41.125Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:42.039Z",
         "firstPublishedAt": "2026-10-27T22:43:12.913Z",
         "createdBy": {
           "sys": {
@@ -25645,8 +25782,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -25748,7 +25885,7 @@
         "id": "47oo7FdZqnNfZi1BT9rkuf",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:45.087Z",
-        "updatedAt": "2026-10-28T00:11:39.896Z",
+        "updatedAt": "2026-10-28T19:01:41.743Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -25756,8 +25893,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:39.896Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:41.743Z",
         "firstPublishedAt": "2026-10-27T22:43:11.753Z",
         "createdBy": {
           "sys": {
@@ -25773,8 +25910,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -28189,7 +28326,7 @@
         "id": "3l1OT2wRjuKOx6b7jQbGui",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:45.088Z",
-        "updatedAt": "2026-10-28T00:11:39.607Z",
+        "updatedAt": "2026-10-28T19:01:34.308Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -28197,8 +28334,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:39.607Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:34.308Z",
         "firstPublishedAt": "2026-10-27T22:43:11.467Z",
         "createdBy": {
           "sys": {
@@ -28214,8 +28351,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -28302,7 +28439,7 @@
         "id": "m6CYIZirBYcWefcygP7Gb",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:45.117Z",
-        "updatedAt": "2026-10-28T00:11:40.843Z",
+        "updatedAt": "2026-10-28T19:01:34.616Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -28310,8 +28447,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:40.843Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:34.616Z",
         "firstPublishedAt": "2026-10-27T22:43:12.651Z",
         "createdBy": {
           "sys": {
@@ -28327,8 +28464,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -28412,7 +28549,7 @@
         "id": "6HS0tOzCSpazwSOmClv0zc",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:46.072Z",
-        "updatedAt": "2026-10-28T00:11:43.007Z",
+        "updatedAt": "2026-10-28T19:01:41.454Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -28420,8 +28557,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:43.007Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:41.454Z",
         "firstPublishedAt": "2026-10-27T22:43:14.966Z",
         "createdBy": {
           "sys": {
@@ -28437,8 +28574,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -28504,7 +28641,7 @@
         "id": "6CZLNPZ9Lpf1JL0UkVOQoQ",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:46.074Z",
-        "updatedAt": "2026-10-28T00:11:41.859Z",
+        "updatedAt": "2026-10-28T19:01:34.892Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -28512,8 +28649,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:41.859Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:34.892Z",
         "firstPublishedAt": "2026-10-27T22:43:13.713Z",
         "createdBy": {
           "sys": {
@@ -28529,8 +28666,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -28593,7 +28730,7 @@
         "id": "shXHmIcA6PCao64KVYVoP",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:46.074Z",
-        "updatedAt": "2026-10-28T00:11:42.123Z",
+        "updatedAt": "2026-10-28T19:01:35.625Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -28601,8 +28738,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:42.123Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:35.625Z",
         "firstPublishedAt": "2026-10-27T22:43:14.036Z",
         "createdBy": {
           "sys": {
@@ -28618,8 +28755,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -28693,7 +28830,7 @@
         "id": "3lJDcMkWYhEMmIiAHanfRj",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:46.081Z",
-        "updatedAt": "2026-10-28T00:11:41.552Z",
+        "updatedAt": "2026-10-28T19:01:35.907Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -28701,8 +28838,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:41.552Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:35.907Z",
         "firstPublishedAt": "2026-10-27T22:43:13.383Z",
         "createdBy": {
           "sys": {
@@ -28718,8 +28855,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -31151,7 +31288,7 @@
         "id": "2eUvH94SzNH0er7G77tHtU",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:46.091Z",
-        "updatedAt": "2026-10-28T00:11:43.308Z",
+        "updatedAt": "2026-10-28T19:01:41.187Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -31159,8 +31296,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:43.308Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:41.187Z",
         "firstPublishedAt": "2026-10-27T22:43:15.263Z",
         "createdBy": {
           "sys": {
@@ -31176,8 +31313,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -31287,7 +31424,7 @@
         "id": "7cJcv470oUMWVZUUeqhsXf",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:46.094Z",
-        "updatedAt": "2026-10-28T00:11:42.416Z",
+        "updatedAt": "2026-10-28T19:01:40.924Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -31295,8 +31432,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:42.416Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:40.924Z",
         "firstPublishedAt": "2026-10-27T22:43:14.321Z",
         "createdBy": {
           "sys": {
@@ -31312,8 +31449,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -31379,7 +31516,7 @@
         "id": "21axtW0op3ze28yuhnWypO",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:46.112Z",
-        "updatedAt": "2026-10-28T00:11:42.725Z",
+        "updatedAt": "2026-10-28T19:01:36.214Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -31387,8 +31524,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:42.725Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:36.214Z",
         "firstPublishedAt": "2026-10-27T22:43:14.668Z",
         "createdBy": {
           "sys": {
@@ -31404,8 +31541,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -31468,7 +31605,7 @@
         "id": "23cZeI8olKEw6oCNV2zLhi",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:47.072Z",
-        "updatedAt": "2026-10-28T00:11:43.566Z",
+        "updatedAt": "2026-10-28T19:01:40.642Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -31476,8 +31613,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:43.566Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:40.642Z",
         "firstPublishedAt": "2026-10-27T22:43:16.063Z",
         "createdBy": {
           "sys": {
@@ -31493,8 +31630,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -31556,7 +31693,7 @@
         "id": "78LZdOBcgj4CvJNuPYo0QR",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:47.072Z",
-        "updatedAt": "2026-10-28T00:11:44.169Z",
+        "updatedAt": "2026-10-28T19:01:40.359Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -31564,8 +31701,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:44.169Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:40.359Z",
         "firstPublishedAt": "2026-10-27T22:43:16.651Z",
         "createdBy": {
           "sys": {
@@ -31581,8 +31718,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -31684,7 +31821,7 @@
         "id": "4f6rYZZMLyEUDslQdlKpgG",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:47.074Z",
-        "updatedAt": "2026-10-28T00:11:44.729Z",
+        "updatedAt": "2026-10-28T19:01:40.074Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -31692,8 +31829,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:44.729Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:40.074Z",
         "firstPublishedAt": "2026-10-27T22:43:17.198Z",
         "createdBy": {
           "sys": {
@@ -31709,8 +31846,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -31868,7 +32005,7 @@
         "id": "cF3n9HbOFRZ5s9vBzPDep",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:47.088Z",
-        "updatedAt": "2026-10-28T00:11:44.453Z",
+        "updatedAt": "2026-10-28T19:01:36.456Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -31876,8 +32013,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:44.453Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:36.456Z",
         "firstPublishedAt": "2026-10-27T22:43:16.921Z",
         "createdBy": {
           "sys": {
@@ -31893,8 +32030,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -32001,7 +32138,7 @@
         "id": "4jLLzOp3Ej3hUezr92OJgF",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:47.092Z",
-        "updatedAt": "2026-10-28T00:11:45.395Z",
+        "updatedAt": "2026-10-28T19:01:36.724Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -32009,8 +32146,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:45.395Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:36.724Z",
         "firstPublishedAt": "2026-10-27T22:43:17.796Z",
         "createdBy": {
           "sys": {
@@ -32026,8 +32163,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -32095,7 +32232,7 @@
         "id": "jf8pXYFsHoIw8YhTYZLtR",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:47.110Z",
-        "updatedAt": "2026-10-28T00:11:45.074Z",
+        "updatedAt": "2026-10-28T19:01:36.997Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -32103,8 +32240,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:45.074Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:36.997Z",
         "firstPublishedAt": "2026-10-27T22:43:17.518Z",
         "createdBy": {
           "sys": {
@@ -32120,8 +32257,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -32181,7 +32318,7 @@
         "id": "7m8CbJws0UP6lDKhtYsHgy",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:47.125Z",
-        "updatedAt": "2026-10-28T00:11:43.844Z",
+        "updatedAt": "2026-10-28T19:01:37.285Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -32189,8 +32326,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:43.844Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:37.285Z",
         "firstPublishedAt": "2026-10-27T22:43:16.345Z",
         "createdBy": {
           "sys": {
@@ -32206,8 +32343,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -32309,7 +32446,7 @@
         "id": "25EPyzS9TMX6mzTwsf3CjN",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:48.082Z",
-        "updatedAt": "2026-10-28T00:11:46.352Z",
+        "updatedAt": "2026-10-28T19:01:37.569Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -32317,8 +32454,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:46.352Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:37.569Z",
         "firstPublishedAt": "2026-10-27T22:43:18.872Z",
         "createdBy": {
           "sys": {
@@ -32334,8 +32471,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -32498,7 +32635,7 @@
         "id": "27VdCrw5O7lGxoTb1NXtPi",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:48.086Z",
-        "updatedAt": "2026-10-28T00:11:45.652Z",
+        "updatedAt": "2026-10-28T19:01:37.839Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -32506,8 +32643,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:45.652Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:37.839Z",
         "firstPublishedAt": "2026-10-27T22:43:18.087Z",
         "createdBy": {
           "sys": {
@@ -32523,8 +32660,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -32601,7 +32738,7 @@
         "id": "1rqeLEriWWrtouQGVWRCyh",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:48.089Z",
-        "updatedAt": "2026-10-28T00:11:46.644Z",
+        "updatedAt": "2026-10-28T19:01:38.138Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -32609,8 +32746,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:46.644Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:38.138Z",
         "firstPublishedAt": "2026-10-27T22:43:19.169Z",
         "createdBy": {
           "sys": {
@@ -32626,8 +32763,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -32714,7 +32851,7 @@
         "id": "1oVM9UY4gFIRw12zzFycMA",
         "type": "Entry",
         "createdAt": "2026-10-27T22:42:48.201Z",
-        "updatedAt": "2026-10-28T00:11:45.936Z",
+        "updatedAt": "2026-10-28T19:01:39.786Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -32722,8 +32859,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 5,
-        "publishedAt": "2026-10-28T00:11:45.936Z",
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:01:39.786Z",
         "firstPublishedAt": "2026-10-27T22:43:18.465Z",
         "createdBy": {
           "sys": {
@@ -32739,8 +32876,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 6,
+        "publishedCounter": 4,
+        "version": 8,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -35167,6 +35304,139 @@
           }
         }
       }
+    },
+    {
+      "metadata": {
+        "tags": [
+        ],
+        "concepts": [
+        ]
+      },
+      "sys": {
+        "space": {
+          "sys": {
+            "type": "Link",
+            "linkType": "Space",
+            "id": "xzovs1bqrgsn"
+          }
+        },
+        "id": "7bDvhOFvTM1UNGK4xSnGzN",
+        "type": "Entry",
+        "createdAt": "2026-10-28T18:27:04.014Z",
+        "updatedAt": "2026-10-28T19:04:29.895Z",
+        "environment": {
+          "sys": {
+            "id": "master",
+            "type": "Link",
+            "linkType": "Environment"
+          }
+        },
+        "publishedVersion": 7,
+        "publishedAt": "2026-10-28T19:04:29.895Z",
+        "firstPublishedAt": "2026-10-28T19:04:29.895Z",
+        "createdBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "4TufL3NRElci5VhmPhD3P6"
+          }
+        },
+        "updatedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "4TufL3NRElci5VhmPhD3P6"
+          }
+        },
+        "publishedCounter": 1,
+        "version": 8,
+        "publishedBy": {
+          "sys": {
+            "type": "Link",
+            "linkType": "User",
+            "id": "4TufL3NRElci5VhmPhD3P6"
+          }
+        },
+        "fieldStatus": {
+          "*": {
+            "en-US": "published"
+          }
+        },
+        "automationTags": [
+        ],
+        "contentType": {
+          "sys": {
+            "type": "Link",
+            "linkType": "ContentType",
+            "id": "banner"
+          }
+        },
+        "urn": "crn:contentful:::content:spaces/xzovs1bqrgsn/environments/master/entries/7bDvhOFvTM1UNGK4xSnGzN"
+      },
+      "fields": {
+        "internalName": {
+          "en-US": "Banner – Default"
+        },
+        "theme": {
+          "en-US": "Default"
+        },
+        "heading": {
+          "en-US": "This is an example of a banner"
+        },
+        "body": {
+          "en-US": {
+            "data": {
+            },
+            "content": [
+              {
+                "data": {
+                },
+                "content": [
+                  {
+                    "data": {
+                    },
+                    "marks": [
+                    ],
+                    "value": "Occaecat elit officia nulla ex ex exercitation occaecat.",
+                    "nodeType": "text"
+                  }
+                ],
+                "nodeType": "paragraph"
+              }
+            ],
+            "nodeType": "document"
+          }
+        },
+        "media": {
+          "en-US": {
+            "sys": {
+              "type": "Link",
+              "linkType": "Entry",
+              "id": "2QCJy71CskOlW7goyeASAy"
+            }
+          }
+        },
+        "link": {
+          "en-US": [
+            {
+              "sys": {
+                "type": "Link",
+                "linkType": "Entry",
+                "id": "jf8pXYFsHoIw8YhTYZLtR"
+              }
+            }
+          ]
+        },
+        "contentPosition": {
+          "en-US": "middle-center"
+        },
+        "mediaPosition": {
+          "en-US": "Background"
+        },
+        "size": {
+          "en-US": "Medium"
+        }
+      }
     }
   ],
   "assets": [
@@ -35188,7 +35458,7 @@
         "id": "5wjBAxajPVJPxf2RxOzYei",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:22.214Z",
-        "updatedAt": "2026-10-28T00:10:55.185Z",
+        "updatedAt": "2026-10-28T19:00:41.171Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -35196,8 +35466,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:55.185Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:41.171Z",
         "firstPublishedAt": "2026-10-27T22:42:28.076Z",
         "createdBy": {
           "sys": {
@@ -35213,8 +35483,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -35238,7 +35508,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/5wjBAxajPVJPxf2RxOzYei/19b9fc5d8d1f58aa9b25aa9c54a5c6ae/placeholder-image.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/5wjBAxajPVJPxf2RxOzYei/7fd4db6f296b47cbd62159027f28a0fb/placeholder-image.png",
             "details": {
               "size": 4425,
               "image": {
@@ -35270,7 +35540,7 @@
         "id": "4o3lVLNjzoQdJ8KA2zvRxd",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:22.222Z",
-        "updatedAt": "2026-10-28T00:10:55.831Z",
+        "updatedAt": "2026-10-28T19:00:41.465Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -35278,8 +35548,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:55.831Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:41.465Z",
         "firstPublishedAt": "2026-10-27T22:42:28.839Z",
         "createdBy": {
           "sys": {
@@ -35295,8 +35565,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -35320,7 +35590,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/4o3lVLNjzoQdJ8KA2zvRxd/ed71a06deb0fc8cbdba080b67edd034c/placeholder-image.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/4o3lVLNjzoQdJ8KA2zvRxd/c5297bd2a65ee7af103521f93c9ba220/placeholder-image.png",
             "details": {
               "size": 4425,
               "image": {
@@ -35352,7 +35622,7 @@
         "id": "6pREoWdk5tF5vcXBljtV8T",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:22.232Z",
-        "updatedAt": "2026-10-28T00:10:56.464Z",
+        "updatedAt": "2026-10-28T19:00:41.703Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -35360,8 +35630,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:56.464Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:41.703Z",
         "firstPublishedAt": "2026-10-27T22:42:29.325Z",
         "createdBy": {
           "sys": {
@@ -35377,8 +35647,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -35402,7 +35672,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/6pREoWdk5tF5vcXBljtV8T/04b698770271bbae54f34ef7a2b1ab76/placeholder-image.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/6pREoWdk5tF5vcXBljtV8T/97b5f9c9ef12975ddfd0c8e438313765/placeholder-image.png",
             "details": {
               "size": 4425,
               "image": {
@@ -35434,7 +35704,7 @@
         "id": "4ztaEUk3UddfabDm6SnE1N",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:22.233Z",
-        "updatedAt": "2026-10-28T00:10:56.094Z",
+        "updatedAt": "2026-10-28T19:00:41.955Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -35442,8 +35712,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:56.094Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:41.955Z",
         "firstPublishedAt": "2026-10-27T22:42:29.091Z",
         "createdBy": {
           "sys": {
@@ -35459,8 +35729,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -35484,7 +35754,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/4ztaEUk3UddfabDm6SnE1N/a4cd4db42a9009a9d8a03c25b56e2182/Logo_-_3.svg",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/4ztaEUk3UddfabDm6SnE1N/55f67bdea69867e6398775b6def8d367/Logo_-_3.svg",
             "details": {
               "size": 11953,
               "image": {
@@ -35516,7 +35786,7 @@
         "id": "2PoKQ3rSmUG9bAcg6Jmj5M",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:22.237Z",
-        "updatedAt": "2026-10-28T00:10:56.919Z",
+        "updatedAt": "2026-10-28T19:00:42.179Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -35524,8 +35794,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:56.919Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:42.179Z",
         "firstPublishedAt": "2026-10-27T22:42:29.578Z",
         "createdBy": {
           "sys": {
@@ -35541,8 +35811,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -35566,7 +35836,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/2PoKQ3rSmUG9bAcg6Jmj5M/a7ab090e9105edc029307b6b41030683/Image_-_Light.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/2PoKQ3rSmUG9bAcg6Jmj5M/265d4a48c1d01353185fb7f6f7a3cae4/Image_-_Light.png",
             "details": {
               "size": 792917,
               "image": {
@@ -35598,7 +35868,7 @@
         "id": "2iJYo2KwK4OpBr40SdGJkT",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:22.247Z",
-        "updatedAt": "2026-10-28T00:10:57.203Z",
+        "updatedAt": "2026-10-28T19:00:43.738Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -35606,8 +35876,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:57.203Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:43.738Z",
         "firstPublishedAt": "2026-10-27T22:42:29.834Z",
         "createdBy": {
           "sys": {
@@ -35623,8 +35893,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -35648,7 +35918,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/2iJYo2KwK4OpBr40SdGJkT/279a6e7876b15a12c0021754ebaff87b/Log_-_Two.svg",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/2iJYo2KwK4OpBr40SdGJkT/7d17d03bc1f8b484e2a477ccab7e3e03/Log_-_Two.svg",
             "details": {
               "size": 8375,
               "image": {
@@ -35680,7 +35950,7 @@
         "id": "4axbRgWZJhVKX0fWbupbjn",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:22.252Z",
-        "updatedAt": "2026-10-28T00:10:55.575Z",
+        "updatedAt": "2026-10-28T19:00:43.974Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -35688,8 +35958,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:55.575Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:43.974Z",
         "firstPublishedAt": "2026-10-27T22:42:28.494Z",
         "createdBy": {
           "sys": {
@@ -35705,8 +35975,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -35730,7 +36000,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/4axbRgWZJhVKX0fWbupbjn/3027a2fa39b3fcf6d06fdedc631c6c4b/Contentful_-_Logo.svg",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/4axbRgWZJhVKX0fWbupbjn/3db94b732b863b19d47cf047d57ab0cf/Contentful_-_Logo.svg",
             "details": {
               "size": 7857,
               "image": {
@@ -35762,7 +36032,7 @@
         "id": "6w1LB7lCldXk8MgfgEvmid",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:23.218Z",
-        "updatedAt": "2026-10-28T00:10:57.738Z",
+        "updatedAt": "2026-10-28T19:00:44.204Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -35770,8 +36040,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:57.738Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:44.204Z",
         "firstPublishedAt": "2026-10-27T22:42:30.353Z",
         "createdBy": {
           "sys": {
@@ -35787,8 +36057,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -35812,7 +36082,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/6w1LB7lCldXk8MgfgEvmid/fd7eea32aaee77f6ea0a7e0fb181c4e6/Persona-5.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/6w1LB7lCldXk8MgfgEvmid/ead76d8088d4df3596436e51fcf15dad/Persona-5.png",
             "details": {
               "size": 961602,
               "image": {
@@ -35844,7 +36114,7 @@
         "id": "2vDGGldTR3CtSueZ6qpChX",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:23.225Z",
-        "updatedAt": "2026-10-28T00:10:58.559Z",
+        "updatedAt": "2026-10-28T19:00:44.433Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -35852,8 +36122,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:58.559Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:44.433Z",
         "firstPublishedAt": "2026-10-27T22:42:30.865Z",
         "createdBy": {
           "sys": {
@@ -35869,8 +36139,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -35894,7 +36164,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/2vDGGldTR3CtSueZ6qpChX/66b7c211f6f066b01034cb7f08dc2e41/Persona-7.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/2vDGGldTR3CtSueZ6qpChX/0662d071e136317f42bf5128722672d7/Persona-7.png",
             "details": {
               "size": 1458516,
               "image": {
@@ -35926,7 +36196,7 @@
         "id": "4WyuVoGyQdRtggZbeOaHro",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:23.231Z",
-        "updatedAt": "2026-10-28T00:10:57.493Z",
+        "updatedAt": "2026-10-28T19:00:44.682Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -35934,8 +36204,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:57.493Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:44.682Z",
         "firstPublishedAt": "2026-10-27T22:42:30.113Z",
         "createdBy": {
           "sys": {
@@ -35951,8 +36221,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -35976,7 +36246,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/4WyuVoGyQdRtggZbeOaHro/e5a364163c6f55e6a131d9eb0dd9487b/Logo_-_One.svg",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/4WyuVoGyQdRtggZbeOaHro/23e8f6f2e885c999708fc3744287b283/Logo_-_One.svg",
             "details": {
               "size": 9416,
               "image": {
@@ -36008,7 +36278,7 @@
         "id": "PB7E0hVYsMEA7R6eBRts2",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:23.242Z",
-        "updatedAt": "2026-10-28T00:10:58.121Z",
+        "updatedAt": "2026-10-28T19:00:44.923Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36016,8 +36286,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:58.121Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:44.923Z",
         "firstPublishedAt": "2026-10-27T22:42:30.621Z",
         "createdBy": {
           "sys": {
@@ -36033,8 +36303,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36058,7 +36328,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/PB7E0hVYsMEA7R6eBRts2/e223dec6e02179595968dfce6f9b73b3/Image_-_Default.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/PB7E0hVYsMEA7R6eBRts2/bbbbd287848bf22b9d1d510c48f8c21a/Image_-_Default.png",
             "details": {
               "size": 722974,
               "image": {
@@ -36090,7 +36360,7 @@
         "id": "6A75sx7eripLexmYRDbt7E",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:23.245Z",
-        "updatedAt": "2026-10-28T00:10:59.092Z",
+        "updatedAt": "2026-10-28T19:00:45.161Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36098,8 +36368,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:59.092Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:45.161Z",
         "firstPublishedAt": "2026-10-27T22:42:31.306Z",
         "createdBy": {
           "sys": {
@@ -36115,8 +36385,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36140,7 +36410,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/6A75sx7eripLexmYRDbt7E/ef3a38d875b10baca0992376f98a3e50/Image_-_Bold.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/6A75sx7eripLexmYRDbt7E/ef435e917ffa60afc408778a99a27f15/Image_-_Bold.png",
             "details": {
               "size": 678608,
               "image": {
@@ -36172,7 +36442,7 @@
         "id": "32q8hlAAQUlwboyl0EKIZ4",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:23.250Z",
-        "updatedAt": "2026-10-28T00:10:58.806Z",
+        "updatedAt": "2026-10-28T19:00:45.402Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36180,8 +36450,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:58.806Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:45.402Z",
         "firstPublishedAt": "2026-10-27T22:42:31.093Z",
         "createdBy": {
           "sys": {
@@ -36197,8 +36467,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36222,7 +36492,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/32q8hlAAQUlwboyl0EKIZ4/ece08733d73ed02a544dcb724451c5f7/Persona-1.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/32q8hlAAQUlwboyl0EKIZ4/8567ebe35ba945f87159ff747eb1b16b/Persona-1.png",
             "details": {
               "size": 1453465,
               "image": {
@@ -36254,7 +36524,7 @@
         "id": "754EIme720xo83v3LsGmC6",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:23.275Z",
-        "updatedAt": "2026-10-28T00:10:59.395Z",
+        "updatedAt": "2026-10-28T19:00:46.973Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36262,8 +36532,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:59.395Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:46.973Z",
         "firstPublishedAt": "2026-10-27T22:42:31.557Z",
         "createdBy": {
           "sys": {
@@ -36279,8 +36549,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36304,7 +36574,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/754EIme720xo83v3LsGmC6/f758f783b01362d805237ae19663db16/image2.webp",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/754EIme720xo83v3LsGmC6/e2a5c30c946dbec070019a244acfdb07/image2.webp",
             "details": {
               "size": 13434,
               "image": {
@@ -36336,7 +36606,7 @@
         "id": "5ZR4vWv9RhaowvpqSkj8PG",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:24.220Z",
-        "updatedAt": "2026-10-28T00:11:00.496Z",
+        "updatedAt": "2026-10-28T19:00:47.216Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36344,8 +36614,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:11:00.496Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:47.216Z",
         "firstPublishedAt": "2026-10-27T22:42:32.730Z",
         "createdBy": {
           "sys": {
@@ -36361,8 +36631,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36386,7 +36656,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/5ZR4vWv9RhaowvpqSkj8PG/b47e08e219dad7fda42e0a8c85dd15d9/Location_-_Berlin.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/5ZR4vWv9RhaowvpqSkj8PG/0be6e2f0d451ce5b82d4d00356c65941/Location_-_Berlin.png",
             "details": {
               "size": 1291710,
               "image": {
@@ -36418,7 +36688,7 @@
         "id": "7tra6gikWzbLZpTUeWl2ob",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:24.225Z",
-        "updatedAt": "2026-10-28T00:11:00.998Z",
+        "updatedAt": "2026-10-28T19:00:47.436Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36426,8 +36696,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:11:00.998Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:47.436Z",
         "firstPublishedAt": "2026-10-27T22:42:33.194Z",
         "createdBy": {
           "sys": {
@@ -36443,8 +36713,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36468,7 +36738,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/7tra6gikWzbLZpTUeWl2ob/7cd5ef6645cb8052fa2b882318bba6ef/what-is-a-static-website-header1.webp",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/7tra6gikWzbLZpTUeWl2ob/f0000304c7a048ecf76a2a08c271fa06/what-is-a-static-website-header1.webp",
             "details": {
               "size": 16708,
               "image": {
@@ -36500,7 +36770,7 @@
         "id": "1inhYzADXIrKG3wJQGghX4",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:24.237Z",
-        "updatedAt": "2026-10-28T00:10:59.716Z",
+        "updatedAt": "2026-10-28T19:00:47.693Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36508,8 +36778,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:10:59.716Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:47.693Z",
         "firstPublishedAt": "2026-10-27T22:42:31.784Z",
         "createdBy": {
           "sys": {
@@ -36525,8 +36795,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36550,7 +36820,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/1inhYzADXIrKG3wJQGghX4/b2421c662bb3b358ea9b6a67e0d1d3ab/Location_-_New_York.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/1inhYzADXIrKG3wJQGghX4/537331c458ce26dc01ee356ae5267f4f/Location_-_New_York.png",
             "details": {
               "size": 2094760,
               "image": {
@@ -36582,7 +36852,7 @@
         "id": "6w4nX4383kjugBTNOfFeYS",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:24.238Z",
-        "updatedAt": "2026-10-28T00:11:01.325Z",
+        "updatedAt": "2026-10-28T19:00:47.938Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36590,8 +36860,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:11:01.325Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:47.938Z",
         "firstPublishedAt": "2026-10-27T22:42:33.459Z",
         "createdBy": {
           "sys": {
@@ -36607,8 +36877,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36632,7 +36902,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/6w4nX4383kjugBTNOfFeYS/d49cd16b38f4d86500d52f6d662d83e2/The_Future_Is_Here__Revolutionizing_Workspaces_at_Contentful__Berlin.webp",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/6w4nX4383kjugBTNOfFeYS/5dc80c1723cf1c14107aae0e57d6f159/The_Future_Is_Here__Revolutionizing_Workspaces_at_Contentful__Berlin.webp",
             "details": {
               "size": 63874,
               "image": {
@@ -36664,7 +36934,7 @@
         "id": "5aNgYwp43aK31u5lFCZfNK",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:24.246Z",
-        "updatedAt": "2026-10-28T00:11:00.732Z",
+        "updatedAt": "2026-10-28T19:00:48.168Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36672,8 +36942,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:11:00.732Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:48.168Z",
         "firstPublishedAt": "2026-10-27T22:42:32.959Z",
         "createdBy": {
           "sys": {
@@ -36689,8 +36959,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36714,7 +36984,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/5aNgYwp43aK31u5lFCZfNK/49652995ab4c09526786153b06784b01/MHD-3645_Celebrating_Giving_Tuesday_at_Contentful.webp",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/5aNgYwp43aK31u5lFCZfNK/a32385f96624e540019c6b59816cd975/MHD-3645_Celebrating_Giving_Tuesday_at_Contentful.webp",
             "details": {
               "size": 114632,
               "image": {
@@ -36746,7 +37016,7 @@
         "id": "6qAw2ReTVpIBZToqZaBI2R",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:24.246Z",
-        "updatedAt": "2026-10-28T00:11:00.022Z",
+        "updatedAt": "2026-10-28T19:00:48.404Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36754,8 +37024,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:11:00.022Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:48.404Z",
         "firstPublishedAt": "2026-10-27T22:42:32.028Z",
         "createdBy": {
           "sys": {
@@ -36771,8 +37041,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36796,7 +37066,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/6qAw2ReTVpIBZToqZaBI2R/209a4be114df4b3d37fb693559e661a4/AI_statistics-header1.webp",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/6qAw2ReTVpIBZToqZaBI2R/66dbd7f8531e086694d266ddffcae61f/AI_statistics-header1.webp",
             "details": {
               "size": 13922,
               "image": {
@@ -36828,7 +37098,7 @@
         "id": "6rhL1DXvMrHXsUiV5bg5fP",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:24.250Z",
-        "updatedAt": "2026-10-28T00:11:00.268Z",
+        "updatedAt": "2026-10-28T19:00:48.649Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36836,8 +37106,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:11:00.268Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:48.649Z",
         "firstPublishedAt": "2026-10-27T22:42:32.275Z",
         "createdBy": {
           "sys": {
@@ -36853,8 +37123,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36878,7 +37148,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/6rhL1DXvMrHXsUiV5bg5fP/2338f282174dacfa7526f124fdfde710/Location_-_London.png",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/6rhL1DXvMrHXsUiV5bg5fP/baae29005a2eb12fc373165ff976cb4a/Location_-_London.png",
             "details": {
               "size": 2240838,
               "image": {
@@ -36910,7 +37180,7 @@
         "id": "32pCGhVPUBZBEzU6set5wb",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:25.225Z",
-        "updatedAt": "2026-10-28T00:11:01.582Z",
+        "updatedAt": "2026-10-28T19:00:49.899Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -36918,8 +37188,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:11:01.582Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:49.899Z",
         "firstPublishedAt": "2026-10-27T22:42:33.699Z",
         "createdBy": {
           "sys": {
@@ -36935,8 +37205,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -36960,7 +37230,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/32pCGhVPUBZBEzU6set5wb/b513dcfa8980e54a2ff95888decfea2f/Leading_the_Black_Contentfulers_Network__Building_a_Community_at_Work.webp",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/32pCGhVPUBZBEzU6set5wb/66bf7191468c65e131366c05d5769135/Leading_the_Black_Contentfulers_Network__Building_a_Community_at_Work.webp",
             "details": {
               "size": 37262,
               "image": {
@@ -36992,7 +37262,7 @@
         "id": "1IWWNpPCxmmlVHrAlhRnNH",
         "type": "Asset",
         "createdAt": "2026-10-27T22:41:25.232Z",
-        "updatedAt": "2026-10-28T00:11:01.845Z",
+        "updatedAt": "2026-10-28T19:00:50.139Z",
         "environment": {
           "sys": {
             "id": "master",
@@ -37000,8 +37270,8 @@
             "linkType": "Environment"
           }
         },
-        "publishedVersion": 8,
-        "publishedAt": "2026-10-28T00:11:01.845Z",
+        "publishedVersion": 11,
+        "publishedAt": "2026-10-28T19:00:50.139Z",
         "firstPublishedAt": "2026-10-27T22:42:33.930Z",
         "createdBy": {
           "sys": {
@@ -37017,8 +37287,8 @@
             "id": "4TufL3NRElci5VhmPhD3P6"
           }
         },
-        "publishedCounter": 3,
-        "version": 9,
+        "publishedCounter": 4,
+        "version": 12,
         "publishedBy": {
           "sys": {
             "type": "Link",
@@ -37042,7 +37312,7 @@
         },
         "file": {
           "en-US": {
-            "url": "//images.ctfassets.net/xzovs1bqrgsn/1IWWNpPCxmmlVHrAlhRnNH/ff896bd2f9d97980e59fbeeb1339e636/DXP_Hero.avif",
+            "url": "//images.ctfassets.net/xzovs1bqrgsn/1IWWNpPCxmmlVHrAlhRnNH/7a970b863d3139c3967998d2af804ead/DXP_Hero.avif",
             "details": {
               "size": 37699,
               "image": {

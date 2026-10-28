@@ -40,7 +40,7 @@ Then, in the same up-front round — ask all of the below together (e.g. via `As
    - `setup-content-timeline` (`.claude/skills/setup-content-timeline/setup-content-timeline.ts`)
    - `setup-content-preview` (`.claude/skills/setup-content-preview/setup-content-preview.ts`)
    - `setup-content-personalization` (`.claude/skills/setup-content-personalization/setup-content-personalization.ts`) — only if the user opted in.
-   - `setup-content-workflow` (`.claude/skills/setup-content-workflow/setup-content-workflow.ts [--content-types=...] [--steps=...]`) — only if the user opted in.
+   - `setup-content-workflow` (`.claude/skills/setup-content-workflow/setup-content-workflow.ts [--content-types=...] [--steps=...]`) — if the user opted in. If they **declined**, still run it with `--remove`: the imported content model can carry the Workflows sidebar widget, which would be broken without the app installed.
 
 Run each step with `Bash`, exactly as a user would run it manually. If a step fails, keep going with the remaining independent steps (steps 3's four scripts don't depend on each other) rather than aborting the whole run, but report the failure clearly.
 
