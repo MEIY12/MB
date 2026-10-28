@@ -197,7 +197,7 @@ async function main() {
   console.log("✓ API key created (CDA + CPA tokens)");
 
   // 5. Generate a preview secret only if one isn't already set.
-  const previewSecret = process.env.CONTENTFUL_PREVIEW_SECRET ?? crypto.randomUUID();
+  const previewSecret = process.env.CONTENTFUL_PREVIEW_SECRET || crypto.randomUUID();
 
   // 6. Write everything the app needs to .env.
   await updateEnvFile({
@@ -218,6 +218,8 @@ async function main() {
 ║ Alias "main":  ${(aliasCreated ? "yes" : "no (using master)").padEnd(48)} ║
 ║ "empty" env:   ${(emptyEnvCreated ? "yes" : "no").padEnd(48)} ║
 ╚════════════════════════════════════════════════════════════════╝
+
+Open space: https://app.contentful.com/spaces/${spaceId}/environments/${environmentId}
 `);
 }
 

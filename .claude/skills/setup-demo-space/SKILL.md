@@ -46,7 +46,7 @@ Run each step with `Bash`, exactly as a user would run it manually. If a step fa
 
 ## At the end
 
-Report a summary of what succeeded, failed, or was skipped (e.g. personalization skipped by choice, content workflow skipped by choice, or content-model-only chosen so no entries were imported). Remind the user to restart `bun run dev` if it was already running, since `.env` changes aren't hot-reloaded.
+Lead with a link to the space: `https://app.contentful.com/spaces/{CONTENTFUL_SPACE_ID}/environments/main` (read the ID from `.env`). Then report a summary of what succeeded, failed, or was skipped (e.g. personalization skipped by choice, content workflow skipped by choice, or content-model-only chosen so no entries were imported). Remind the user to restart `bun run dev` if it was already running, since `.env` changes aren't hot-reloaded.
 
 ## Running steps individually
 
