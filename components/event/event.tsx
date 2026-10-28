@@ -55,8 +55,7 @@ type EventProps = WithClassName<TypedEntry<TypeEventSkeleton>> & {
 export function Event({ sys, fields, relatedContent, address, className }: EventProps) {
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, eventStart, rsvpLink, eventLocation, eventDescription } =
-    fields;
+  const { title, media, eventStart, rsvpLink, eventLocation, eventDescription } = fields;
   const { getByKey } = useMicrocopy();
   const eventLabel = getByKey("event.breadcrumbLabel", CONTENT_TYPES.event.label);
 
@@ -90,12 +89,12 @@ export function Event({ sys, fields, relatedContent, address, className }: Event
             )}
           </div>
         </div>
-        {editorialThumbnail && (
+        {media && (
           <div
             className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2"
-            {...getProps("editorialThumbnail")}
+            {...getProps("media")}
           >
-            <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
+            <ComponentResolver data={media} extraProps={{ priority: true }} />
           </div>
         )}
       </header>

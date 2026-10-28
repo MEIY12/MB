@@ -150,14 +150,7 @@ function toOperatingHoursRecord(
  * ```
  */
 export function Location({ sys, fields, address, locale = "en-US", className }: LocationProps) {
-  const {
-    locationName,
-    editorialThumbnail,
-    address: coordinates,
-    phone,
-    email,
-    operatingHours,
-  } = fields;
+  const { locationName, media, address: coordinates, phone, email, operatingHours } = fields;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
   const { getByKey } = useMicrocopy();
@@ -233,12 +226,12 @@ export function Location({ sys, fields, address, locale = "en-US", className }: 
             </dl>
           </div>
         </div>
-        {editorialThumbnail && (
+        {media && (
           <div
             className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2"
-            {...getProps("editorialThumbnail")}
+            {...getProps("media")}
           >
-            <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
+            <ComponentResolver data={media} extraProps={{ priority: true }} />
           </div>
         )}
       </header>

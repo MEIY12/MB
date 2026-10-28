@@ -14,7 +14,7 @@ export interface TypeLocationFields {
   internalName: EntryFieldTypes.Symbol;
   locationName: EntryFieldTypes.Symbol;
   slug: EntryFieldTypes.Symbol;
-  editorialThumbnail?: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  media?: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
   alert?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeAlertSkeleton>>;
   address?: EntryFieldTypes.Location;
   phone?: EntryFieldTypes.Symbol;

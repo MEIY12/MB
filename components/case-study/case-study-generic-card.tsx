@@ -30,7 +30,7 @@ export function CaseStudyGenericCard(props: CaseStudyGenericCardProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, challenge } = fields;
+  const { title, media, challenge } = fields;
 
   return (
     <CardLink
@@ -39,9 +39,9 @@ export function CaseStudyGenericCard(props: CaseStudyGenericCardProps) {
       data-component="case-study"
       data-variant="generic"
     >
-      {editorialThumbnail && (
-        <CardThumbnail {...getProps("editorialThumbnail")}>
-          <ComponentResolver data={editorialThumbnail} />
+      {media && (
+        <CardThumbnail {...getProps("media")}>
+          <ComponentResolver data={media} />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">

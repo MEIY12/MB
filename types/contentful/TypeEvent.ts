@@ -14,7 +14,7 @@ export interface TypeEventFields {
   internalName: EntryFieldTypes.Symbol;
   title?: EntryFieldTypes.Symbol;
   slug: EntryFieldTypes.Symbol;
-  editorialThumbnail: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  media: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
   teaser: EntryFieldTypes.Text;
   eventLocation?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeLocationSkeleton>>;
   virtualEvent: EntryFieldTypes.Boolean;

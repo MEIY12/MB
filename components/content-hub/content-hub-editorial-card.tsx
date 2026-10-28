@@ -41,7 +41,7 @@ export function ContentHubEditorialCard(props: ContentHubEditorialCardProps) {
   const { sys, fields, className, layout = "Right" } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, teaser, editorialThumbnail } = fields;
+  const { title, teaser, media } = fields;
   const { getByKey } = useMicrocopy();
 
   return (
@@ -55,12 +55,9 @@ export function ContentHubEditorialCard(props: ContentHubEditorialCardProps) {
         data-component="content-hub"
         data-variant="editorial"
       >
-        {editorialThumbnail && (
-          <CardThumbnail
-            className={cn(layout === "Left" && "@lg:order-2")}
-            {...getProps("editorialThumbnail")}
-          >
-            <ComponentResolver data={editorialThumbnail} />
+        {media && (
+          <CardThumbnail className={cn(layout === "Left" && "@lg:order-2")} {...getProps("media")}>
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardHeader className="h-fit @lg:my-auto @lg:py-4">

@@ -51,7 +51,7 @@ export function EventEditorialCard(props: EventEditorialCardProps) {
   const { sys, fields, className, layout = "Right" } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, eventStart, eventLocation, teaser, rsvpLink } = fields;
+  const { title, media, eventStart, eventLocation, teaser, rsvpLink } = fields;
   const { getByKey } = useMicrocopy();
   const dateLine = formatEventDateTime(eventStart);
   const locationLabel = getEventLocationFallbackLabel(eventLocation);
@@ -67,12 +67,9 @@ export function EventEditorialCard(props: EventEditorialCardProps) {
         data-component="event"
         data-variant="editorial"
       >
-        {editorialThumbnail && (
-          <CardThumbnail
-            className={cn(layout === "Left" && "@lg:order-2")}
-            {...getProps("editorialThumbnail")}
-          >
-            <ComponentResolver data={editorialThumbnail} />
+        {media && (
+          <CardThumbnail className={cn(layout === "Left" && "@lg:order-2")} {...getProps("media")}>
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardHeader className="h-fit @lg:my-auto @lg:py-4">

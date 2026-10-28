@@ -40,7 +40,7 @@ export function CallToActionEditorialCard(props: CallToActionEditorialCardProps)
   const { sys, fields, className, layout = "Right" } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { heading, body, editorialThumbnail, link } = fields;
+  const { heading, body, media, link } = fields;
   const buttons = extractClickThroughButtons(link);
 
   return (
@@ -54,12 +54,9 @@ export function CallToActionEditorialCard(props: CallToActionEditorialCardProps)
         data-component="call-to-action"
         data-variant="editorial"
       >
-        {editorialThumbnail && (
-          <CardThumbnail
-            className={cn(layout === "Left" && "@lg:order-2")}
-            {...getProps("editorialThumbnail")}
-          >
-            <ComponentResolver data={editorialThumbnail} />
+        {media && (
+          <CardThumbnail className={cn(layout === "Left" && "@lg:order-2")} {...getProps("media")}>
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardHeader className="h-fit @lg:my-auto @lg:py-4">

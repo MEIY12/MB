@@ -29,7 +29,7 @@ import { cn } from "@/lib/utils";
 
 export function MyGenericCard(props: MyProps) {
   const { fields, className } = props;
-  const { title, editorialThumbnail, teaser } = fields;
+  const { title, media, teaser } = fields;
 
   return (
     <CardLink
@@ -38,9 +38,9 @@ export function MyGenericCard(props: MyProps) {
       data-component="my-component"
       data-variant="generic"
     >
-      {editorialThumbnail && (
+      {media && (
         <CardThumbnail>
-          <ComponentResolver data={editorialThumbnail} />
+          <ComponentResolver data={media} />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">
@@ -56,7 +56,7 @@ export function MyGenericCard(props: MyProps) {
 
 - Use `CardLink` instead of `Card` (provides hover effects and link wrapper) — no explicit button needed, the entire card is clickable
 - Use `className="pt-0"` to remove top padding when a thumbnail is present
-- Pass reference fields (like `editorialThumbnail`) straight through `ComponentResolver` rather than extracting a URL — it dispatches to `MediaWrapper` automatically
+- Pass reference fields (like `media`) straight through `ComponentResolver` rather than extracting a URL — it dispatches to `MediaWrapper` automatically
 
 **Examples:** `BlogPostGenericCard`, `CaseStudyGenericCard`, `EventGenericCard`, `PersonGenericCard`
 
@@ -85,7 +85,7 @@ import { cn } from "@/lib/utils";
 
 export function MyCard(props: MyProps) {
   const { fields, className } = props;
-  const { title, editorialThumbnail } = fields;
+  const { title, media } = fields;
 
   return (
     <div className="@container container h-full">
@@ -95,9 +95,9 @@ export function MyCard(props: MyProps) {
         data-component="my-component"
         data-variant="card"
       >
-        {editorialThumbnail && (
+        {media && (
           <CardThumbnail className="rounded-lg">
-            <ComponentResolver data={editorialThumbnail} />
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardContent className="p-0">
@@ -141,7 +141,7 @@ import { cn } from "@/lib/utils";
 
 export function MyHero(props: MyProps) {
   const { fields, className } = props;
-  const { title, editorialThumbnail } = fields;
+  const { title, media } = fields;
 
   return (
     <div
@@ -149,9 +149,9 @@ export function MyHero(props: MyProps) {
       data-component="my-component"
       data-variant="hero"
     >
-      {editorialThumbnail && (
+      {media && (
         <div className="relative aspect-video overflow-hidden rounded-lg *:absolute *:inset-0 *:h-full">
-          <ComponentResolver data={editorialThumbnail} />
+          <ComponentResolver data={media} />
         </div>
       )}
       <div>
@@ -194,7 +194,7 @@ type MyEditorialCardProps = MyProps & { layout?: "Left" | "Right" };
 
 export function MyEditorialCard(props: MyEditorialCardProps) {
   const { fields, className, layout = "Right" } = props;
-  const { title, teaser, editorialThumbnail } = fields;
+  const { title, teaser, media } = fields;
 
   return (
     <div className="@container container h-full">
@@ -207,9 +207,9 @@ export function MyEditorialCard(props: MyEditorialCardProps) {
         data-component="my-component"
         data-variant="editorial"
       >
-        {editorialThumbnail && (
+        {media && (
           <CardThumbnail className={cn(layout === "Left" && "@lg:order-2")}>
-            <ComponentResolver data={editorialThumbnail} />
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardHeader className="h-fit @lg:my-auto @lg:py-4">

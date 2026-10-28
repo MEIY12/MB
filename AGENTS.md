@@ -195,7 +195,7 @@ import type { TypeBlogPostSkeleton } from "@/types/contentful";
 type BlogPostGenericCardProps = WithClassName<TypedEntry<TypeBlogPostSkeleton>>;
 
 export function BlogPostGenericCard({ fields, className }: BlogPostGenericCardProps) {
-  const { title, slug, editorialThumbnail } = fields;
+  const { title, slug, media } = fields;
   // ...
 }
 ```

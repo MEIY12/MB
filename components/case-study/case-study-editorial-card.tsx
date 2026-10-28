@@ -50,7 +50,7 @@ export function CaseStudyEditorialCard(props: CaseStudyEditorialCardProps) {
   const { sys, fields, className, layout = "Right" } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, customer, metrics } = fields;
+  const { title, media, customer, metrics } = fields;
   const { getByKey } = useMicrocopy();
 
   const hasCustomers = customer && customer.length > 0;
@@ -67,12 +67,9 @@ export function CaseStudyEditorialCard(props: CaseStudyEditorialCardProps) {
         data-component="case-study"
         data-variant="editorial"
       >
-        {editorialThumbnail && (
-          <CardThumbnail
-            className={cn(layout === "Left" && "@lg:order-2")}
-            {...getProps("editorialThumbnail")}
-          >
-            <ComponentResolver data={editorialThumbnail} />
+        {media && (
+          <CardThumbnail className={cn(layout === "Left" && "@lg:order-2")} {...getProps("media")}>
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardHeader className="h-fit @lg:my-auto @lg:py-4">

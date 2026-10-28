@@ -48,7 +48,7 @@ export function EventPanel(props: EventPanelProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, teaser, eventStart, eventLocation, rsvpLink } = fields;
+  const { title, media, teaser, eventStart, eventLocation, rsvpLink } = fields;
   const { getByKey } = useMicrocopy();
   const dateLine = formatEventDateTime(eventStart);
   const locationLabel = getEventLocationFallbackLabel(eventLocation);
@@ -64,9 +64,9 @@ export function EventPanel(props: EventPanelProps) {
         data-component="event"
         data-variant="panel"
       >
-        {editorialThumbnail && (
-          <CardThumbnail className="@lg:order-2" {...getProps("editorialThumbnail")}>
-            <ComponentResolver data={editorialThumbnail} />
+        {media && (
+          <CardThumbnail className="@lg:order-2" {...getProps("media")}>
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardContent className="h-fit @lg:order-1 @lg:my-auto @lg:px-0 @lg:py-4">

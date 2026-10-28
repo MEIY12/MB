@@ -37,7 +37,7 @@ export function LocationCard(props: LocationCardProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { locationName, editorialThumbnail } = fields;
+  const { locationName, media } = fields;
   const { getByKey } = useMicrocopy();
 
   return (
@@ -48,9 +48,9 @@ export function LocationCard(props: LocationCardProps) {
         data-component="location"
         data-variant="card"
       >
-        {editorialThumbnail && (
-          <CardThumbnail className="rounded-lg" {...getProps("editorialThumbnail")}>
-            <ComponentResolver data={editorialThumbnail} />
+        {media && (
+          <CardThumbnail className="rounded-lg" {...getProps("media")}>
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardHeader className="p-0">

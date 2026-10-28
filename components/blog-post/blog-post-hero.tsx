@@ -38,7 +38,7 @@ export function BlogPostHero(props: BlogPostHeroProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, publishDate } = fields;
+  const { title, media, publishDate } = fields;
   const { getByKey } = useMicrocopy();
 
   return (
@@ -47,12 +47,12 @@ export function BlogPostHero(props: BlogPostHeroProps) {
       data-component="blog-post"
       data-variant="hero"
     >
-      {editorialThumbnail && (
+      {media && (
         <div
           className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full"
-          {...getProps("editorialThumbnail")}
+          {...getProps("media")}
         >
-          <ComponentResolver data={editorialThumbnail} />
+          <ComponentResolver data={media} />
         </div>
       )}
       <div>

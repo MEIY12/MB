@@ -50,16 +50,8 @@ export function CaseStudy(props: CaseStudyProps) {
   const { sys, fields, relatedContent, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const {
-    title,
-    editorialThumbnail,
-    customer,
-    challenge,
-    outcome,
-    metrics,
-    customerQuote,
-    editorializedStory,
-  } = fields;
+  const { title, media, customer, challenge, outcome, metrics, customerQuote, editorializedStory } =
+    fields;
   const { getByKey } = useMicrocopy();
 
   const hasMetrics = metrics && metrics.length > 0;
@@ -83,12 +75,12 @@ export function CaseStudy(props: CaseStudyProps) {
             </h1>
           </div>
         </div>
-        {editorialThumbnail && (
+        {media && (
           <div
             className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2"
-            {...getProps("editorialThumbnail")}
+            {...getProps("media")}
           >
-            <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
+            <ComponentResolver data={media} extraProps={{ priority: true }} />
           </div>
         )}
       </header>

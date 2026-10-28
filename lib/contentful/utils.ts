@@ -954,7 +954,7 @@ export type AccentColor = {
  *
  * @example
  * ```ts
- * const accentColorHex = extractMediaAccentColor(fields.editorialThumbnail);
+ * const accentColorHex = extractMediaAccentColor(fields.media);
  * if (accentColorHex) {
  *   // Apply as background color
  * }

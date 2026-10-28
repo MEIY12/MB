@@ -85,7 +85,11 @@ type WorkflowDefinition = {
   name: string;
   description?: string;
   steps: WorkflowStep[];
-  appliesTo?: { type: "Link"; linkType: "Entry"; validations: Array<{ linkContentType: string[] }> }[];
+  appliesTo?: {
+    type: "Link";
+    linkType: "Entry";
+    validations: Array<{ linkContentType: string[] }>;
+  }[];
   flowType?: "no_restriction" | "strict_neighbor";
   startOnEntityCreation?: boolean;
 };
@@ -119,7 +123,7 @@ async function resolveContentTypeIds(): Promise<string[]> {
   }
 
   const page = await cma<Collection<ContentTypeItem>>(
-    `/spaces/${spaceId}/environments/${environmentId}/content_types?limit=1000`,
+    `/spaces/${spaceId}/environments/${environmentId}/content_types?limit=1000`
   );
   return page.items.map((item) => item.sys.id);
 }
@@ -152,21 +156,24 @@ function buildSteps(assigneeId: string): WorkflowStep[] {
 
 async function findExistingWorkflowDefinition(): Promise<WorkflowDefinition | undefined> {
   const page = await cma<Collection<WorkflowDefinition>>(
-    `/spaces/${spaceId}/environments/${environmentId}/workflow_definitions`,
+    `/spaces/${spaceId}/environments/${environmentId}/workflow_definitions`
   );
   return page.items.find((item) => item.name === WORKFLOW_NAME);
 }
 
 async function main() {
   // 1. Install the Workflows app (idempotent PUT — same pattern as setup-apps).
-  await cma(`/spaces/${spaceId}/environments/${environmentId}/app_installations/${WORKFLOWS_APP_ID}`, {
-    method: "PUT",
-    headers: {
-      "X-Contentful-Marketplace":
-        "i-accept-end-user-license-agreement,i-accept-marketplace-terms-of-service,i-accept-privacy-policy",
-    },
-    body: JSON.stringify({ parameters: {} }),
-  });
+  await cma(
+    `/spaces/${spaceId}/environments/${environmentId}/app_installations/${WORKFLOWS_APP_ID}`,
+    {
+      method: "PUT",
+      headers: {
+        "X-Contentful-Marketplace":
+          "i-accept-end-user-license-agreement,i-accept-marketplace-terms-of-service,i-accept-privacy-policy",
+      },
+      body: JSON.stringify({ parameters: {} }),
+    }
+  );
   console.log("✓ Workflows app installed");
 
   // 2. Resolve scope: content types + step names.
@@ -192,11 +199,14 @@ async function main() {
   // 3. Create or update the "Content Review" workflow definition (idempotent).
   const existing = await findExistingWorkflowDefinition();
   if (existing) {
-    await cma(`/spaces/${spaceId}/environments/${environmentId}/workflow_definitions/${existing.sys.id}`, {
-      method: "PUT",
-      headers: { "X-Contentful-Version": String(existing.sys.version) },
-      body: JSON.stringify(payload),
-    });
+    await cma(
+      `/spaces/${spaceId}/environments/${environmentId}/workflow_definitions/${existing.sys.id}`,
+      {
+        method: "PUT",
+        headers: { "X-Contentful-Version": String(existing.sys.version) },
+        body: JSON.stringify(payload),
+      }
+    );
     console.log(`✓ "${WORKFLOW_NAME}" workflow updated`);
   } else {
     await cma(`/spaces/${spaceId}/environments/${environmentId}/workflow_definitions`, {

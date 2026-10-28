@@ -144,34 +144,36 @@ async function main() {
   // is non-fatal — fall back to "master" and keep going if it fails.
   let environmentId = "master";
   let aliasCreated = false;
-  if (!skipEnvironments) try {
-    await cma(`/spaces/${spaceId}/optin/environment-aliases`, {
-      method: "PUT",
-      body: JSON.stringify({ newEnvironmentId: MAIN_ENV_ID }),
-    });
-    await waitUntilReady(spaceId, MAIN_ENV_ID);
-    environmentId = MAIN_ENV_ID;
-    aliasCreated = true;
-    console.log(`✓ Environment aliased to "${MAIN_ENV_ID}"`);
-  } catch (error) {
-    console.warn(
-      `⚠ Could not alias "${MAIN_ENV_ID}" over "master", continuing with "master": ${(error as Error).message}`
-    );
-  }
+  if (!skipEnvironments)
+    try {
+      await cma(`/spaces/${spaceId}/optin/environment-aliases`, {
+        method: "PUT",
+        body: JSON.stringify({ newEnvironmentId: MAIN_ENV_ID }),
+      });
+      await waitUntilReady(spaceId, MAIN_ENV_ID);
+      environmentId = MAIN_ENV_ID;
+      aliasCreated = true;
+      console.log(`✓ Environment aliased to "${MAIN_ENV_ID}"`);
+    } catch (error) {
+      console.warn(
+        `⚠ Could not alias "${MAIN_ENV_ID}" over "master", continuing with "master": ${(error as Error).message}`
+      );
+    }
 
   // 3. Create an "empty" environment alongside it. Also non-fatal.
   let emptyEnvCreated = false;
-  if (!skipEnvironments) try {
-    await cma(`/spaces/${spaceId}/environments/${EMPTY_ENV_ID}`, {
-      method: "PUT",
-      body: JSON.stringify({ name: EMPTY_ENV_ID }),
-    });
-    await waitUntilReady(spaceId, EMPTY_ENV_ID);
-    emptyEnvCreated = true;
-    console.log(`✓ Environment "${EMPTY_ENV_ID}" created`);
-  } catch (error) {
-    console.warn(`⚠ Could not create "${EMPTY_ENV_ID}" environment: ${(error as Error).message}`);
-  }
+  if (!skipEnvironments)
+    try {
+      await cma(`/spaces/${spaceId}/environments/${EMPTY_ENV_ID}`, {
+        method: "PUT",
+        body: JSON.stringify({ name: EMPTY_ENV_ID }),
+      });
+      await waitUntilReady(spaceId, EMPTY_ENV_ID);
+      emptyEnvCreated = true;
+      console.log(`✓ Environment "${EMPTY_ENV_ID}" created`);
+    } catch (error) {
+      console.warn(`⚠ Could not create "${EMPTY_ENV_ID}" environment: ${(error as Error).message}`);
+    }
 
   // 4. Create an API key for CDA/CPA access, enabled on every environment and
   // alias that exists: "master", plus "main" (alias) and "empty" if created.

@@ -39,7 +39,7 @@ export function BlogPostCard(props: BlogPostCardProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail } = fields;
+  const { title, media } = fields;
   const { getByKey } = useMicrocopy();
 
   return (
@@ -50,9 +50,9 @@ export function BlogPostCard(props: BlogPostCardProps) {
         data-component="blog-post"
         data-variant="card"
       >
-        {editorialThumbnail && (
-          <CardThumbnail className="rounded-lg" {...getProps("editorialThumbnail")}>
-            <ComponentResolver data={editorialThumbnail} />
+        {media && (
+          <CardThumbnail className="rounded-lg" {...getProps("media")}>
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardContent className="p-0">

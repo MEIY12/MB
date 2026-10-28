@@ -38,7 +38,7 @@ export function BlogPost(props: BlogPostProps) {
   const { sys, fields, relatedContent, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, publishDate, author, body } = fields;
+  const { title, media, publishDate, author, body } = fields;
   const { getByKey } = useMicrocopy();
 
   const headings = body ? extractHeadings(body) : [];
@@ -65,12 +65,12 @@ export function BlogPost(props: BlogPostProps) {
             )}
           </div>
         </div>
-        {editorialThumbnail && (
+        {media && (
           <div
             className="**:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2"
-            {...getProps("editorialThumbnail")}
+            {...getProps("media")}
           >
-            <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
+            <ComponentResolver data={media} extraProps={{ priority: true }} />
           </div>
         )}
       </header>

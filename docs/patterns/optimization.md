@@ -170,12 +170,12 @@ The SDK's `<OptimizedEntry>` wrapper renders with `style="display: contents"` �
 // Breaks once personalization is enabled — OptimizedEntry's display:contents
 // wrapper is now the direct child, not the image inside ComponentResolver
 <div className="relative aspect-video overflow-hidden *:absolute *:inset-0 *:h-full">
-  <ComponentResolver data={editorialThumbnail} />
+  <ComponentResolver data={media} />
 </div>
 
 // Correct — reaches through any wrapper depth
 <div className="relative aspect-video overflow-hidden **:absolute **:inset-0 **:h-full">
-  <ComponentResolver data={editorialThumbnail} />
+  <ComponentResolver data={media} />
 </div>
 ```
 

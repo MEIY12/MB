@@ -41,7 +41,7 @@ export function EventGenericCard(props: EventGenericCardProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, teaser, eventStart } = fields;
+  const { title, media, teaser, eventStart } = fields;
 
   return (
     <CardLink
@@ -50,9 +50,9 @@ export function EventGenericCard(props: EventGenericCardProps) {
       data-component="event"
       data-variant="generic"
     >
-      {editorialThumbnail && (
-        <CardThumbnail {...getProps("editorialThumbnail")}>
-          <ComponentResolver data={editorialThumbnail} />
+      {media && (
+        <CardThumbnail {...getProps("media")}>
+          <ComponentResolver data={media} />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">

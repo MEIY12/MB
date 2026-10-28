@@ -39,7 +39,7 @@ export function CallToActionEmbeddedBlock({
 }: CallToActionEmbeddedBlockProps) {
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { heading, body, editorialThumbnail, link } = fields;
+  const { heading, body, media, link } = fields;
   const firstButton = extractClickThroughButtons(link)[0];
 
   return (
@@ -52,12 +52,12 @@ export function CallToActionEmbeddedBlock({
       data-component="call-to-action"
       data-variant="embedded-block"
     >
-      {editorialThumbnail && (
-        <CardThumbnail className="rounded-md" {...getProps("editorialThumbnail")}>
-          <ComponentResolver data={editorialThumbnail} />
+      {media && (
+        <CardThumbnail className="rounded-md" {...getProps("media")}>
+          <ComponentResolver data={media} />
         </CardThumbnail>
       )}
-      <CardContent className={cn("p-0", editorialThumbnail ? "sm:col-span-2" : "sm:col-span-3")}>
+      <CardContent className={cn("p-0", media ? "sm:col-span-2" : "sm:col-span-3")}>
         <CardHeader className="p-0">
           <CardTitle {...getProps("heading")}>{heading}</CardTitle>
         </CardHeader>

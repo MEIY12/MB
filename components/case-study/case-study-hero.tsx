@@ -38,7 +38,7 @@ export function CaseStudyHero(props: CaseStudyHeroProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, customer } = fields;
+  const { title, media, customer } = fields;
   const { getByKey } = useMicrocopy();
 
   const customerName = extractFirstAttributionName(customer);
@@ -49,12 +49,12 @@ export function CaseStudyHero(props: CaseStudyHeroProps) {
       data-component="case-study"
       data-variant="hero"
     >
-      {editorialThumbnail && (
+      {media && (
         <div
           className="relative aspect-video overflow-hidden rounded-lg **:absolute **:inset-0 **:h-full"
-          {...getProps("editorialThumbnail")}
+          {...getProps("media")}
         >
-          <ComponentResolver data={editorialThumbnail} />
+          <ComponentResolver data={media} />
         </div>
       )}
       <div>

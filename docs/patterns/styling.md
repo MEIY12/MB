@@ -202,7 +202,7 @@ From `components/call-to-action/call-to-action-hero.tsx`:
 ```tsx
 export function CallToActionHero({ fields }: CallToActionHeroProps) {
   // Extract accent color from the image and determine theme
-  const accentColorHex = extractMediaAccentColor(editorialThumbnail);
+  const accentColorHex = extractMediaAccentColor(media);
   const themeClass = getBackgroundTheme(accentColorHex);
 
   return (

@@ -36,7 +36,7 @@ export function BlogPostGenericCard(props: BlogPostGenericCardProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, teaser, publishDate } = fields;
+  const { title, media, teaser, publishDate } = fields;
 
   return (
     <CardLink
@@ -45,9 +45,9 @@ export function BlogPostGenericCard(props: BlogPostGenericCardProps) {
       data-component="blog-post"
       data-variant="generic"
     >
-      {editorialThumbnail && (
-        <CardThumbnail {...getProps("editorialThumbnail")}>
-          <ComponentResolver data={editorialThumbnail} />
+      {media && (
+        <CardThumbnail {...getProps("media")}>
+          <ComponentResolver data={media} />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">

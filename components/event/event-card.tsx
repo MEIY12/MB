@@ -37,7 +37,7 @@ export function EventCard(props: EventCardProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, eventStart } = fields;
+  const { title, media, eventStart } = fields;
   const { getByKey } = useMicrocopy();
 
   return (
@@ -48,9 +48,9 @@ export function EventCard(props: EventCardProps) {
         data-component="event"
         data-variant="card"
       >
-        {editorialThumbnail && (
-          <CardThumbnail className="rounded-lg" {...getProps("editorialThumbnail")}>
-            <ComponentResolver data={editorialThumbnail} />
+        {media && (
+          <CardThumbnail className="rounded-lg" {...getProps("media")}>
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardHeader className="p-0">

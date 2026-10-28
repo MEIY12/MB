@@ -37,7 +37,7 @@ export function CallToActionGenericCard(props: CallToActionGenericCardProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { heading, body, editorialThumbnail, link } = fields;
+  const { heading, body, media, link } = fields;
   const firstButton = extractClickThroughButtons(link)[0];
 
   return (
@@ -47,9 +47,9 @@ export function CallToActionGenericCard(props: CallToActionGenericCardProps) {
       data-component="call-to-action"
       data-variant="generic"
     >
-      {editorialThumbnail && (
-        <CardThumbnail {...getProps("editorialThumbnail")}>
-          <ComponentResolver data={editorialThumbnail} />
+      {media && (
+        <CardThumbnail {...getProps("media")}>
+          <ComponentResolver data={media} />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">

@@ -20,7 +20,7 @@ export function BlogPostCardMobile(props: BlogPostCardMobileProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail } = fields;
+  const { title, media } = fields;
 
   return (
     <Link
@@ -29,12 +29,9 @@ export function BlogPostCardMobile(props: BlogPostCardMobileProps) {
       data-component="blog-post"
       data-variant="card-mobile"
     >
-      {editorialThumbnail && (
-        <div
-          className="w-24 shrink-0 overflow-hidden rounded-lg"
-          {...getProps("editorialThumbnail")}
-        >
-          <ComponentResolver data={editorialThumbnail} />
+      {media && (
+        <div className="w-24 shrink-0 overflow-hidden rounded-lg" {...getProps("media")}>
+          <ComponentResolver data={media} />
         </div>
       )}
       <h3 className="text-base leading-snug font-semibold" {...getProps("title")}>

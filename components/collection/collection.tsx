@@ -89,8 +89,8 @@ function extractCtaAccentColor(items: unknown[] | undefined): string | undefined
   );
   if (!firstCta) return undefined;
 
-  const fields = (firstCta as { fields: { editorialThumbnail?: unknown } }).fields;
-  return extractMediaAccentColor(fields.editorialThumbnail);
+  const fields = (firstCta as { fields: { media?: unknown } }).fields;
+  return extractMediaAccentColor(fields.media);
 }
 
 /**

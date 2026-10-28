@@ -28,7 +28,7 @@ export interface TypeUniquePageFields {
   title: EntryFieldTypes.Symbol;
   slug: EntryFieldTypes.Symbol;
   teaser?: EntryFieldTypes.Text;
-  editorialThumbnail: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  media: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
   hero?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<
       | TypeBannerSkeleton

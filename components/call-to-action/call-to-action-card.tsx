@@ -36,7 +36,7 @@ export function CallToActionCard(props: CallToActionCardProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { heading, editorialThumbnail, link } = fields;
+  const { heading, media, link } = fields;
   const firstButton = extractClickThroughButtons(link)[0];
 
   return (
@@ -47,9 +47,9 @@ export function CallToActionCard(props: CallToActionCardProps) {
         data-component="call-to-action"
         data-variant="card"
       >
-        {editorialThumbnail && (
-          <CardThumbnail className="rounded-lg" {...getProps("editorialThumbnail")}>
-            <ComponentResolver data={editorialThumbnail} />
+        {media && (
+          <CardThumbnail className="rounded-lg" {...getProps("media")}>
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardContent className="p-0">

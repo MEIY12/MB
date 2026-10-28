@@ -38,7 +38,7 @@ export function CaseStudyCard(props: CaseStudyCardProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, customer } = fields;
+  const { title, media, customer } = fields;
   const { getByKey } = useMicrocopy();
 
   const firstCustomer = findFirstOrganizationAttribution(customer);
@@ -51,8 +51,8 @@ export function CaseStudyCard(props: CaseStudyCardProps) {
         data-component="case-study"
         data-variant="card"
       >
-        {editorialThumbnail && (
-          <CardThumbnail className="rounded-lg" {...getProps("editorialThumbnail")}>
+        {media && (
+          <CardThumbnail className="rounded-lg" {...getProps("media")}>
             {firstCustomer && (
               <div className="absolute top-0 left-0 z-10 max-w-1/3 p-4">
                 <ComponentResolver
@@ -62,7 +62,7 @@ export function CaseStudyCard(props: CaseStudyCardProps) {
                 />
               </div>
             )}
-            <ComponentResolver data={editorialThumbnail} />
+            <ComponentResolver data={media} />
           </CardThumbnail>
         )}
         <CardHeader className="p-0">

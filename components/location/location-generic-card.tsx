@@ -40,7 +40,7 @@ export function LocationGenericCard(props: LocationGenericCardProps) {
   const { sys, fields, className, address } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { locationName, editorialThumbnail, phone, address: coordinates } = fields;
+  const { locationName, media, phone, address: coordinates } = fields;
 
   return (
     <CardLink
@@ -49,9 +49,9 @@ export function LocationGenericCard(props: LocationGenericCardProps) {
       data-component="location"
       data-variant="generic"
     >
-      {editorialThumbnail && (
-        <CardThumbnail {...getProps("editorialThumbnail")}>
-          <ComponentResolver data={editorialThumbnail} />
+      {media && (
+        <CardThumbnail {...getProps("media")}>
+          <ComponentResolver data={media} />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">

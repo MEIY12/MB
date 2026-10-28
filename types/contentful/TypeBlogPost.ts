@@ -19,7 +19,7 @@ export interface TypeBlogPostFields {
   author?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypePersonSkeleton>>;
   slug: EntryFieldTypes.Symbol;
   teaser: EntryFieldTypes.Text;
-  editorialThumbnail: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  media: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
   body?: EntryFieldTypes.RichText;
   relatedContent?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<TypeBlogPostSkeleton | TypeCaseStudySkeleton | TypeUniquePageSkeleton>

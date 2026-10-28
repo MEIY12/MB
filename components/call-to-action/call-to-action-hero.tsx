@@ -41,10 +41,10 @@ type CallToActionHeroProps = WithClassName<TypedEntry<TypeCallToActionSkeleton>>
 export function CallToActionHero({ sys, fields, className }: CallToActionHeroProps) {
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { heading, body, editorialThumbnail, link } = fields;
+  const { heading, body, media, link } = fields;
   const buttons = extractClickThroughButtons(link);
 
-  const accentColorHex = extractMediaAccentColor(editorialThumbnail);
+  const accentColorHex = extractMediaAccentColor(media);
   const themeClass = getBackgroundTheme(accentColorHex);
 
   return (
@@ -84,13 +84,12 @@ export function CallToActionHero({ sys, fields, className }: CallToActionHeroPro
           )}
         </div>
       </div>
-
-      {editorialThumbnail && (
+      {media && (
         <div
           className="z-0 **:h-full md:absolute md:top-0 md:right-0 md:h-full md:w-1/2"
-          {...getProps("editorialThumbnail")}
+          {...getProps("media")}
         >
-          <ComponentResolver data={editorialThumbnail} extraProps={{ priority: true }} />
+          <ComponentResolver data={media} extraProps={{ priority: true }} />
         </div>
       )}
     </div>

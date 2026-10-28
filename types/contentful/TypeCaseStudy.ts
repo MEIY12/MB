@@ -20,7 +20,7 @@ export interface TypeCaseStudyFields {
   customer: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeOrganizationSkeleton>>;
   title: EntryFieldTypes.Symbol;
   slug: EntryFieldTypes.Symbol;
-  editorialThumbnail: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  media: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
   challenge: EntryFieldTypes.Text;
   outcome: EntryFieldTypes.Text;
   metrics?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeFactoidSkeleton>>;

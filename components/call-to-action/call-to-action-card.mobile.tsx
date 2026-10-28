@@ -18,7 +18,7 @@ type CallToActionCardMobileProps = WithClassName<TypedEntry<TypeCallToActionSkel
 export function CallToActionCardMobile({ sys, fields, className }: CallToActionCardMobileProps) {
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { heading, editorialThumbnail, link } = fields;
+  const { heading, media, link } = fields;
   const firstButton = extractClickThroughButtons(link)[0];
 
   return (
@@ -27,9 +27,9 @@ export function CallToActionCardMobile({ sys, fields, className }: CallToActionC
       data-component="call-to-action"
       data-variant="card-mobile"
     >
-      {editorialThumbnail && (
-        <div className="overflow-hidden rounded-lg" {...getProps("editorialThumbnail")}>
-          <ComponentResolver data={editorialThumbnail} />
+      {media && (
+        <div className="overflow-hidden rounded-lg" {...getProps("media")}>
+          <ComponentResolver data={media} />
         </div>
       )}
       <h3 className="text-lg font-semibold" {...getProps("heading")}>

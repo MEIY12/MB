@@ -183,7 +183,7 @@ type BlogPostGenericCardProps = TypedEntry<TypeBlogPostSkeleton>;
 
 // 2. Destructure fields for type-safe access
 export function BlogPostGenericCard({ fields }: BlogPostGenericCardProps) {
-  const { title, slug, editorialThumbnail, publishDate } = fields;
+  const { title, slug, media, publishDate } = fields;
 
   return (
     <article>
@@ -191,8 +191,8 @@ export function BlogPostGenericCard({ fields }: BlogPostGenericCardProps) {
       <time>{publishDate}</time>
 
       {/* 3. Use ComponentResolver for nested entries */}
-      {editorialThumbnail && (
-        <ComponentResolver data={editorialThumbnail} />
+      {media && (
+        <ComponentResolver data={media} />
       )}
     </article>
   );
@@ -282,16 +282,16 @@ The `ComponentResolver` subscribes to live updates on the **entry it receives**.
 
 ```tsx
 function CallToActionEditorialCard({ fields }: CallToActionEditorialCardProps) {
-  const { editorialThumbnail } = fields;
+  const { media } = fields;
 
   // ❌ This reads from the ORIGINAL nested entry data
   // Changes to accentColor in Contentful won't reflect until refresh
-  const accentColorHex = extractMediaAccentColor(editorialThumbnail);
+  const accentColorHex = extractMediaAccentColor(media);
 
   return (
     <header style={{ backgroundColor: accentColorHex }}>
       {/* This DOES get live updates because it goes through ComponentResolver */}
-      <ComponentResolver data={editorialThumbnail} />
+      <ComponentResolver data={media} />
     </header>
   );
 }
@@ -305,17 +305,17 @@ Subscribe to live updates on nested entries when you read their fields:
 import { useContentfulLiveUpdates } from "@contentful/live-preview/react";
 
 function CallToActionEditorialCard({ fields }: CallToActionEditorialCardProps) {
-  const { editorialThumbnail } = fields;
+  const { media } = fields;
 
   // ✅ Subscribe to live updates on the nested entry
-  const liveEditorialThumbnail = useContentfulLiveUpdates(editorialThumbnail);
+  const liveMedia = useContentfulLiveUpdates(media);
 
   // ✅ Now this updates in real-time
-  const accentColorHex = extractMediaAccentColor(liveEditorialThumbnail);
+  const accentColorHex = extractMediaAccentColor(liveMedia);
 
   return (
     <header style={{ backgroundColor: accentColorHex }}>
-      <ComponentResolver data={liveEditorialThumbnail} />
+      <ComponentResolver data={liveMedia} />
     </header>
   );
 }

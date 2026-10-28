@@ -21,7 +21,7 @@ import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
 export interface TypeCallToActionFields {
   internalName: EntryFieldTypes.Symbol;
   theme: EntryFieldTypes.Symbol<"Default" | "Emphasized" | "Inherit" | "Subtle">;
-  editorialThumbnail: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  media: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
   heading?: EntryFieldTypes.Symbol;
   body?: EntryFieldTypes.RichText;
   link?: EntryFieldTypes.Array<

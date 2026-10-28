@@ -30,7 +30,7 @@ export function ContentHubGenericCard(props: ContentHubGenericCardProps) {
   const { sys, fields, className } = props;
   // REMOVE WHEN SOURCE MAPS RETURN: manual inspector-mode tags (see usePreviewProps)
   const { getProps } = usePreviewProps({ sys });
-  const { title, editorialThumbnail, teaser } = fields;
+  const { title, media, teaser } = fields;
 
   return (
     <CardLink
@@ -39,9 +39,9 @@ export function ContentHubGenericCard(props: ContentHubGenericCardProps) {
       data-component="content-hub"
       data-variant="generic"
     >
-      {editorialThumbnail && (
-        <CardThumbnail {...getProps("editorialThumbnail")}>
-          <ComponentResolver data={editorialThumbnail} />
+      {media && (
+        <CardThumbnail {...getProps("media")}>
+          <ComponentResolver data={media} />
         </CardThumbnail>
       )}
       <CardHeader className="h-fit @lg:my-auto @lg:py-4">
