@@ -2,7 +2,7 @@
  * App Setup Script
  *
  * Installs the marketplace apps this project's demos rely on: Phosphor Icon,
- * Color Picker, Image Focal Point, Theme Config, and Operating Hours. Each install is an
+ * Color Picker, Image Focal Point, Theme Config, Tasks, and Operating Hours. Each install is an
  * idempotent PUT via the Management API — safe to re-run.
  *
  * Prerequisites:
@@ -75,6 +75,12 @@ const APPS: { id: string; name: string; parameters: Record<string, unknown> }[] 
     // Field editor for `banner.contentPosition` (assigned via editorInterfaces in content-setup.json)
     id: "2ODNwxJF7SfcvZrOcZCb3D",
     name: "Theme Config",
+    parameters: {},
+  },
+  {
+    // Sidebar widget on every content type (see editorInterfaces in content-setup.json)
+    id: "7CPoljE4C0HpsVZ7a7HrZG",
+    name: "Tasks",
     parameters: {},
   },
   {
