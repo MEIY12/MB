@@ -1,9 +1,10 @@
 /**
  * Space Creation Script
  *
- * Creates a new Contentful space under CONTENTFUL_ORG_ID, aliases a `main`
- * environment over `master` (falling back to `master` if aliasing isn't
- * available on the org's plan), creates an `empty` environment alongside it,
+ * Creates a new Contentful space under CONTENTFUL_ORG_ID, makes `master` an
+ * alias pointing at a `main` environment (skipped if aliasing isn't available
+ * on the org's plan; `master` is then the real environment), always writes
+ * CONTENTFUL_ENVIRONMENT_ID=master, creates an `empty` environment alongside it,
  * creates an API key for CDA/CPA access, and writes every resolved value into
  * .env. Generates CONTENTFUL_PREVIEW_SECRET if one isn't already set.
  *
@@ -50,7 +51,7 @@ if (!spaceName) {
   process.exit(1);
 }
 
-/** `--skip-environments`: no `main` alias and no `empty` env — use the default `master` only. */
+/** `--skip-environments`: no `master` → `main` alias and no `empty` env — use the default `master` only. */
 const skipEnvironments = process.argv.includes("--skip-environments");
 
 const CMA_BASE = "https://api.contentful.com";
@@ -140,9 +141,12 @@ async function main() {
   const spaceId = space.sys.id;
   console.log(`✓ Space created (${spaceId})`);
 
-  // 2. Alias "main" over "master". Not every plan supports aliasing, so this
-  // is non-fatal — fall back to "master" and keep going if it fails.
-  let environmentId = "master";
+  // 2. Opt in to environment aliases: "master" becomes an alias and the real
+  // environment is renamed "main". The app always targets the "master" alias
+  // (CONTENTFUL_ENVIRONMENT_ID=master) so the pointer can be repointed in
+  // Contentful without touching .env. Not every plan supports aliasing, so
+  // this is non-fatal — without it "master" is simply the real environment.
+  const environmentId = "master";
   let aliasCreated = false;
   if (!skipEnvironments)
     try {
@@ -151,13 +155,10 @@ async function main() {
         body: JSON.stringify({ newEnvironmentId: MAIN_ENV_ID }),
       });
       await waitUntilReady(spaceId, MAIN_ENV_ID);
-      environmentId = MAIN_ENV_ID;
       aliasCreated = true;
-      console.log(`✓ Environment aliased to "${MAIN_ENV_ID}"`);
+      console.log(`✓ "master" aliased to environment "${MAIN_ENV_ID}"`);
     } catch (error) {
-      console.warn(
-        `⚠ Could not alias "${MAIN_ENV_ID}" over "master", continuing with "master": ${(error as Error).message}`
-      );
+      console.warn(`⚠ Could not enable aliases, continuing with plain "master": ${(error as Error).message}`);
     }
 
   // 3. Create an "empty" environment alongside it. Also non-fatal.
@@ -215,7 +216,7 @@ async function main() {
 ╠════════════════════════════════════════════════════════════════╣
 ║ Space ID:      ${spaceId.padEnd(48)} ║
 ║ Environment:   ${environmentId.padEnd(48)} ║
-║ Alias "main":  ${(aliasCreated ? "yes" : "no (using master)").padEnd(48)} ║
+║ "master" →     ${(aliasCreated ? `alias of "${MAIN_ENV_ID}"` : "plain environment (no alias)").padEnd(48)} ║
 ║ "empty" env:   ${(emptyEnvCreated ? "yes" : "no").padEnd(48)} ║
 ╚════════════════════════════════════════════════════════════════╝
 

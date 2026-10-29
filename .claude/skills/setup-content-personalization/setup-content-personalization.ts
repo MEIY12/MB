@@ -178,9 +178,10 @@ async function main() {
   );
 
   // 4. Connect this Contentful space+environment to the data bucket.
-  // ponytail: this project has no environment aliases, so environmentId is used
-  // directly rather than resolving aliases via the contentful-management SDK —
-  // add alias resolution only if this project adopts aliases.
+  // ponytail: environmentId is the "master" alias (see create-space) and is sent
+  // to Ninetailed as-is rather than resolved to the environment behind it via
+  // the contentful-management SDK — add alias resolution only if Ninetailed
+  // turns out to need the concrete environment id.
   const connectionResult = await ninetailed(
     NT_INTEGRATION_API_URL,
     `/v2/organizations/${ntOrgId}/connections`,

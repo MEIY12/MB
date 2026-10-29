@@ -1,6 +1,6 @@
 ---
 name: create-space
-description: Creates a new Contentful space under CONTENTFUL_ORG_ID, aliases a "main" environment over "master" (with a fallback), creates an "empty" environment, generates an API key and preview secret, and writes it all into .env. Triggers on "create a Contentful space", "provision a new space", "set up a new space", "create demo space".
+description: Creates a new Contentful space under CONTENTFUL_ORG_ID, makes "master" an alias of a "main" environment (with a fallback), creates an "empty" environment, generates an API key and preview secret, and writes it all into .env. Triggers on "create a Contentful space", "provision a new space", "set up a new space", "create demo space".
 ---
 
 # Create Space
@@ -12,7 +12,7 @@ Automates the space-creation step Contentful's web app otherwise has you click t
 Runs `.claude/skills/create-space/create-space.ts`, which:
 
 1. Creates a new space under `CONTENTFUL_ORG_ID` with the given name.
-2. Aliases a `main` environment over `master` (non-fatal — falls back to `master` if the org's plan doesn't support aliasing).
+2. Makes `master` an alias pointing at a `main` environment (non-fatal — if the org's plan doesn't support aliasing, `master` stays a plain environment). `.env` always gets `CONTENTFUL_ENVIRONMENT_ID=master`.
 3. Creates an `empty` environment alongside it (non-fatal).
 4. Waits for each new environment to report `ready` before continuing.
 5. Creates an API key enabled on `master`, `main` and `empty` (whichever exist), giving CDA (Delivery) and CPA (Preview) tokens.
