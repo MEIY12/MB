@@ -191,7 +191,9 @@ function buildSteps(assigneeId: string, existingSteps: WorkflowStep[] = []): Wor
  * Makes each content type's sidebar match the scope: Workflows widget present if in scope,
  * absent otherwise. Only writes editor interfaces that actually need to change.
  */
-async function reconcileSidebars(inScope: Set<string>): Promise<{ added: number; removed: number }> {
+async function reconcileSidebars(
+  inScope: Set<string>
+): Promise<{ added: number; removed: number }> {
   const base = `/spaces/${spaceId}/environments/${environmentId}`;
   const page = await cma<Collection<EditorInterface>>(`${base}/editor_interfaces?limit=1000`);
   let added = 0;

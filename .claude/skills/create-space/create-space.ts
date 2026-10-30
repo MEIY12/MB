@@ -158,7 +158,9 @@ async function main() {
       aliasCreated = true;
       console.log(`✓ "master" aliased to environment "${MAIN_ENV_ID}"`);
     } catch (error) {
-      console.warn(`⚠ Could not enable aliases, continuing with plain "master": ${(error as Error).message}`);
+      console.warn(
+        `⚠ Could not enable aliases, continuing with plain "master": ${(error as Error).message}`
+      );
     }
 
   // 3. Create an "empty" environment alongside it. Also non-fatal.

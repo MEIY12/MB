@@ -20,7 +20,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import pixelmatch from "pixelmatch";
-import { chromium, type Page } from "playwright";
+import { type Page, chromium } from "playwright";
 import { PNG } from "pngjs";
 
 const { values: flags, positionals } = parseArgs({
@@ -35,7 +35,9 @@ const { values: flags, positionals } = parseArgs({
 
 const [sourceUrl, localArg, outArg] = positionals;
 if (!sourceUrl || !localArg) {
-  console.error("Usage: bun run .claude/skills/compare-page/compare-page.ts <sourceUrl> <localUrlOrPath> [outDir] [--viewports 1440,390] [--max 2] [--mask \".sel\"] [--mask-chrome]");
+  console.error(
+    'Usage: bun run .claude/skills/compare-page/compare-page.ts <sourceUrl> <localUrlOrPath> [outDir] [--viewports 1440,390] [--max 2] [--mask ".sel"] [--mask-chrome]'
+  );
   process.exit(1);
 }
 const localUrl = localArg.startsWith("/") ? `http://localhost:3000${localArg}` : localArg;
@@ -45,13 +47,31 @@ const BAND = 400;
 
 /** Hidden on both pages before capture: consent banners, video/iframes (never stable), user masks. */
 const NOISE_SELECTORS = [
-  "#onetrust-consent-sdk", "#CybotCookiebotDialog", "#truste-consent-track", "[id*='cookie' i]", "[class*='cookie' i]",
-  "[id*='consent' i]", "[class*='consent' i]", "[aria-label*='cookie' i]", "video", "iframe", "[id*='chat' i][style*='fixed']",
+  "#onetrust-consent-sdk",
+  "#CybotCookiebotDialog",
+  "#truste-consent-track",
+  "[id*='cookie' i]",
+  "[class*='cookie' i]",
+  "[id*='consent' i]",
+  "[class*='consent' i]",
+  "[aria-label*='cookie' i]",
+  "video",
+  "iframe",
+  "[id*='chat' i][style*='fixed']",
 ];
-const maskSelectors = [...NOISE_SELECTORS, ...flags.mask!.split(",").map((s) => s.trim()).filter(Boolean), ...(flags["mask-chrome"] ? ["header", "nav", "footer", "[role=banner]", "[role=contentinfo]"] : [])];
+const maskSelectors = [
+  ...NOISE_SELECTORS,
+  ...flags
+    .mask!.split(",")
+    .map((s) => s.trim())
+    .filter(Boolean),
+  ...(flags["mask-chrome"]
+    ? ["header", "nav", "footer", "[role=banner]", "[role=contentinfo]"]
+    : []),
+];
 
 async function capture(page: Page, url: string): Promise<PNG> {
-  await page.goto(url, { waitUntil: "networkidle", timeout: 60_000 });
+  await page.goto(url, { waitUntil: "load", timeout: 60_000 });
   await page.addStyleTag({
     content: `*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}
 ${maskSelectors.join(",")}{visibility:hidden!important}`,
@@ -78,36 +98,77 @@ function pad(img: PNG, width: number, height: number): PNG {
   return out;
 }
 
+// A dev server never goes network-idle, hot-reloads mid-capture and renders unminified CSS, so
+// diff numbers from it are unreliable. Warn loudly; also catches a stale server holding the port.
+{
+  const localBase = process.argv[4]?.startsWith("http") ? process.argv[4] : "http://localhost:3000";
+  const probe = await fetch(`${localBase}${process.argv[3]}`)
+    .then((r) => r.text())
+    .catch(() => "");
+  if (/turbopack|_next\/static\/development|webpack-hmr/i.test(probe)) {
+    console.warn(
+      "WARNING: localhost looks like `next dev`. Run `lsof -ti :3000 | xargs kill`, then `bun run build && bun run start`, and re-run for reliable numbers."
+    );
+  }
+}
+
 const browser = await chromium.launch();
-const results: { viewport: number; mismatchPercent: number; heightSource: number; heightLocal: number; worstBands: { y: string; percent: number }[] }[] = [];
+const results: {
+  viewport: number;
+  mismatchPercent: number;
+  heightSource: number;
+  heightLocal: number;
+  worstBands: { y: string; percent: number }[];
+}[] = [];
 
 for (const width of flags.viewports!.split(",").map(Number)) {
   const dir = join(outDir, String(width));
   mkdirSync(dir, { recursive: true });
-  const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1 });
-  const [src, loc] = await Promise.all([capture(await context.newPage(), sourceUrl), capture(await context.newPage(), localUrl)]);
+  const context = await browser.newContext({
+    viewport: { width, height: 900 },
+    deviceScaleFactor: 1,
+  });
+  const [src, loc] = await Promise.all([
+    capture(await context.newPage(), sourceUrl),
+    capture(await context.newPage(), localUrl),
+  ]);
   await context.close();
 
   const w = Math.max(src.width, loc.width);
   const h = Math.max(src.height, loc.height);
-  const a = pad(src, w, h), b = pad(loc, w, h), diff = new PNG({ width: w, height: h });
-  const diffPixels = pixelmatch(a.data, b.data, diff.data, w, h, { threshold: 0.1, diffColor: [255, 0, 0] });
+  const a = pad(src, w, h),
+    b = pad(loc, w, h),
+    diff = new PNG({ width: w, height: h });
+  const diffPixels = pixelmatch(a.data, b.data, diff.data, w, h, {
+    threshold: 0.1,
+    diffColor: [255, 0, 0],
+  });
 
   // Count diff pixels per BAND-px row band to point at where the mismatch lives.
   const bands = new Array(Math.ceil(h / BAND)).fill(0);
   for (let y = 0; y < h; y++) {
     for (let x = 0; x < w; x++) {
       const i = (y * w + x) * 4;
-      if (diff.data[i] > 200 && diff.data[i + 1] < 60 && diff.data[i + 2] < 60) bands[Math.floor(y / BAND)]++;
+      if (diff.data[i] > 200 && diff.data[i + 1] < 60 && diff.data[i + 2] < 60)
+        bands[Math.floor(y / BAND)]++;
     }
   }
   const worstBands = bands
-    .map((count, i) => ({ y: `${i * BAND}-${Math.min(h, (i + 1) * BAND)}`, percent: +((count / (w * Math.min(BAND, h - i * BAND))) * 100).toFixed(1) }))
+    .map((count, i) => ({
+      y: `${i * BAND}-${Math.min(h, (i + 1) * BAND)}`,
+      percent: +((count / (w * Math.min(BAND, h - i * BAND))) * 100).toFixed(1),
+    }))
     .sort((x, y) => y.percent - x.percent)
     .slice(0, 5);
 
   const mismatchPercent = +((diffPixels / (w * h)) * 100).toFixed(2);
-  const result = { viewport: width, mismatchPercent, heightSource: src.height, heightLocal: loc.height, worstBands };
+  const result = {
+    viewport: width,
+    mismatchPercent,
+    heightSource: src.height,
+    heightLocal: loc.height,
+    worstBands,
+  };
   results.push(result);
   writeFileSync(join(dir, "source.png"), PNG.sync.write(src));
   writeFileSync(join(dir, "local.png"), PNG.sync.write(loc));
@@ -118,10 +179,19 @@ await browser.close();
 
 for (const r of results) {
   const delta = r.heightLocal - r.heightSource;
-  console.log(`${r.viewport}px: ${r.mismatchPercent}% mismatch | height source ${r.heightSource} vs local ${r.heightLocal} (${delta >= 0 ? "+" : ""}${delta})`);
+  console.log(
+    `${r.viewport}px: ${r.mismatchPercent}% mismatch | height source ${r.heightSource} vs local ${r.heightLocal} (${delta >= 0 ? "+" : ""}${delta})`
+  );
   console.log(`   worst bands: ${r.worstBands.map((b) => `${b.y} (${b.percent}%)`).join(", ")}`);
 }
 console.log(`Output: ${outDir}`);
 const pass = results.every((r) => r.mismatchPercent < maxPercent);
-console.log(pass ? `PASS: all viewports under ${maxPercent}%` : `FAIL: over ${maxPercent}% on ${results.filter((r) => r.mismatchPercent >= maxPercent).map((r) => r.viewport).join(", ")}`);
+console.log(
+  pass
+    ? `PASS: all viewports under ${maxPercent}%`
+    : `FAIL: over ${maxPercent}% on ${results
+        .filter((r) => r.mismatchPercent >= maxPercent)
+        .map((r) => r.viewport)
+        .join(", ")}`
+);
 process.exit(pass ? 0 : 1);

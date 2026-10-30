@@ -21,8 +21,18 @@ Exit code 0 only if every viewport is under `--max` (default 2%).
 bun run .claude/skills/compare-page/compare-page.ts <sourceUrl> <localUrlOrPath> [outDir] [--viewports 1440,390] [--max 2] [--mask ".sel1,.sel2"] [--mask-chrome]
 ```
 
-- `localUrlOrPath`: a path like `/en-US/blog/my-post` is prefixed with `http://localhost:3000` (start `bun run dev` first; the page must be published, not draft).
+- `localUrlOrPath`: a path like `/en-US/blog/my-post` is prefixed with `http://localhost:3000` (serve a **production** build — `bun run build && bun run start`, clearing the port first; `next dev` never goes idle and self-reloads, and the script warns when it detects it. The page must be published, not draft).
 - `--mask`: extra CSS selectors hidden on both pages (carousels, tickers, ads — anything that never matches).
 - `--mask-chrome`: also hides header/nav/footer. Use when the site chrome was already recreated on an earlier page (see xerox-page), so the diff scores the content area.
 
 Masks are applied to both sides, so a masked region can't score — note every mask you add in the decision log.
+
+## Section offsets
+
+`section-offsets.ts` explains _where_ the diff comes from. It lists each source section (from `extract.json`) next to the matching local section with `y`/`height` and the deltas:
+
+```
+bun run .claude/skills/compare-page/section-offsets.ts /en-US/home .xerox/<host>/<slug> [--base=http://localhost:3000]
+```
+
+Fix the largest Δh first, then re-run; Δy errors downstream usually disappear once the sections above them have the right height. Unmatched rows (`—`) are spacer divs or art-only blocks.

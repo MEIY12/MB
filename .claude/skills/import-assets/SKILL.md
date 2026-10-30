@@ -25,3 +25,8 @@ IDs are a hash of the source URL (`xerox-<hash>`, `xerox-mw-<hash>`). Existing a
 ```
 bun run .claude/skills/import-assets/import-assets.ts .xerox/<host>/<slug>
 ```
+
+## Notes
+
+- `file:` srcs (rasterized Lottie/canvas art from extract-page) are uploaded through the Upload API instead of by URL.
+- The mediaWrapper `internalName` ends with a short hash of the source URL (`… ·1a2b3c`) because `internalName` is unique and two different images often share alt text.
