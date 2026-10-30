@@ -1,0 +1,231 @@
+/**
+ * Extract Page Script
+ *
+ * Opens a URL in headless Chromium and dumps everything the other xerox-page
+ * steps need into `.xerox/<host>/extract.json`: classified images, computed
+ * theme (colors + fonts), top-level section structure, site chrome links and
+ * page metadata. Deterministic — no Contentful access, no writes outside .xerox/.
+ *
+ * Usage:
+ *   bun run .claude/skills/extract-page/extract-page.ts <url> [outDir]
+ */
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
+import { chromium } from "playwright";
+
+const url = process.argv[2];
+if (!url) {
+  console.error("Usage: bun run .claude/skills/extract-page/extract-page.ts <url> [outDir]");
+  process.exit(1);
+}
+
+const { hostname, pathname } = new URL(url);
+const slug = pathname.replace(/^\/|\/$/g, "").replace(/\//g, "-") || "home";
+const outDir = process.argv[3] ?? join(".xerox", hostname, slug);
+mkdirSync(outDir, { recursive: true });
+
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+await page.goto(url, { waitUntil: "networkidle", timeout: 60_000 });
+
+// Scroll through the page so lazy-loaded images resolve, then return to top.
+await page.evaluate(async () => {
+  for (let y = 0; y < document.body.scrollHeight; y += 600) {
+    window.scrollTo(0, y);
+    await new Promise((r) => setTimeout(r, 120));
+  }
+  window.scrollTo(0, 0);
+});
+await page.waitForLoadState("networkidle").catch(() => {});
+
+// Runs in the browser. Kept self-contained: no imports, no outer-scope references.
+const data = await page.evaluate(() => {
+  const abs = (u: string) => {
+    try {
+      return new URL(u, location.href).href;
+    } catch {
+      return "";
+    }
+  };
+  const rectOf = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    return { x: Math.round(r.x), y: Math.round(r.y + scrollY), w: Math.round(r.width), h: Math.round(r.height) };
+  };
+  const within = (el: Element, sel: string) => !!el.closest(sel);
+
+  // ---- Images ----------------------------------------------------------
+  type Img = {
+    src: string;
+    alt: string;
+    kind: "content" | "logo" | "skipped";
+    reason?: string;
+    rect: ReturnType<typeof rectOf>;
+    source: "img" | "background";
+    caption?: string;
+  };
+  const images: Img[] = [];
+  const seen = new Set<string>();
+  const push = (img: Img) => {
+    if (!img.src || img.src.startsWith("data:") || seen.has(img.src)) return;
+    seen.add(img.src);
+    images.push(img);
+  };
+  const classify = (el: Element, src: string, rect: ReturnType<typeof rectOf>, alt: string): Pick<Img, "kind" | "reason"> => {
+    if (rect.w === 0 && rect.h === 0) return { kind: "skipped", reason: "hidden (not rendered)" };
+    if (rect.w <= 2 || rect.h <= 2) return { kind: "skipped", reason: "tracking pixel" };
+    if (/(pixel|beacon|analytics|doubleclick|facebook\.com\/tr|googleads)/i.test(src)) return { kind: "skipped", reason: "tracking/ad host" };
+    const inChrome = within(el, "header, nav, [role=banner]");
+    const looksLogo = /logo|brand/i.test(`${src} ${alt} ${(el as HTMLElement).className ?? ""}`);
+    if (inChrome && looksLogo) return { kind: "logo" };
+    if (/\.svg(\?|$)/i.test(src) && (rect.w < 64 || rect.h < 64)) return { kind: "skipped", reason: "small svg icon" };
+    if (rect.w < 40 && rect.h < 40) return { kind: "skipped", reason: "icon-sized" };
+    if (within(el, "footer") && looksLogo) return { kind: "skipped", reason: "footer logo duplicate" };
+    return { kind: "content" };
+  };
+  document.querySelectorAll("img").forEach((el) => {
+    const src = abs(el.currentSrc || el.src);
+    const rect = rectOf(el);
+    const alt = el.alt ?? "";
+    const caption = el.closest("figure")?.querySelector("figcaption")?.textContent?.trim();
+    push({ src, alt, rect, source: "img", caption, ...classify(el, src, rect, alt) });
+  });
+  document.querySelectorAll("*").forEach((el) => {
+    const bg = getComputedStyle(el).backgroundImage;
+    const m = bg.match(/url\(["']?([^"')]+)["']?\)/);
+    if (!m) return;
+    const src = abs(m[1]);
+    const rect = rectOf(el);
+    push({ src, alt: el.getAttribute("aria-label") ?? "", rect, source: "background", ...classify(el, src, rect, "") });
+  });
+
+  // ---- Theme -----------------------------------------------------------
+  const tally = (map: Map<string, number>, key: string) => map.set(key, (map.get(key) ?? 0) + 1);
+  const bgs = new Map<string, number>();
+  const texts = new Map<string, number>();
+  const fonts = new Map<string, number>();
+  document.querySelectorAll("body *").forEach((el) => {
+    const cs = getComputedStyle(el);
+    if (cs.backgroundColor !== "rgba(0, 0, 0, 0)") tally(bgs, cs.backgroundColor);
+    if (el.childNodes.length && [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent?.trim())) {
+      tally(texts, cs.color);
+      tally(fonts, cs.fontFamily);
+    }
+  });
+  const top = (m: Map<string, number>, n = 6) => [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n).map(([value, count]) => ({ value, count }));
+  const style = (sel: string, props: string[]) => {
+    const el = document.querySelector(sel);
+    if (!el) return null;
+    const cs = getComputedStyle(el);
+    return Object.fromEntries(props.map((p) => [p, cs.getPropertyValue(p)]));
+  };
+  // Filled CTAs (buttons and button-like links with a solid background), aggregated by
+  // background color and weighted by visible on-screen area. This is what identifies the
+  // brand color when generic "button" selectors miss or are transparent.
+  const ctaByBg = new Map<string, { bg: string; color: string; radius: string; area: number; count: number }>();
+  document.querySelectorAll("a, button, [role=button], input[type=submit]").forEach((el) => {
+    const cs = getComputedStyle(el);
+    const r = el.getBoundingClientRect();
+    const visible = r.width > 0 && r.height > 0 && cs.visibility !== "hidden" && cs.display !== "none";
+    const filled = cs.backgroundColor !== "rgba(0, 0, 0, 0)" && !/\/ 0\)|, 0\)$/.test(cs.backgroundColor);
+    const buttonLike = el.tagName === "BUTTON" || el.getAttribute("role") === "button" || /btn|button|cta/i.test((el as HTMLElement).className?.toString() ?? "") || (cs.paddingLeft !== "0px" && cs.paddingTop !== "0px");
+    if (!visible || !filled || !buttonLike || r.width > 700) return;
+    const entry = ctaByBg.get(cs.backgroundColor) ?? { bg: cs.backgroundColor, color: cs.color, radius: cs.borderRadius, area: 0, count: 0 };
+    entry.area += Math.round(r.width * r.height);
+    entry.count += 1;
+    ctaByBg.set(cs.backgroundColor, entry);
+  });
+  const ctas = [...ctaByBg.values()].sort((a, b) => b.area - a.area).slice(0, 8);
+
+  const theme = {
+    ctas,
+    body: style("body", ["background-color", "color", "font-family", "font-size", "line-height"]),
+    h1: style("h1", ["font-family", "font-weight", "font-size", "color", "letter-spacing"]),
+    h2: style("h2", ["font-family", "font-weight", "font-size", "color"]),
+    link: style("main a, a", ["color", "text-decoration-line"]),
+    button: style("button, a[class*=btn], a[class*=button], [role=button]", ["background-color", "color", "border-radius", "font-family", "font-weight"]),
+    topBackgrounds: top(bgs),
+    topTextColors: top(texts),
+    topFontFamilies: top(fonts, 4),
+    fontFacesLoaded: [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family} ${f.weight}`),
+  };
+
+  // ---- Sections --------------------------------------------------------
+  // Descend through single-child wrapper divs (e.g. #__next, #root) to reach the real sections.
+  const visible = (el: Element) => !/^(SCRIPT|STYLE|NOSCRIPT|LINK)$/.test(el.tagName) && rectOf(el).h > 20;
+  let root: Element = document.querySelector("main") ?? document.body;
+  while ([...root.children].filter(visible).length === 1 && root.children.length < 4) root = [...root.children].filter(visible)[0];
+  const sections = [...root.children]
+    .filter(visible)
+    .map((el) => ({
+      tag: el.tagName.toLowerCase(),
+      className: (el as HTMLElement).className?.toString().slice(0, 120) ?? "",
+      rect: rectOf(el),
+      headings: [...el.querySelectorAll("h1,h2,h3,h4")].map((h) => h.textContent?.trim()).filter(Boolean),
+      text: (el as HTMLElement).innerText?.trim().slice(0, 1200) ?? "",
+      imageCount: el.querySelectorAll("img").length,
+      links: [...el.querySelectorAll("a")].slice(0, 12).map((a) => ({ text: a.textContent?.trim() ?? "", href: abs(a.getAttribute("href") ?? "") })),
+      background: getComputedStyle(el).backgroundColor,
+    }));
+
+  // ---- Chrome + meta ---------------------------------------------------
+  const linksOf = (sel: string) =>
+    [...document.querySelectorAll(`${sel} a`)].map((a) => ({ text: a.textContent?.trim() ?? "", href: abs(a.getAttribute("href") ?? "") })).filter((l) => l.text);
+  const meta = (n: string) => document.querySelector(`meta[name="${n}"], meta[property="${n}"]`)?.getAttribute("content") ?? null;
+
+  return {
+    meta: {
+      title: document.title,
+      description: meta("description"),
+      ogImage: meta("og:image"),
+      siteName: meta("og:site_name"),
+      lang: document.documentElement.lang,
+      pageHeight: document.documentElement.scrollHeight,
+    },
+    images,
+    theme,
+    sections,
+    chrome: { header: linksOf("header, nav"), footer: linksOf("footer") },
+  };
+});
+
+// Dark-mode detection: re-read body colors with prefers-color-scheme: dark.
+const lightBg = data.theme.body?.["background-color"];
+await page.emulateMedia({ colorScheme: "dark" });
+const darkBg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+const hasDarkMode = !!lightBg && darkBg !== lightBg;
+
+await browser.close();
+
+// ---- Full-resolution URLs -------------------------------------------------
+// Pages serve resized/recompressed variants (?w=750&q=60&fm=avif, Next's /_next/image).
+// Try the original: unwrap Next's `url` param, strip known resize params, and keep the
+// shorter URL only if a HEAD request confirms it still serves an image.
+const RESIZE_PARAMS = ["w", "h", "q", "fm", "fit", "f", "width", "height", "quality", "format", "auto", "dpr", "fl", "crop", "resize", "fp-x", "fp-y", "fp-z"];
+async function fullResolution(src: string): Promise<string> {
+  const u = new URL(src);
+  if (u.pathname === "/_next/image" && u.searchParams.get("url")) {
+    return fullResolution(new URL(u.searchParams.get("url")!, u.origin).href);
+  }
+  const stripped = new URL(src);
+  RESIZE_PARAMS.forEach((p) => stripped.searchParams.delete(p));
+  if (stripped.href === src) return src;
+  try {
+    const head = await fetch(stripped.href, { method: "HEAD", signal: AbortSignal.timeout(8000) });
+    if (head.ok && head.headers.get("content-type")?.startsWith("image/")) return stripped.href;
+  } catch {}
+  return src;
+}
+const normalized = new Map<string, (typeof data.images)[number]>();
+for (const img of data.images) {
+  const full = img.kind === "skipped" ? img.src : await fullResolution(img.src);
+  if (!normalized.has(full)) normalized.set(full, { ...img, src: full, originalSrc: img.src } as (typeof data.images)[number]);
+}
+data.images = [...normalized.values()];
+
+const result = { url, extractedAt: new Date().toISOString(), hasDarkMode, ...data };
+writeFileSync(join(outDir, "extract.json"), JSON.stringify(result, null, 2));
+
+const byKind = (k: string) => data.images.filter((i) => i.kind === k).length;
+console.log(`Wrote ${join(outDir, "extract.json")}`);
+console.log(`Images: ${byKind("content")} content, ${byKind("logo")} logo, ${byKind("skipped")} skipped`);
+console.log(`Sections: ${data.sections.length} | dark mode: ${hasDarkMode}`);

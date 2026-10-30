@@ -48,6 +48,15 @@ Run each step with `Bash`, exactly as a user would run it manually. If a step fa
 
 Lead with a link to the space: `https://app.contentful.com/spaces/{CONTENTFUL_SPACE_ID}/environments/master` (read the ID from `.env`). Then report a summary of what succeeded, failed, or was skipped (e.g. personalization skipped by choice, content workflow skipped by choice, or content-model-only chosen so no entries were imported). Remind the user to restart `bun run dev` if it was already running, since `.env` changes aren't hot-reloaded.
 
+## Next steps (include in the final output)
+
+End the final output with this block, so the user remembers the skill exists:
+
+1. **Test:** open the space link above and check the content looks right, then run `bun run dev` and confirm the site loads.
+2. **Then, to make the demo look like a live site:** run `/xerox-page <url>`. It imports that page's images into Contentful, applies its colors and a close Google Font, builds the page from existing components, and iterates on a pixel diff against localhost. Commit (or branch) first — it edits `globals.css`, `layout.tsx` and creates content in the space, so a clean tree makes the changes easy to keep or discard.
+
+Only suggest `/xerox-page` — never start it unprompted. If the user comes back confirming the space and `bun run dev` work, remind them of it and ask for the URL.
+
 ## Running steps individually
 
 Every step above is also a standalone skill — a user can invoke `create-space`, `import-content-model`, `setup-apps`, `setup-content-timeline`, `setup-content-preview`, `setup-content-personalization`, or `setup-content-workflow` directly without going through this orchestrator.

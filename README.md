@@ -48,7 +48,7 @@ cp .env.example .env
 
 ### 4. Run the `setup-demo-space` Skill
 
-With an AI coding assistant that supports skills (this repo's skills live in `.claude/skills/` — see [step 6](#6-install-ai-agent-skills-optional) for other tools), invoke the **`setup-demo-space`** skill — in Claude Code, `/setup-demo-space`, or just ask it to "set up this project."
+With an AI coding assistant that supports skills (this repo's skills live in `.claude/skills/` — see [step 6](#6-install-ai-agent-skills-optional) for other tools), invoke the `setup-demo-space` skill — in Claude Code, `/setup-demo-space`, or just ask it to "set up this project."
 
 It asks a few questions up front — org ID/management token if not already set, a space name (or reuse an existing one), content model only vs. plus example content, and whether to set up Contentful Personalization — then runs the rest unattended, in order:
 
