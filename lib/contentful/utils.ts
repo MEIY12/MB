@@ -582,8 +582,8 @@ export function extractCompanyName(company: unknown): string | undefined {
  * formatPersonName("Jane", "Doe") // => "Jane Doe"
  * ```
  */
-export function formatPersonName(firstName: string, lastName: string): string {
-  return `${firstName} ${lastName}`;
+export function formatPersonName(firstName?: string, lastName?: string): string {
+  return [firstName, lastName].filter(Boolean).join(" ");
 }
 
 // =============================================================================
@@ -595,8 +595,8 @@ export function formatPersonName(firstName: string, lastName: string): string {
  * Matches the common fields across Person content type variants.
  */
 interface PersonFields {
-  firstName: string;
-  lastName: string;
+  firstName?: string;
+  lastName?: string;
   company?: unknown;
   role?: string;
 }

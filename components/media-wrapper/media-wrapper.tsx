@@ -197,7 +197,7 @@ export function MediaWrapper({
       >
         <Image
           src={imageUrl}
-          alt={imageAltText}
+          alt={imageAltText ?? ""}
           fill
           className="object-cover"
           style={{ objectPosition }}
@@ -222,7 +222,7 @@ export function MediaWrapper({
       <>
         <Image
           src={imageUrl}
-          alt={imageAltText}
+          alt={imageAltText ?? ""}
           fill
           sizes={sizes}
           className={cn("object-cover", className)}
@@ -247,7 +247,7 @@ export function MediaWrapper({
     >
       <Image
         src={imageUrl}
-        alt={imageAltText}
+        alt={imageAltText ?? ""}
         fill
         sizes={sizes}
         className="object-cover"

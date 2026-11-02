@@ -60,7 +60,7 @@ export function OrganizationAvatar({ sys, fields, className }: OrganizationAvata
     >
       <Image
         src={fullUrl}
-        alt={name}
+        alt={name ?? ""}
         width={logoWidth}
         height={logoHeight}
         className="max-h-full max-w-full object-contain"
