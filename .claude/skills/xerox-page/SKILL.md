@@ -7,7 +7,7 @@ description: Recreates a live web page in this project from a URL — imports it
 
 Orchestrates `extract-page` → `import-assets` → `apply-theme` → (build entries) → `compare-page` in a loop. Scripts do everything deterministic; you (the agent) do the judgment: content type, section → component mapping, font choice, and fixing the diff.
 
-Work in a `/goal` and **stop and ask the user** at the stop points below. Never guess past one.
+Work in a `/goal`. Ask once up front (step 0), then run uninterrupted: **stop and ask only at the hard stops below**, and never guess past one. Everything else gets a default, a line in `decisions.md`, and a mention under "Decided for you" in the report.
 
 ## Finish line
 
@@ -25,7 +25,7 @@ The pixel % is the scoreboard, not the goal. If the exact font isn't on Google F
 ## Rules of the road
 
 - **Use the existing content type that models the thing, even when the source shows only some of its fields.** A `caseStudy` card, a `blogPost` for an article/report/ebook, an `organization` for a company logo, a `quote` (+ `person`, `organization`) for a testimonial, a `factoid` for a stat. In the seed model almost nothing is required (only `title`/`slug` and a few others), so most entries are just sparse, not stubs; stub only when a required field has no source value (see [Stubs](#stubs)). The pages those cards link to may stay unbuilt. `callToAction` is for promos with a button, not a catch-all. Full mapping table and a worked example: `docs/contentful/choosing-content-types.md` — read it before the plan, and treat anything it says about the model as the **seed** (`setup/content-setup.json`); the connected space may have changed since (`model-snapshot.ts --diff`).
-- **Reuse before adding.** In order: existing type + existing layout → existing type + new/restyled layout → new _content_ field on the existing type → `callToAction` (only for a real promo) → a new type (stop point 2). Before adding a field to any type, check whether another type already has it (`caseStudy.metrics`, `organization.logo`, `quote.attribution`, `blogPost.teaser`) and link to that type. Adding `logo`/`metrics`/`eyebrow` to `callToAction` so it can imitate another type is the failure mode this rule exists for.
+- **Reuse before adding.** In order: existing type + existing layout → existing type + new/restyled layout → new _content_ field on the existing type → `callToAction` (only for a real promo) → a new type (hard stop 1). Before adding a field to any type, check whether another type already has it (`caseStudy.metrics`, `organization.logo`, `quote.attribution`, `blogPost.teaser`) and link to that type. Adding `logo`/`metrics`/`eyebrow` to `callToAction` so it can imitate another type is the failure mode this rule exists for.
 - **A `collection` groups entries or adds a heading/intro to them; a one-item collection is rare.** Put a lone entry straight in the page `content`. One item is OK only when the source shows a heading/intro the entry has no field for; log it in `decisions.md`. To restyle a single entry (e.g. a slim strip), add a layout variant to its type, never a wrapper collection. Rules: `docs/contentful/choosing-content-types.md` → "When a `collection` is right".
 - **Match the source; the components are a starting pattern, not a constraint.** If a section can't be reproduced with the stock components, rewrite or extend them (new collection layout + matching item `layoutType`, restyled shared components) — on the content type that models the thing. Don't contort the content to fit — approximating with the wrong component is how a 5,000px height gap happens.
 - **No presentation fields on content types** (colors, alignment, spacing, sizes) unless the user asks for one. Only `banner` and `collection` already carry presentation fields (e.g. `collection.layout`); extend those. Use existing fields for per-item variation: `mediaWrapper.accentColor` = a card/band surface color; `mediaWrapper.textOverlay` (Align left/center/right) = how an item's text is aligned (icon columns); a Contentful **tag** (`report`, `article`, …) = a category label (read it with `categoryFromTags`); `theme` on `callToAction`/`collection`/`banner` = surface; `collection.layout` = arrangement. Page `content` items render as `editorial`; for a different look on a single entry (e.g. a slim `callToAction` strip), add a layout variant to its type instead of wrapping it in a one-item `collection`. Content fields are fine to add (e.g. `eyebrow`, `icon`, `tabLabel`) once the reuse-before-adding check above says no other type has them.
@@ -43,29 +43,39 @@ The pixel % is the scoreboard, not the goal. If the exact font isn't on Google F
 - **Shared components are shared with every demo.** A restyle of `button`, `accordion`, the carousel, `section-theme`, cards, nav or footer changes every fork's look. Prefer design tokens (`globals.css`: `--page-gap`, container width, radius) over editing component classes; when you must change behavior (e.g. drop carousel arrows), list it under **Shared-component changes** in the report so the user can review it.
 - **Never measure against `next dev`.** It never goes network-idle, hot-reloads mid-capture and can self-reload in a loop. Use `bash .claude/skills/xerox-page/serve.sh [path] [--no-build]`: it kills whatever holds :3000 (a stale `next-server` silently swallows `next start`), builds, starts the production server, waits for a 200 and prints one line (it prints the build error and exits 1 otherwise). compare-page warns if it sees a dev server.
 
-## Stop points (always ask, then continue)
+## Hard stops (ask, then continue)
 
-1. The URL isn't clearly one content type (page vs blog post vs event vs case study …).
-2. A section needs a **new content type** (new fields on existing types and new layouts are yours to decide and log; a whole new type is the user's call). A type that exists but has required fields you can't fill is **not** this stop point: stub it.
-3. `apply-theme` exits 2 (no exact Google Font) — propose the closest font with reasoning, confirm.
-4. The diff stalls: no improvement in mismatch % over 3 consecutive iterations.
-5. Anything that would overwrite or delete an existing entry/asset (same slug, same internalName).
+Only for things that are costly or impossible to undo, or that need the user's judgment:
 
-Everything else: decide, and append one line to `.xerox/<host>/<slug>/decisions.md` (what and why, incl. every `--mask` used).
+1. A section needs a **new content type** (new fields on existing types and new layouts are yours to decide and log; a whole new type is the user's call). A type that exists but has required fields you can't fill is **not** a stop: stub it.
+2. Anything that would **overwrite or delete** an existing entry/asset, or `update_content_type` that **removes or retypes a field** on a type that already has entries. Adding fields, layouts, dropdown values or raising a limit is not a stop.
+3. The diff stalls: no improvement in mismatch % over 3 consecutive iterations. First try one different approach yourself (another mask, a different `compare-sections` diagnosis); ask only if that also fails.
+
+## Defaults (decide, don't ask)
+
+| Situation | Default | Why it's safe |
+| --- | --- | --- |
+| URL isn't clearly one content type | Pick the closest registered type from `CONTENT_TYPES`, preferring `uniquePage` | Changing a page's type later is one re-point |
+| `apply-theme` exits 2 (no exact Google Font) | Use the closest font it proposes, note the expected diff plateau | Font is two lines in `layout.tsx` / `theme-bridge.css` |
+| Same slug or `internalName` already exists | Create a new entry with a suffixed key (`-xerox`, `[p1]`); never touch the existing one | Nothing is overwritten |
+| `globalSettings.domain` is a different real site | Leave `globalSettings` alone, keep chrome in the diff, say so in the report | Nothing is overwritten |
+
+Everything else: decide, and append one line to `.xerox/<host>/<slug>/decisions.md` (what and why, incl. every `--mask` used and every default above you took).
 
 ## Steps
 
 ### 0. Preconditions
 
 - `.env` has Contentful credentials; Chromium installed (`bunx playwright install chromium`); a **production** server on :3000 via `bash .claude/skills/xerox-page/serve.sh` (see Rules of the road). Rebuild after every component change (`serve.sh`); content changes need no rebuild (`serve.sh --no-build` or nothing).
-- Run `bun run .claude/skills/xerox-page/model-snapshot.ts --diff` to see how the connected space differs from the seed model, and get permission for model changes now (see the model procedure above) so the first `update_content_type` doesn't stall the build.
+- Run `bun run .claude/skills/xerox-page/model-snapshot.ts --diff` to see how the connected space differs from the seed model.
+- **Ask everything in one `AskUserQuestion` now, then don't interrupt again** (skip any the user already answered): (1) permission for `update_content_type` / `publish_content_type` so the first model change doesn't stall the build (see the model procedure above); (2) the locale and target path if not given; (3) whether the URL is a page or another content type, only if it is not obvious from the URL.
 - Read `AGENTS.md` and `docs/components/` before building — rendering rules (`ComponentResolver`, inspector tagging, `buildUrlFromEntry`, `Link` from `@/components/ui/link`) apply to anything new.
 
 ### 1. Extract
 
 `bun run .claude/skills/extract-page/extract-page.ts <url>` → `.xerox/<host>/<slug>/extract.json`. Skim `sections`, `images` skips, `hasDarkMode`. Two things the extractor captures that plain text scraping misses: `images[].source === "raster"` (Lottie/canvas/inline-SVG art screenshotted to `rasters/*.png`; import-assets uploads them) and `interactive[]` (the text behind every tab and accordion row, found by clicking — use it verbatim instead of guessing hidden copy). Also: `interactive[].panelImages` and `images[].fromPanel` (images revealed by each click, e.g. one screenshot per tab; they are added to `images[]` so import-assets uploads them), `images[].natural` (intrinsic size: SVGs are authored at display size, rasters are usually 2x), and `sections[].surfaces` (colored cards/bands with exact `rgb()` and radius: use these instead of sampling screenshots). Then run `bun run .claude/skills/extract-page/image-sheet.ts .xerox/<host>/<slug>` and Read the `images-sheet-*.png` files: numbered tiles show which image is which (the number is what `mwAt(n)` takes).
 
-### 2. Pick the content types (stop point 1 if unsure)
+### 2. Pick the content types (use the default if unsure)
 
 **The page.** Match the URL to a registered type in `components/rendering/content-type-ids.ts` — `uniquePage` for general pages, `blogPost`, `event`, `caseStudy`, `location`, `person`, `supportArticle`, … Check `lib/contentful/config.ts` `CONTENT_TYPES` for route prefixes. If the user said which, use it.
 
@@ -77,7 +87,7 @@ Fetch `globalSettings` (via `getSettingsByName` or MCP `search_entries`). Compar
 
 - **Match** → chrome already done. Use `--mask-chrome` in compare-page.
 - **No match / kernel default** → first page: update `siteName` (must equal `DEFAULT_SETTINGS_NAME`, see Rules of the road), `logo` (use the `kind: "logo"` mediaWrapper/asset from step 4), `domain`, and navigation/footer entries from `extract.chrome`. Note the live caps (`primaryNavigation` 5, `navigationItem.children` 5) before counting nav items. Then diff with chrome included.
-- **`domain` is a different real site** → stop point 5.
+- **`domain` is a different real site** → take the default in the table above.
 
 ### 4. Import images
 
@@ -85,13 +95,13 @@ Fetch `globalSettings` (via `getSettingsByName` or MCP `search_entries`). Compar
 
 ### 5. Apply theme
 
-`bun run .claude/skills/apply-theme/apply-theme.ts .xerox/<host>/<slug> --dry-run`, review, then run for real. Light theme only — touch `.dark` only if the user asks or `hasDarkMode` is true. On exit 2, stop point 3. Check the printed LOW CONFIDENCE note and verify the primary color against the screenshot. **Font ceiling:** when the exact font isn't on Google Fonts, every line of text is a few pixels off, so the diff will plateau well above 2% (we saw ~13% with Nunito Sans standing in for Avenir Next). Tell the user this up front and judge progress by the `compare-sections.ts` table, not only the %.
+`bun run .claude/skills/apply-theme/apply-theme.ts .xerox/<host>/<slug> --dry-run`, review, then run for real. Light theme only — touch `.dark` only if the user asks or `hasDarkMode` is true. On exit 2, take the font default in the table above. Check the printed LOW CONFIDENCE note and verify the primary color against the screenshot. **Font ceiling:** when the exact font isn't on Google Fonts, every line of text is a few pixels off, so the diff will plateau well above 2% (we saw ~13% with Nunito Sans standing in for Avenir Next). Tell the user this up front and judge progress by the `compare-sections.ts` table, not only the %.
 
 ### 6. Design-system pass, then plan, then build
 
 **6a. Design-system pass (before any entries).** Set the global look from measured numbers in `extract.json` (section rects, `theme.h1/h2/button`), not by eye: container max-width, vertical section padding (distance between a divider and the next heading is usually 120–160px), heading scale/weight/tracking, button shape/height/border, radius. Do it in the shared components/tokens (`section-theme.ts`, `collection-header.tsx`, `button.tsx`, `globals.css`) — spacing was the single biggest source of mismatch in the first run.
 
-**6b. Plan (write it, then execute it; no approval needed).** First read the component file and `components/rendering/configs/<type>.ts` of every type you are about to map to, plus `model-snapshot.ts --type <type>` for its real fields: the first run's plan assumed fields and layouts that didn't exist (`flexFragment.icon`, `faqItem` with media) and was corrected only after building. Then write `.xerox/<host>/<slug>/plan.md`: a table with one row per `sections[]` entry — source y/h, what it is, the **content type** (from step 2), the component/layout that renders it, and a "needs" column (`new collection layout`, `new item layoutType`, `new field` [say which existing type you checked first], `stubs: <type>`, `new type` ⇒ stop point 2, `none`). Collect all needs first so the model/component work happens in one pass, and so every model change can go out in a single MCP round per type.
+**6b. Plan (write it, then execute it; no approval needed).** First read the component file and `components/rendering/configs/<type>.ts` of every type you are about to map to, plus `model-snapshot.ts --type <type>` for its real fields: the first run's plan assumed fields and layouts that didn't exist (`flexFragment.icon`, `faqItem` with media) and was corrected only after building. Then write `.xerox/<host>/<slug>/plan.md`: a table with one row per `sections[]` entry — source y/h, what it is, the **content type** (from step 2), the component/layout that renders it, and a "needs" column (`new collection layout`, `new item layoutType`, `new field` [say which existing type you checked first], `stubs: <type>`, `new type` ⇒ hard stop 1, `none`). Collect all needs first so the model/component work happens in one pass, and so every model change can go out in a single MCP round per type.
 
 **6c. Model + components.** Execute the plan: no model, component or entry work that isn't a row in `plan.md`. If the build uncovers something the plan missed, update the plan row first, then do it. Apply the plan's model changes via MCP (Rules of the road), then build the layouts/variants (registry steps and inspector tagging from `AGENTS.md`).
 
@@ -119,7 +129,7 @@ Per-type required fields are in `docs/contentful/choosing-content-types.md`. Bef
 bun run .claude/skills/compare-page/compare-page.ts <url> /<locale>/<path> .xerox/<host>/<slug>/compare [--mask-chrome] [--mask ".carousel"]
 ```
 
-After each run, also run `bun run .claude/skills/compare-page/compare-sections.ts /<locale>/<path> .xerox/<host>/<slug>` — the per-section scoreboard. It anchors each source section on its first line of text, so a section's height is "distance to the next anchor" on both pages whatever the DOM looks like, and it diffs just that section's aligned crop. Per row: source vs local y/h, Δy, Δh and the aligned mismatch %. The whole-page % mostly measures cumulative offset (it went _up_ while correct sections were added), so fix by the table: biggest |Δh| first, then highest aligned %. Rows that are only a hairline or spacer show as unmatched; that is expected. (`section-offsets.ts` is the older, stricter DOM-based version.) Re-run `compare-page.ts` first so the crops are fresh. To look at a section, cut a side-by-side instead of opening whole-page images: `bun run .claude/skills/compare-page/strips.ts .xerox/<host>/<slug>/compare --y0 <sourceY> --y1 <sourceY+h> --local-offset <Δy>` writes source | local for that range and prints the path to Read (`--side` does the whole page in bands; `--viewport 390` for mobile). Open `diff.png` only when hunting a specific band. Fix in this order — **height delta first** (wrong stacking/spacing/missing section), then the worst bands, then typography (font, weight, size, line-height), then color. Re-run after each fix. Add `--mask` only for regions that can never match (carousels, tickers, live widgets) and log each one. Stop when the finish line is met on both viewports (1440 and 390) — see Finish line — or at a stall (stop point 4).
+After each run, also run `bun run .claude/skills/compare-page/compare-sections.ts /<locale>/<path> .xerox/<host>/<slug>` — the per-section scoreboard. It anchors each source section on its first line of text, so a section's height is "distance to the next anchor" on both pages whatever the DOM looks like, and it diffs just that section's aligned crop. Per row: source vs local y/h, Δy, Δh and the aligned mismatch %. The whole-page % mostly measures cumulative offset (it went _up_ while correct sections were added), so fix by the table: biggest |Δh| first, then highest aligned %. Rows that are only a hairline or spacer show as unmatched; that is expected. (`section-offsets.ts` is the older, stricter DOM-based version.) Re-run `compare-page.ts` first so the crops are fresh. To look at a section, cut a side-by-side instead of opening whole-page images: `bun run .claude/skills/compare-page/strips.ts .xerox/<host>/<slug>/compare --y0 <sourceY> --y1 <sourceY+h> --local-offset <Δy>` writes source | local for that range and prints the path to Read (`--side` does the whole page in bands; `--viewport 390` for mobile). Open `diff.png` only when hunting a specific band. Fix in this order — **height delta first** (wrong stacking/spacing/missing section), then the worst bands, then typography (font, weight, size, line-height), then color. Re-run after each fix. Add `--mask` only for regions that can never match (carousels, tickers, live widgets) and log each one. Stop when the finish line is met on both viewports (1440 and 390) — see Finish line — or at a stall (hard stop 3).
 
 ### Working efficiently
 
@@ -138,6 +148,8 @@ Where the first full run (contentful.com home, 19 sections) spent the most time 
 The raster and interactive extraction (Lottie/canvas screenshots, click-through of tabs and accordions, panel images, surfaces) have only been exercised on contentful.com. On a new site, check `rasters/`, `interactive[]` (including `panelImages`) and `sections[].surfaces` in `extract.json` before relying on them, and note any miss in `decisions.md` so the extractor can be improved. Still not captured: avatars/icons inside tab triggers, icon-only link hrefs (social icons), and hover/mega-menu content.
 
 ### 8. Report
+
+Start with a **"Decided for you"** list: every default you took (content type chosen, font substituted, suffixed slugs, chrome left alone), every limit raised, every model addition, one line each, so the user can veto after the fact. Then:
 
 Final mismatch % per viewport **and the `compare-sections` table summary** (matched sections, biggest height gaps, highest aligned mismatch), masks used, skipped images, content created (IDs), **stubs and the unbuilt pages they link to**, and anything approximated. Say if any section uses `callToAction` and why it is a real promo. Include:
 
