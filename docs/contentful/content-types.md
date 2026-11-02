@@ -27,7 +27,7 @@ bun run generate:types
 
 This reads your Contentful schema and generates TypeScript definitions. Requires `CONTENTFUL_MANAGEMENT_API_TOKEN` in `.env`. Component registry `typename` values and generated skeleton IDs must match Contentful content type IDs (e.g. `dynamicCollection`, `factoid`, `mediaWrapper`).
 
-Site settings are loaded by internal name via `DEFAULT_SETTINGS_NAME` in `lib/contentful/config.ts`.
+Site settings are loaded by the `siteName` field via `DEFAULT_SETTINGS_NAME` in `lib/contentful/config.ts` (the entry's `internalName` is not used for the lookup).
 
 ### Anatomy of a Generated Type
 

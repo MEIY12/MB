@@ -146,7 +146,7 @@ const validItems = filterValidEntries(items); // strips unresolved links
 
 ### Config constants
 
-- `DEFAULT_SETTINGS_NAME` — internal name of the globalSettings entry
+- `DEFAULT_SETTINGS_NAME` — the `siteName` of the globalSettings entry (`getSettingsByName` matches `fields.siteName`, not `internalName`)
 - `CONTENT_TYPES` / `CONTENT_TYPE_PREFIXES` — route prefixes and labels (single source of truth)
 - `DYNAMIC_CONTENT_TYPE_MAP` — maps contentHub dropdown values to content type IDs
 

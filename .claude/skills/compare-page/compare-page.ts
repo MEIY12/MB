@@ -100,12 +100,13 @@ function pad(img: PNG, width: number, height: number): PNG {
 
 // A dev server never goes network-idle, hot-reloads mid-capture and renders unminified CSS, so
 // diff numbers from it are unreliable. Warn loudly; also catches a stale server holding the port.
+// Do NOT match plain "turbopack": Next 16 production HTML also references `turbopack-*.js` chunks.
 {
   const localBase = process.argv[4]?.startsWith("http") ? process.argv[4] : "http://localhost:3000";
   const probe = await fetch(`${localBase}${process.argv[3]}`)
     .then((r) => r.text())
     .catch(() => "");
-  if (/turbopack|_next\/static\/development|webpack-hmr/i.test(probe)) {
+  if (/_next\/static\/development|webpack-hmr|hmr-client|turbopack%5D_browser_dev/i.test(probe)) {
     console.warn(
       "WARNING: localhost looks like `next dev`. Run `lsof -ti :3000 | xargs kill`, then `bun run build && bun run start`, and re-run for reliable numbers."
     );

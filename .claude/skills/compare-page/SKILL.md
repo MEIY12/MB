@@ -21,7 +21,7 @@ Exit code 0 only if every viewport is under `--max` (default 2%).
 bun run .claude/skills/compare-page/compare-page.ts <sourceUrl> <localUrlOrPath> [outDir] [--viewports 1440,390] [--max 2] [--mask ".sel1,.sel2"] [--mask-chrome]
 ```
 
-- `localUrlOrPath`: a path like `/en-US/blog/my-post` is prefixed with `http://localhost:3000` (serve a **production** build — `bun run build && bun run start`, clearing the port first; `next dev` never goes idle and self-reloads, and the script warns when it detects it. The page must be published, not draft).
+- `localUrlOrPath`: a path like `/en-US/blog/my-post` is prefixed with `http://localhost:3000` (serve a **production** build — `bun run build && bun run start`, clearing the port first; `next dev` never goes idle and self-reloads, and the script warns when it detects it; production HTML that merely references `turbopack-*.js` chunks is no longer misread as dev. The page must be published, not draft).
 - `--mask`: extra CSS selectors hidden on both pages (carousels, tickers, ads — anything that never matches).
 - `--mask-chrome`: also hides header/nav/footer. Use when the site chrome was already recreated on an earlier page (see xerox-page), so the diff scores the content area.
 
@@ -37,14 +37,30 @@ bun run .claude/skills/compare-page/strips.ts <outDir> --side [--band 1500]     
 bun run .claude/skills/compare-page/strips.ts <outDir> --y0 4200 --y1 5400 [--local-offset 160]   # one range, local side shifted by Δy
 ```
 
-Files land in `<outDir>/<width>/strips/` and their paths are printed. Use the Δy from `section-offsets.ts` as `--local-offset` to line a section up on both sides.
+Files land in `<outDir>/<width>/strips/` and their paths are printed. Use the Δy from `compare-sections.ts` as `--local-offset` to line a section up on both sides (negative values work: `--local-offset -700` or `--local-offset=-700`).
 
-## Section offsets
+## Section scoreboard
 
-`section-offsets.ts` explains _where_ the diff comes from. It lists each source section (from `extract.json`) next to the matching local section with `y`/`height` and the deltas:
+`compare-sections.ts` is the number to fix by. The whole-page % mostly measures cumulative offset (one section 100px short makes everything below it "wrong"; it can even go _up_ as correct sections are added). This script anchors each source section (from `extract.json`) on its first line of text, finds that text on both the source and the local page, and reports per section:
+
+```
+bun run .claude/skills/compare-page/compare-sections.ts /en-US/home .xerox/<host>/<slug> [--viewport=1440] [--base=http://localhost:3000]
+```
+
+```
+  #   source y/h        local y/h         Δy     Δh   diff%   first line
+ 13   5343/1242         5040/1082          -303   -160    6.0   one dynamic content platform
+```
+
+- **Height** of a section is the distance to the next matched anchor, so it works however the local DOM is nested (unlike `section-offsets.ts`, which needs matching top-level elements).
+- **diff%** is the pixel mismatch of that section's crop, aligned on its anchor, taken from `<outDir>/<viewport>/source.png` and `local.png`: run `compare-page.ts` first and again after every rebuild or the crops are stale.
+- Unmatched rows are sections with no text (hairline dividers, art-only blocks).
+- Footer lines: sum of |Δh|, the 3 biggest height gaps and the 3 highest aligned mismatches. Fix the height gaps first.
+
+## Section offsets (older)
+
+`section-offsets.ts` does the same job by matching the first line of each source section to a top-level local element. It is stricter and misses sections whose local DOM is split or wrapped differently (about a third of rows on contentful.com); prefer `compare-sections.ts`.
 
 ```
 bun run .claude/skills/compare-page/section-offsets.ts /en-US/home .xerox/<host>/<slug> [--base=http://localhost:3000]
 ```
-
-Fix the largest Δh first, then re-run; Δy errors downstream usually disappear once the sections above them have the right height. Unmatched rows (`—`) are spacer divs or art-only blocks.

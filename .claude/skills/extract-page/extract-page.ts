@@ -67,6 +67,8 @@ const data = await page.evaluate(() => {
     rect: ReturnType<typeof rectOf>;
     source: "img" | "background";
     caption?: string;
+    /** Intrinsic pixel size of an <img> (SVGs: authored size; rasters are often 2x the displayed rect). */
+    natural?: { w: number; h: number };
   };
   const images: Img[] = [];
   const seen = new Set<string>();
@@ -115,7 +117,15 @@ const data = await page.evaluate(() => {
     const rect = rectOf(el);
     const alt = el.alt ?? "";
     const caption = el.closest("figure")?.querySelector("figcaption")?.textContent?.trim();
-    push({ src, alt, rect, source: "img", caption, ...classify(el, src, rect, alt) });
+    push({
+      src,
+      alt,
+      rect,
+      source: "img",
+      caption,
+      natural: { w: el.naturalWidth, h: el.naturalHeight },
+      ...classify(el, src, rect, alt),
+    });
   });
   document.querySelectorAll("*").forEach((el) => {
     const bg = getComputedStyle(el).backgroundImage;
@@ -233,6 +243,18 @@ const data = await page.evaluate(() => {
       .slice(0, 12)
       .map((a) => ({ text: a.textContent?.trim() ?? "", href: abs(a.getAttribute("href") ?? "") })),
     background: getComputedStyle(el).backgroundColor,
+    // Colored surfaces inside the section (cards, panels, bands): sample these instead of
+    // eyeballing screenshots. Transparent and tiny elements are skipped.
+    surfaces: [...el.querySelectorAll("*")]
+      .map((child) => {
+        const cs = getComputedStyle(child);
+        const r = rectOf(child);
+        return { color: cs.backgroundColor, radius: cs.borderRadius, ...r };
+      })
+      .filter(
+        (s) => s.color !== "rgba(0, 0, 0, 0)" && s.color !== "transparent" && s.w * s.h >= 20_000
+      )
+      .slice(0, 10),
   }));
 
   // ---- Chrome + meta ---------------------------------------------------
@@ -295,7 +317,14 @@ await page.evaluate(() => window.scrollTo(0, 0));
 // Visible-text extraction misses everything behind a tab or collapsed row. Click each
 // control and record its panel text so those sections can be rebuilt verbatim.
 const interactive = await page.evaluate(async () => {
-  const out: { kind: "tab" | "disclosure"; label: string; y: number; panelText: string }[] = [];
+  const out: {
+    kind: "tab" | "disclosure";
+    label: string;
+    y: number;
+    panelText: string;
+    /** Images that are visible in the panel after the click (tab screenshots, row illustrations). */
+    panelImages: { src: string; alt: string; w: number; h: number; nw: number; nh: number }[];
+  }[] = [];
   const controls = [
     ...document.querySelectorAll<HTMLElement>("main [role=tab], main button[aria-expanded]"),
   ];
@@ -306,7 +335,21 @@ const interactive = await page.evaluate(async () => {
     await new Promise((r) => setTimeout(r, 250));
     const panelId = el.getAttribute("aria-controls");
     const panel = panelId ? document.getElementById(panelId) : null;
+    // Panels that aren't wired with aria-controls: use the nearest visible tabpanel in the section
+    const scope =
+      panel ?? el.closest("section, [class*=tabs], [data-component]")?.parentElement ?? document;
+    const panelImages = [...scope.querySelectorAll<HTMLImageElement>("img")]
+      .filter((i) => i.getBoundingClientRect().width > 24 && !i.closest("header, nav, footer"))
+      .map((i) => ({
+        src: new URL(i.currentSrc || i.src, location.href).href,
+        alt: i.alt ?? "",
+        w: Math.round(i.getBoundingClientRect().width),
+        h: Math.round(i.getBoundingClientRect().height),
+        nw: i.naturalWidth,
+        nh: i.naturalHeight,
+      }));
     out.push({
+      panelImages,
       kind,
       label: el.innerText.trim().slice(0, 120),
       y: Math.round(el.getBoundingClientRect().y + scrollY),
@@ -317,6 +360,26 @@ const interactive = await page.evaluate(async () => {
   return out;
 });
 (data as Record<string, unknown>).interactive = interactive;
+// Images that only appear after a click (lazy tab screenshots) never showed up in the first pass:
+// add them so import-assets uploads them. Matches the shape of the images found above.
+{
+  const known = new Set((data.images as { src: string }[]).map((i) => i.src));
+  for (const row of interactive) {
+    for (const img of row.panelImages) {
+      if (known.has(img.src) || img.src.startsWith("data:")) continue;
+      known.add(img.src);
+      (data.images as unknown[]).push({
+        src: img.src,
+        alt: img.alt,
+        kind: "content",
+        source: "img",
+        rect: { x: 0, y: row.y, w: img.w, h: img.h },
+        natural: { w: img.nw, h: img.nh },
+        fromPanel: row.label,
+      });
+    }
+  }
+}
 
 // Dark-mode detection: re-read body colors with prefers-color-scheme: dark.
 const lightBg = data.theme.body?.["background-color"];

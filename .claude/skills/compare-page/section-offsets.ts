@@ -78,7 +78,7 @@ await browser.close();
 
 const norm = (t: string) => t.replace(/\s+/g, " ").trim().toLowerCase();
 const rows: string[] = ["  #   source y/h        local y/h         Δy     Δh   first line"];
-let used = new Set<number>();
+const used = new Set<number>();
 extract.sections.forEach((s, i) => {
   const first = norm(s.text.split("\n").find((l) => l.trim().length > 6) ?? "").slice(0, 28);
   const j = first ? local.findIndex((l, k) => !used.has(k) && norm(l.text).includes(first)) : -1;

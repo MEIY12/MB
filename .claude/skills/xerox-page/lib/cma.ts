@@ -145,6 +145,23 @@ export async function upsertEntry(
   return id;
 }
 
+/**
+ * Creates an entry only if it does not exist yet; an existing entry is left untouched (returns its
+ * id). Use for page/settings SHELLS that later scripts fill in: `upsertEntry` PUTs the whole entry,
+ * so re-running a "create the page" script with `content: []` would wipe the sections another
+ * script added. Rule of thumb: exactly one script owns a page's `content` list (via `patchEntry`),
+ * and any script that creates the shell uses `ensureEntry`.
+ */
+export async function ensureEntry(
+  id: string,
+  contentType: string,
+  fields: Json,
+  opts: { publish?: boolean; tags?: string[] } = {}
+): Promise<string> {
+  if (await cma(`/entries/${id}`)) return id;
+  return upsertEntry(id, contentType, fields, opts);
+}
+
 /** Merges `fields` into an existing entry (other fields kept) and publishes. For wiring pages/settings. */
 export async function patchEntry(id: string, fields: Json): Promise<void> {
   const l = await locale();
@@ -252,6 +269,7 @@ type Section = { rect: { y: number; h: number } };
 
 /**
  * Loads `extract.json` and `assets.json` from the xerox folder (pass `import.meta.dir`).
+ * `mwAt(n)` / `assetAt(n)` take a global index into `extract.images[]` (stable; prefer these).
  * `mw(section, n)` returns the mediaWrapper id of the nth content image (sorted top-to-bottom,
  * left-to-right) inside source section `section`; `mwBySrc(url)` looks one up by source URL.
  * `rasterMw()` is the first screenshot-art wrapper (e.g. a hero Lottie).
@@ -261,6 +279,14 @@ export function loadXerox(dir: string) {
     sections: Section[];
     images: Img[];
     chrome: Record<string, { text: string; href: string }[]>;
+    /** Tab/accordion click-through: label, verbatim panel text, images revealed by the click. */
+    interactive: {
+      kind: "tab" | "disclosure";
+      label: string;
+      y: number;
+      panelText: string;
+      panelImages?: { src: string; alt: string; w: number; h: number }[];
+    }[];
   };
   const assets = JSON.parse(readFileSync(join(dir, "assets.json"), "utf8")).mapping as Record<
     string,
@@ -281,10 +307,17 @@ export function loadXerox(dir: string) {
     if (!hit) throw new Error(`Section ${section} has ${imgs.length} images; wanted index ${n}`);
     return mwBySrc(hit.src);
   };
+  /** Global index into `extract.images[]` (the stable way to point at a specific image). */
+  const mwAt = (n: number) => mwBySrc(extract.images[n].src);
+  const assetAt = (n: number) => {
+    const hit = assets[extract.images[n].src];
+    if (!hit) throw new Error(`No imported asset for image ${n}`);
+    return (hit as { assetId: string }).assetId;
+  };
   const rasterMw = () => {
     const r = extract.images.find((m) => m.source === "raster");
     if (!r) throw new Error("No raster image in extract.json");
     return mwBySrc(r.src);
   };
-  return { extract, assets, mw, mwBySrc, rasterMw };
+  return { extract, assets, mw, mwAt, assetAt, mwBySrc, rasterMw };
 }

@@ -1,8 +1,10 @@
 # Choosing a Content Type
 
-Which content type should hold a piece of content, and what to do when the right one has required fields you have no data for. Written for people and AI agents rebuilding a page (see the `xerox-page` skill) or adding sections to a demo.
+Which content type should hold a piece of content, and what to do when the right one has fields the source doesn't show. Written for people and AI agents rebuilding a page (see the `xerox-page` skill) or adding sections to a demo.
 
-The short version: **use the existing content type that models the thing, and accept that some of its fields will be stubs.** A `caseStudy` with placeholder body copy is better than a `callToAction` pretending to be one, because the rest of the system (cards, routes, URLs, related content, SEO, collections) already knows what a `caseStudy` is.
+The short version: **use the existing content type that models the thing, and fill what the source shows.** A `caseStudy` with only a title, slug and image is better than a `callToAction` pretending to be one, because the rest of the system (cards, routes, URLs, related content, SEO, collections) already knows what a `caseStudy` is.
+
+> **Source of truth.** Every fact about the content model in this doc (fields, required flags, character caps, dropdown values) describes the **seed model** in [`setup/content-setup.json`](../../setup/content-setup.json). A space that has been used to build a demo may have been extended since. To see exactly how, run `bun run .claude/skills/xerox-page/model-snapshot.ts --diff` (live space vs seed), or `--live` / default (seed) for a compact field listing. If this doc and the seed disagree, the seed wins and this doc is wrong: fix the doc.
 
 ## Preference order
 
@@ -18,49 +20,63 @@ Adding fields to `callToAction` so it can imitate another type (`logo`, `metrics
 
 ## Source pattern → content type
 
-| What you see on the source page                             | Use                                           | Layouts that fit                                               | Notes                                                                                                                                                                        |
-| ----------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Customer story card: image, headline, "read more"           | `caseStudy`                                   | `card`, `generic`, `editorial`; `hero` for a featured one      | Its `metrics` field takes `factoid`s (the "25% / 7x" numbers). `customer` takes `organization`s                                                                              |
-| Article, blog post, report, ebook, press item, "resource"   | `blogPost`                                    | `card`, `generic`, `editorial`; `hero` for a featured one      | Report / Ebook / Article is a label, not a type; the source category is not a field (see below)                                                                              |
-| Customer or partner logo (wall, strip, card overlay)        | `organization`                                | `avatar`, `compact`, `generic`, `editorial`, `hero`            | `logo` is an **Asset** link; `import-assets` already creates the asset                                                                                                       |
-| Testimonial / pull quote with a name                        | `quote` (+ `person`, `organization`)          | `hero`, `editorial`, `generic`                                 | `attribution` is optional and takes `person` and/or `organization`. `quote.quote` is capped at 200 characters, so a long testimonial needs the cap raised (see Field limits) |
-| A person (speaker, author, exec)                            | `person`                                      | `card`, `avatar`, `compact`, `hero`, `page`, …                 | `avatar` and `shortBio` are required                                                                                                                                         |
-| Big number + label ("4.6B deliveries")                      | `factoid`                                     | `generic`                                                      | `logo` can pair a proof point with a customer                                                                                                                                |
-| FAQ / accordion row with a question and answer              | `faqItem`                                     | `accordion`                                                    | A generic expandable block with a heading and rich text is a `flexFragment` (`accordion`/`panel`)                                                                            |
-| Tab with a heading, copy and a link                         | `flexFragment`                                | `panel` (and `accordion`)                                      | Its `heading` is the tab label. It has no media or icon field: add a `media` content field (rung 3) for tabs that need a picture, don't switch to `callToAction`             |
-| Event, webinar                                              | `event`                                       | `card`, `generic`, `hero`, `editorial`, `page`, `accordion`, … | `eventStart`, `media`, `teaser`, `virtualEvent` are required                                                                                                                 |
-| Office, store                                               | `location`                                    | `card`, `generic`, `hero`, `editorial`, `page`                 |                                                                                                                                                                              |
-| Help / documentation article                                | `supportArticle`                              | `page`, `generic`, `accordion`, `panel`                        |                                                                                                                                                                              |
-| Hero banner: eyebrow, heading, copy, buttons, art           | `banner` (in a page's `hero` field)           | `hero`                                                         | `eyebrow` exists                                                                                                                                                             |
-| Promo strip with one button                                 | `callToAction`                                | `hero`, `editorial`, `generic`, …                              | This is what CTA is for                                                                                                                                                      |
-| Row or grid of the above                                    | `collection` (curated) or `dynamicCollection` | see [Layout System](../components/layouts.md)                  | `collection.layout` picks the arrangement and the item `layoutType`                                                                                                          |
-| Plain image, logo with no company behind it, decorative art | `mediaWrapper`                                | `generic`                                                      | Use an `organization` instead if it is a company's logo                                                                                                                      |
-| Nav items, footer columns, legal links                      | `navigationItem` / `link` on `globalSettings` | n/a                                                            | Footer columns hold up to 8 links each                                                                                                                                       |
+| What you see on the source page                             | Use                                           | Layouts that fit                                               | Notes                                                                                                                                                                                                                                   |
+| ----------------------------------------------------------- | --------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Customer story card: image, headline, "read more"           | `caseStudy`                                   | `card`, `generic`, `editorial`; `hero` for a featured one      | Its `metrics` field takes `factoid`s (the "25% / 7x" numbers). `customer` takes `organization`s                                                                                                                                         |
+| Article, blog post, report, ebook, press item, "resource"   | `blogPost`                                    | `card`, `generic`, `editorial`; `hero` for a featured one      | Report / Ebook / Article is a label, not a type; the source category is not a field (see below)                                                                                                                                         |
+| Customer or partner logo (wall, strip, card overlay)        | `organization`                                | `avatar`, `compact`, `generic`, `editorial`, `hero`            | `logo` is an **Asset** link; `import-assets` already creates the asset                                                                                                                                                                  |
+| Testimonial / pull quote with a name                        | `quote` (+ `person`, `organization`)          | `hero`, `editorial`, `generic`                                 | `attribution` is optional and takes `person` and/or `organization`. `quote.quote` is capped at 200 characters, so a long testimonial needs the cap raised (see Field limits)                                                            |
+| A person (speaker, author, exec)                            | `person`                                      | `card`, `avatar`, `compact`, `hero`, `page`, …                 | Only `internalName` and `slug` are required; `avatar` and `shortBio` are optional                                                                                                                                                       |
+| Big number + label ("4.6B deliveries")                      | `factoid`                                     | `generic`                                                      | Only `unit` (max 5 characters) and `label`. A stat that sits under a customer logo needs a `logo` field added (rung 3), linking `organization`                                                                                          |
+| FAQ / accordion row with a question and answer              | `faqItem`                                     | `accordion`                                                    | A generic expandable block with a heading and rich text is a `flexFragment` (`accordion`/`panel`)                                                                                                                                       |
+| Tab with a heading, copy and a link                         | `flexFragment`                                | `panel` (and `accordion`)                                      | Its `heading` is the tab label. It has no media or icon field in the seed: add `media` (and `icon` for tab icons) as content fields (rung 3) for tabs that need a picture, don't switch to `callToAction`                               |
+| Event, webinar                                              | `event`                                       | `card`, `generic`, `hero`, `editorial`, `page`, `accordion`, … | Only `slug` is required; `eventStart`, `media`, `teaser`, `virtualEvent` are optional                                                                                                                                                   |
+| Office, store                                               | `location`                                    | `card`, `generic`, `hero`, `editorial`, `page`                 |                                                                                                                                                                                                                                         |
+| Help / documentation article                                | `supportArticle`                              | `page`, `generic`, `accordion`, `panel`                        |                                                                                                                                                                                                                                         |
+| Hero banner: eyebrow, heading, copy, buttons, art           | `banner` (in a page's `hero` field)           | `hero`                                                         | Fields: `theme`, `heading`, `body`, `media`, `link`, `contentPosition`, `mediaPosition`, `size`. There is **no `eyebrow` field** (the type's description mentions one); add it as a content field (rung 3) if the source has an eyebrow |
+| Promo strip with one button                                 | `callToAction`                                | `hero`, `editorial`, `generic`, …                              | This is what CTA is for                                                                                                                                                                                                                 |
+| Row or grid of the above                                    | `collection` (curated) or `dynamicCollection` | see [Layout System](../components/layouts.md)                  | `collection.layout` picks the arrangement and the item `layoutType`                                                                                                                                                                     |
+| Plain image, logo with no company behind it, decorative art | `mediaWrapper`                                | `generic`                                                      | Use an `organization` instead if it is a company's logo                                                                                                                                                                                 |
+| Nav items, footer columns, legal links                      | `navigationItem` / `link` on `globalSettings` | n/a                                                            | `navigationItem.children` is capped at **5** and `globalSettings.primaryNavigation` at **5**: a footer column with more links, or a 6-item nav bar, needs the cap raised (see Field limits)                                             |
 
 When a source section blends two patterns (a testimonial that also has a company logo), model each part with its own type and link them (`quote` → `person` → `organization`) rather than flattening them into one entry.
 
 ## Required fields and stubs
 
-The right type will often require fields the page never shows (`caseStudy.challenge`, `organization.organizationSize`, `blogPost.publishDate`). Fill them with the least misleading value, mark the entry as a stub, and move on.
+**In the seed model almost nothing is required.** Only these fields are:
+
+| Type             | Required               |
+| ---------------- | ---------------------- |
+| `caseStudy`      | `title`, `slug`        |
+| `blogPost`       | `title`, `slug`        |
+| `supportArticle` | `title`, `slug`        |
+| `uniquePage`     | `title`, `slug`        |
+| `contentHub`     | `title`, `slug`        |
+| `location`       | `locationName`, `slug` |
+| `person`         | `internalName`, `slug` |
+| `event`          | `slug`                 |
+
+Everything else (`organization.logo`, `caseStudy.customer`, `callToAction.media`, `blogPost.publishDate`, `person.avatar`, …) is optional. So rebuilding a card for the right type usually means filling the title and slug from the source and leaving the rest empty: that is **not** a stub, it is just a sparse entry.
+
+An entry is a **stub** only when it contains a placeholder value that the source did not show (for example a required `slug` you had to derive, or a field a space has made required). Mark those so they can be found and completed later.
 
 **How to stub**
 
 - **Text you have:** copy the visible source text verbatim (card headline → `title`; card teaser → `teaser`).
-- **Text you don't have:** a short neutral line that says so, e.g. `Stub: not captured from the source page.` Do not invent claims, quotes, dates or numbers.
-- **Required enums:** the first allowed option. (`organization`: `organizationSize` `0-50`, `industries` `Industry A`, `headquarters` `North America`.)
-- **Required media with no obvious image:** reuse the closest `mediaWrapper` you have (a person's `avatar` can be the company logo wrapper).
-- **Dates:** the date of the run, not a guess at the original.
+- **Text you don't have, but a field requires:** a short neutral line that says so, e.g. `Stub: not captured from the source page.` Do not invent claims, quotes, dates or numbers.
+- **Optional fields the source doesn't show:** leave them empty. Do not fill them with placeholders.
+- **Required enums, dates, media (only if a space has made them required):** the first allowed option; the date of the run; the closest `mediaWrapper` you have.
 - **`slug`:** the last path segment of the source URL the card links to (`/case-studies/ruggable/` → `ruggable`). Then `buildUrlFromEntry` produces the same path as the source, even though that page isn't built yet.
 - **Mark it:** add the Contentful tag `xerox-stub` to every stub entry (create the tag once with `create_tag`), and suffix nothing else onto `internalName` beyond the usual `Xerox: <page> – <section>`.
-- **Record it:** under a `## Stubs` heading in `.xerox/<host>/<slug>/decisions.md`, one line per entry: type, entry ID, which required fields hold placeholders, and the route it links to (and whether that route renders yet).
+- **Record it:** under a `## Stubs` heading in `.xerox/<host>/<slug>/decisions.md`, one line per entry: type, entry ID, which fields hold placeholders, and the route it links to (and whether that route renders yet).
 
 **Incomplete destination pages are fine.** A `caseStudy` card links to `/case-studies/<slug>`, which 404s until someone fills in the story. That is expected: note it in the report and in `decisions.md`; do not build the destination page unless asked.
 
-**Check the live model, not just the repo types.** `types/contentful/` shows required fields as the repo last generated them; the space can differ. Run `get_content_type` before you create the first entry of a type so you stub what is actually required.
+**Check the live model, not just this doc.** Run `bun run .claude/skills/xerox-page/model-snapshot.ts --diff` before you create the first entry of a type: it shows what the connected space has changed since seeding, so you stub what is actually required there.
 
 ## Field limits
 
-Stub text and verbatim source copy both have to fit the field. These caps are from the seed model (`setup/content-setup.json`); the live space can differ. A publish that breaks one returns a 422 naming the field. Every `Symbol` field also caps at 255 characters, so long copy belongs in a `Text` or RichText field.
+Stub text and verbatim source copy both have to fit the field. These caps are from the seed model (`setup/content-setup.json`; each row was checked against it); the live space can differ (`model-snapshot.ts --diff`). A publish that breaks one returns a 422 naming the field. Every `Symbol` field also caps at 255 characters, so long copy belongs in a `Text` or RichText field.
 
 | Type                | Field                                                                                             | Cap        |
 | ------------------- | ------------------------------------------------------------------------------------------------- | ---------- |
@@ -107,7 +123,7 @@ How the 19 sections of the first xerox run map, and what should have been used. 
 | Section                                   | Built as (first run)                       | Should be                                                                                                                                 |
 | ----------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | Hero                                      | `banner`                                   | `banner` ✓                                                                                                                                |
-| Four proof points with logos              | `factoid` with a `logo`                    | `factoid` + `organization` for the logos (stub organizations)                                                                             |
+| Four proof points with logos              | `factoid` with a `logo`                    | `factoid` (+ a `logo` field added to it, rung 3) + `organization` for the logos (not stubs: name and logo are optional)                   |
 | Palmata strip                             | `callToAction`                             | `callToAction` ✓ (a promo)                                                                                                                |
 | Featured case study (logo, 2 stats)       | `callToAction` + new `metrics`, `logo`     | `caseStudy` (`hero`) with `customer`, `metrics` (`factoid`s)                                                                              |
 | Three case study cards                    | `callToAction` (`card`)                    | `caseStudy` (`card`) in a `collection`                                                                                                    |
@@ -117,38 +133,42 @@ How the 19 sections of the first xerox run map, and what should have been used. 
 | Platform tabs                             | `callToAction` with `eyebrow` as tab label | `flexFragment` (`panel`): `heading` = tab label, the panel's own heading as the first line of `body`, `media` field added for the picture |
 | Ecosystem strip                           | `callToAction`                             | `callToAction` ✓                                                                                                                          |
 | Persona tabs, services                    | `callToAction`                             | `flexFragment` (same note as platform tabs)                                                                                               |
-| Resources (Report / Article / Ebook)      | `callToAction` with `eyebrow`              | `blogPost` (stubs), with the category recorded in `decisions.md`                                                                          |
-| Logo wall                                 | `mediaWrapper`s                            | `organization`s (stubs)                                                                                                                   |
+| Resources (Report / Article / Ebook)      | `callToAction` with `eyebrow`              | `blogPost` (only title and slug are required), with the category recorded in `decisions.md` (or as a Contentful tag)                      |
+| Logo wall                                 | `mediaWrapper`s                            | `organization`s (name + logo; 11 logos exceed `collection.items` max 10, raise the cap)                                                   |
 | Closing "chat with sales / partner" cards | `callToAction`                             | `callToAction` ✓                                                                                                                          |
 
 ## Type reference
 
-Required fields below are from the repo's generated types (`*` = required). Verify against the live space (see above).
+Required fields below are from the seed model (`setup/content-setup.json`); the generated types in `types/contentful/` agree. A space may have changed them: `model-snapshot.ts --diff`.
 
-| Type             | Use for                                | Required fields (stub these)                                                                                      | Registered `layoutType`s                                                |
-| ---------------- | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| `caseStudy`      | A customer success story               | `customer`\*, `title`, `slug`, `media`, `challenge`, `outcome`, `editorializedStory`                              | generic, card, page, hero, editorial                                    |
-| `blogPost`       | Articles, posts, reports, ebooks       | `title`, `publishDate`, `slug`, `teaser`, `media`                                                                 | generic, card, page, hero, editorial                                    |
-| `organization`   | A company: customer, partner, employer | `name`, `logo` (Asset), `organizationSize`, `industries`, `headquarters`                                          | generic, compact, hero, editorial, avatar                               |
-| `quote`          | A quotation with optional attribution  | `quote`                                                                                                           | generic, hero, editorial                                                |
-| `person`         | A named individual                     | `slug`, `avatar`, `firstName`, `lastName`, `shortBio`                                                             | generic, card, compact, hero, editorial, page, avatar                   |
-| `factoid`        | A statistic with a label               | `unit` (≤5 chars in the seed), `label`                                                                            | generic                                                                 |
-| `faqItem`        | A question and answer                  | `question`, `answer`                                                                                              | generic, accordion                                                      |
-| `flexFragment`   | A heading + rich text block            | none beyond `internalName`                                                                                        | generic, accordion, panel                                               |
-| `callToAction`   | A promo with a button                  | `media`                                                                                                           | generic, card, hero, editorial, embedded-block (+ any added for a demo) |
-| `banner`         | Hero banner                            | `theme`, `contentPosition`, `mediaPosition`, `size`                                                               | generic (used by a page's `hero` field)                                 |
-| `event`          | An event                               | `slug`, `media`, `teaser`, `virtualEvent`, `eventStart`                                                           | generic, card, page, hero, editorial, accordion, panel                  |
-| `location`       | A place                                | `locationName`, `slug`                                                                                            | generic, card, page, hero, editorial                                    |
-| `supportArticle` | Help content                           | `title`, `slug`, `teaser`                                                                                         | generic, page, accordion, panel                                         |
-| `uniquePage`     | A one-off page                         | `title`, `slug`                                                                                                   | generic, page                                                           |
-| `collection`     | Curated group of the above             | `internalName`, `items`, `theme`, `layout` in the repo types (none in a live space seeded from the current model) | generic (arrangement via `layout`)                                      |
-| `mediaWrapper`   | An image with focal point, alt, accent | `image`, `focalPoint`, `textOverlay`, `altText`                                                                   | generic                                                                 |
+| Type             | Use for                                | Required fields                                                          | Registered `layoutType`s                                                |
+| ---------------- | -------------------------------------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| `caseStudy`      | A customer success story               | `title`, `slug`                                                          | generic, card, page, hero, editorial                                    |
+| `blogPost`       | Articles, posts, reports, ebooks       | `title`, `slug`                                                          | generic, card, page, hero, editorial                                    |
+| `organization`   | A company: customer, partner, employer | none (`logo` is an Asset link)                                           | generic, compact, hero, editorial, avatar                               |
+| `quote`          | A quotation with optional attribution  | none                                                                     | generic, hero, editorial                                                |
+| `person`         | A named individual                     | `internalName`, `slug`                                                   | generic, card, compact, hero, editorial, page, avatar                   |
+| `factoid`        | A statistic with a label               | none (`unit` is capped at 5 characters)                                  | generic                                                                 |
+| `faqItem`        | A question and answer                  | none                                                                     | generic, accordion                                                      |
+| `flexFragment`   | A heading + rich text block            | none                                                                     | generic, accordion, panel                                               |
+| `callToAction`   | A promo with a button                  | none                                                                     | generic, card, hero, editorial, embedded-block (+ any added for a demo) |
+| `banner`         | Hero banner                            | none (`theme`, `contentPosition`, `mediaPosition`, `size` have defaults) | generic (used by a page's `hero` field)                                 |
+| `event`          | An event                               | `slug`                                                                   | generic, card, page, hero, editorial, accordion, panel                  |
+| `location`       | A place                                | `locationName`, `slug`                                                   | generic, card, page, hero, editorial                                    |
+| `supportArticle` | Help content                           | `title`, `slug`                                                          | generic, page, accordion, panel                                         |
+| `uniquePage`     | A one-off page                         | `title`, `slug`                                                          | generic, page                                                           |
+| `collection`     | Curated group of the above             | none (`theme` and `layout` have defaults)                                | generic (arrangement via `layout`)                                      |
+| `mediaWrapper`   | An image with focal point, alt, accent | none                                                                     | generic                                                                 |
 
 The registry in `components/rendering/configs/` is the source of truth for layouts; `docs/components/card-patterns.md` shows what each rung of the card ladder looks like.
 
 ## If the right type has no layout that looks right
 
 Add a `layoutType` to that type (rung 2): a new component file and one line in its config. See [Adding Components](../components/adding-components.md) and [Card Patterns](../components/card-patterns.md). The type and its entries stay the same, so the content keeps working with every other part of the system.
+
+## Keeping this doc honest
+
+Model facts here come from the seed (`setup/content-setup.json`), never from a particular demo space. When a build adds fields, raises caps or adds dropdown values, those are **demo additions**: `model-snapshot.ts --diff` lists them. They belong in the demo's `decisions.md`, not in this doc. Improving this doc with general lessons (a better type mapping, a new layout pattern, a gotcha) is welcome, but only as an optional last step after the person who asked for the build has confirmed the result looks right (see step 9 of the `xerox-page` skill). `setup/content-setup.json` itself is only ever changed by the maintainer, through a migration (see [contributing upstream](../contributing-upstream.md)).
 
 ## Next Steps
 

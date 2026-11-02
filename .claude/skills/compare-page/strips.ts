@@ -22,7 +22,18 @@ import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { PNG } from "pngjs";
 
+// parseArgs rejects `--local-offset -700` (a value starting with "-"); fold such pairs into
+// `--local-offset=-700` so negative offsets work either way.
+const argv = process.argv.slice(2).reduce<string[]>((out, arg) => {
+  const prev = out[out.length - 1];
+  if (prev?.startsWith("--") && !prev.includes("=") && /^-\d/.test(arg))
+    out[out.length - 1] = `${prev}=${arg}`;
+  else out.push(arg);
+  return out;
+}, []);
+
 const { values: f, positionals } = parseArgs({
+  args: argv,
   allowPositionals: true,
   options: {
     viewport: { type: "string", default: "1440" },
