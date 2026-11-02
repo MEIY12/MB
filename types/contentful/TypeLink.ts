@@ -16,8 +16,8 @@ import type { TypeSupportArticleSkeleton } from "./TypeSupportArticle";
 import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
 
 export interface TypeLinkFields {
-  internalName: EntryFieldTypes.Symbol;
-  label: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
+  label?: EntryFieldTypes.Symbol;
   icon?: EntryFieldTypes.Object;
   internalTarget?: EntryFieldTypes.EntryLink<
     | TypeBlogPostSkeleton

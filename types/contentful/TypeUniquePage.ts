@@ -23,12 +23,12 @@ import type { TypeSeoSkeleton } from "./TypeSeo";
 import type { TypeSupportArticleSkeleton } from "./TypeSupportArticle";
 
 export interface TypeUniquePageFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   parent?: EntryFieldTypes.EntryLink<TypeContentHubSkeleton | TypeUniquePageSkeleton>;
   title: EntryFieldTypes.Symbol;
   slug: EntryFieldTypes.Symbol;
   teaser?: EntryFieldTypes.Text;
-  media: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  media?: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
   hero?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<
       | TypeBannerSkeleton
@@ -41,7 +41,7 @@ export interface TypeUniquePageFields {
       | TypeUniquePageSkeleton
     >
   >;
-  content: EntryFieldTypes.Array<
+  content?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<
       | TypeAlertSkeleton
       | TypeBlogPostSkeleton

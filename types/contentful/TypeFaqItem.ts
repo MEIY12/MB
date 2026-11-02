@@ -7,9 +7,9 @@ import type {
 } from "contentful";
 
 export interface TypeFaqItemFields {
-  internalName: EntryFieldTypes.Symbol;
-  question: EntryFieldTypes.Symbol;
-  answer: EntryFieldTypes.RichText;
+  internalName?: EntryFieldTypes.Symbol;
+  question?: EntryFieldTypes.Symbol;
+  answer?: EntryFieldTypes.RichText;
 }
 
 export type TypeFaqItemSkeleton = EntrySkeletonType<TypeFaqItemFields, "faqItem">;

@@ -7,13 +7,13 @@ import type {
 } from "contentful";
 
 export interface TypeMediaWrapperFields {
-  internalName: EntryFieldTypes.Symbol;
-  image: EntryFieldTypes.AssetLink;
-  focalPoint: EntryFieldTypes.Object;
-  textOverlay: EntryFieldTypes.Symbol<"Align center" | "Align left" | "Align right">;
+  internalName?: EntryFieldTypes.Symbol;
+  image?: EntryFieldTypes.AssetLink;
+  focalPoint?: EntryFieldTypes.Object;
+  textOverlay?: EntryFieldTypes.Symbol<"Align center" | "Align left" | "Align right">;
   accentColor?: EntryFieldTypes.Object;
   caption?: EntryFieldTypes.Symbol;
-  altText: EntryFieldTypes.Symbol;
+  altText?: EntryFieldTypes.Symbol;
 }
 
 export type TypeMediaWrapperSkeleton = EntrySkeletonType<TypeMediaWrapperFields, "mediaWrapper">;

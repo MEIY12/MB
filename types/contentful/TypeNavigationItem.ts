@@ -20,7 +20,7 @@ import type { TypeSupportArticleSkeleton } from "./TypeSupportArticle";
 import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
 
 export interface TypeNavigationItemFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   target?: EntryFieldTypes.EntryLink<
     | TypeBlogPostSkeleton
     | TypeCaseStudySkeleton
@@ -33,7 +33,7 @@ export interface TypeNavigationItemFields {
     | TypeUniquePageSkeleton
   >;
   icon?: EntryFieldTypes.Object;
-  label: EntryFieldTypes.Symbol;
+  label?: EntryFieldTypes.Symbol;
   tag?: EntryFieldTypes.Symbol<"Featured" | "New">;
   description?: EntryFieldTypes.Text;
   children?: EntryFieldTypes.Array<

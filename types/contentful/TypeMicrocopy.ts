@@ -7,9 +7,9 @@ import type {
 } from "contentful";
 
 export interface TypeMicrocopyFields {
-  internalName: EntryFieldTypes.Symbol;
-  key: EntryFieldTypes.Symbol;
-  value: EntryFieldTypes.Text;
+  internalName?: EntryFieldTypes.Symbol;
+  key?: EntryFieldTypes.Symbol;
+  value?: EntryFieldTypes.Text;
   description?: EntryFieldTypes.Text;
 }
 

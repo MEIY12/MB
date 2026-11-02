@@ -10,8 +10,8 @@ import type { TypeOrganizationSkeleton } from "./TypeOrganization";
 import type { TypePersonSkeleton } from "./TypePerson";
 
 export interface TypeQuoteFields {
-  internalName: EntryFieldTypes.Symbol;
-  quote: EntryFieldTypes.Text;
+  internalName?: EntryFieldTypes.Symbol;
+  quote?: EntryFieldTypes.Text;
   attribution?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<TypeOrganizationSkeleton | TypePersonSkeleton>
   >;

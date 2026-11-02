@@ -7,17 +7,17 @@ import type {
 } from "contentful";
 
 export interface TypeSeoFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   siteSearchTerms?: EntryFieldTypes.Array<EntryFieldTypes.Symbol>;
-  sitemap: EntryFieldTypes.Boolean;
+  sitemap?: EntryFieldTypes.Boolean;
   ogTitle?: EntryFieldTypes.Symbol;
   ogDescription?: EntryFieldTypes.Text;
   ogImage?: EntryFieldTypes.AssetLink;
   ogImageAltText?: EntryFieldTypes.Symbol;
-  ogType: EntryFieldTypes.Text<"Article" | "Music" | "Product" | "Profile" | "Video" | "Website">;
-  robotsNoIndex: EntryFieldTypes.Boolean;
-  robotsNoFollow: EntryFieldTypes.Boolean;
-  robotsNoArchive: EntryFieldTypes.Boolean;
+  ogType?: EntryFieldTypes.Text<"Article" | "Music" | "Product" | "Profile" | "Video" | "Website">;
+  robotsNoIndex?: EntryFieldTypes.Boolean;
+  robotsNoFollow?: EntryFieldTypes.Boolean;
+  robotsNoArchive?: EntryFieldTypes.Boolean;
   robotsUnavailableAfter?: EntryFieldTypes.Date;
 }
 

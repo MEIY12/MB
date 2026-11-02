@@ -19,8 +19,8 @@ import type { TypeSupportArticleSkeleton } from "./TypeSupportArticle";
 import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
 
 export interface TypeBannerFields {
-  internalName: EntryFieldTypes.Symbol;
-  theme: EntryFieldTypes.Symbol<"Default" | "Emphasized" | "Inherit" | "Subtle">;
+  internalName?: EntryFieldTypes.Symbol;
+  theme?: EntryFieldTypes.Symbol<"Default" | "Emphasized" | "Inherit" | "Subtle">;
   heading?: EntryFieldTypes.Symbol;
   body?: EntryFieldTypes.RichText;
   media?: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
@@ -37,7 +37,7 @@ export interface TypeBannerFields {
       | TypeUniquePageSkeleton
     >
   >;
-  contentPosition: EntryFieldTypes.Symbol<
+  contentPosition?: EntryFieldTypes.Symbol<
     | "bottom-center"
     | "bottom-left"
     | "bottom-right"
@@ -48,8 +48,8 @@ export interface TypeBannerFields {
     | "top-left"
     | "top-right"
   >;
-  mediaPosition: EntryFieldTypes.Symbol<"Background" | "Left Half" | "Right Half">;
-  size: EntryFieldTypes.Symbol<"Full Height" | "Large" | "Medium" | "Small">;
+  mediaPosition?: EntryFieldTypes.Symbol<"Background" | "Left Half" | "Right Half">;
+  size?: EntryFieldTypes.Symbol<"Full Height" | "Large" | "Medium" | "Small">;
   nt_experiences?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeNt_experienceSkeleton>>;
 }
 

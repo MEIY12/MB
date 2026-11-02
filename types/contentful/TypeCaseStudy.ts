@@ -16,16 +16,16 @@ import type { TypeSeoSkeleton } from "./TypeSeo";
 import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
 
 export interface TypeCaseStudyFields {
-  internalName: EntryFieldTypes.Symbol;
-  customer: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeOrganizationSkeleton>>;
+  internalName?: EntryFieldTypes.Symbol;
+  customer?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeOrganizationSkeleton>>;
   title: EntryFieldTypes.Symbol;
   slug: EntryFieldTypes.Symbol;
-  media: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
-  challenge: EntryFieldTypes.Text;
-  outcome: EntryFieldTypes.Text;
+  media?: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  challenge?: EntryFieldTypes.Text;
+  outcome?: EntryFieldTypes.Text;
   metrics?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeFactoidSkeleton>>;
   customerQuote?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeQuoteSkeleton>>;
-  editorializedStory: EntryFieldTypes.RichText;
+  editorializedStory?: EntryFieldTypes.RichText;
   relatedContent?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<
       TypeBlogPostSkeleton | TypeCaseStudySkeleton | TypeEventSkeleton | TypeUniquePageSkeleton

@@ -9,7 +9,7 @@ import type {
 import type { TypeLinkSkeleton } from "./TypeLink";
 
 export interface TypeFlexFragmentFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   heading?: EntryFieldTypes.Symbol;
   body?: EntryFieldTypes.RichText;
   link?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeLinkSkeleton>>;

@@ -11,17 +11,17 @@ import type { TypeLinkSkeleton } from "./TypeLink";
 import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
 
 export interface TypeDynamicCollectionFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   heading?: EntryFieldTypes.Symbol;
   introduction?: EntryFieldTypes.RichText;
   viewMoreLink?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<TypeContentHubSkeleton | TypeLinkSkeleton | TypeUniquePageSkeleton>
   >;
-  collectionType: EntryFieldTypes.Symbol<
+  collectionType?: EntryFieldTypes.Symbol<
     "📄 Blog Post" | "📄 Case Study" | "📄 Support Article" | "🗓️ Event"
   >;
-  displayOrder: EntryFieldTypes.Symbol<"Newest first" | "Oldest first">;
-  theme: EntryFieldTypes.Symbol<"Default" | "Emphasized" | "Subtle">;
+  displayOrder?: EntryFieldTypes.Symbol<"Newest first" | "Oldest first">;
+  theme?: EntryFieldTypes.Symbol<"Default" | "Emphasized" | "Subtle">;
 }
 
 export type TypeDynamicCollectionSkeleton = EntrySkeletonType<

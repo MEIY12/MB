@@ -17,13 +17,13 @@ import type { TypeSeoSkeleton } from "./TypeSeo";
 import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
 
 export interface TypeContentHubFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   seoMetadata?: EntryFieldTypes.EntryLink<TypeSeoSkeleton>;
   parent?: EntryFieldTypes.EntryLink<TypeUniquePageSkeleton>;
   title: EntryFieldTypes.Symbol;
   slug: EntryFieldTypes.Symbol;
   teaser?: EntryFieldTypes.Text;
-  media: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  media?: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
   hero?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<
       | TypeBannerSkeleton
@@ -35,7 +35,7 @@ export interface TypeContentHubFields {
       | TypeUniquePageSkeleton
     >
   >;
-  content: EntryFieldTypes.Symbol<
+  content?: EntryFieldTypes.Symbol<
     | "👤 Person"
     | "📄 Blog Post"
     | "📄 Case Study"

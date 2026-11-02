@@ -13,12 +13,12 @@ import type { TypeSeoSkeleton } from "./TypeSeo";
 export interface TypePersonFields {
   internalName: EntryFieldTypes.Symbol;
   slug: EntryFieldTypes.Symbol;
-  avatar: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
-  firstName: EntryFieldTypes.Symbol;
-  lastName: EntryFieldTypes.Symbol;
+  avatar?: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  firstName?: EntryFieldTypes.Symbol;
+  lastName?: EntryFieldTypes.Symbol;
   role?: EntryFieldTypes.Symbol;
   company?: EntryFieldTypes.EntryLink<TypeOrganizationSkeleton>;
-  shortBio: EntryFieldTypes.Text;
+  shortBio?: EntryFieldTypes.Text;
   bio?: EntryFieldTypes.RichText;
   personalWebsite?: EntryFieldTypes.Symbol;
   linkedIn?: EntryFieldTypes.Symbol;

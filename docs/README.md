@@ -19,13 +19,14 @@ Start a new demo by extending these patterns rather than replacing them — see 
 
 Learn how Contentful is connected, how data is fetched, and how caching works in this project.
 
-| Document                                           | Description                                                            |
-| -------------------------------------------------- | ---------------------------------------------------------------------- |
-| [Overview](./contentful/overview.md)               | Client setup, env vars, and data flow                                  |
-| [Caching](./contentful/caching.md)                 | Always-fresh default, dedup within a page load, and production options |
-| [Content Types](./contentful/content-types.md)     | Understanding generated TypeScript types                               |
-| [Queries](./contentful/queries.md)                 | Fetching data from Contentful                                          |
-| [Content Preview](./contentful/content-preview.md) | Configuring Contentful preview URLs and draft mode                     |
+| Document                                                          | Description                                                              |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| [Overview](./contentful/overview.md)                              | Client setup, env vars, and data flow                                    |
+| [Caching](./contentful/caching.md)                                | Always-fresh default, dedup within a page load, and production options   |
+| [Content Types](./contentful/content-types.md)                    | Understanding generated TypeScript types                                 |
+| [Choosing a Content Type](./contentful/choosing-content-types.md) | Which type models what, required-field stubs, `callToAction` vs the rest |
+| [Queries](./contentful/queries.md)                                | Fetching data from Contentful                                            |
+| [Content Preview](./contentful/content-preview.md)                | Configuring Contentful preview URLs and draft mode                       |
 
 ### Component Architecture
 

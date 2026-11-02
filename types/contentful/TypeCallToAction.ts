@@ -19,9 +19,9 @@ import type { TypeSupportArticleSkeleton } from "./TypeSupportArticle";
 import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
 
 export interface TypeCallToActionFields {
-  internalName: EntryFieldTypes.Symbol;
-  theme: EntryFieldTypes.Symbol<"Default" | "Emphasized" | "Inherit" | "Subtle">;
-  media: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  internalName?: EntryFieldTypes.Symbol;
+  theme?: EntryFieldTypes.Symbol<"Default" | "Emphasized" | "Inherit" | "Subtle">;
+  media?: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
   heading?: EntryFieldTypes.Symbol;
   body?: EntryFieldTypes.RichText;
   link?: EntryFieldTypes.Array<

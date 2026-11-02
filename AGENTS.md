@@ -71,6 +71,10 @@ import { ContentSlugPage, getContentBySlug, isContentfulEntry } from "@/lib/cont
 | Per-content-type skeletons (`TypeBlogPostSkeleton`, etc.) | `types/contentful/` (generated — run `bun run generate:types`)              |
 | Rendering helpers (`TypedEntry`, `WithClassName`)         | `components/rendering/types.ts` (re-exports from `lib/contentful/types.ts`) |
 
+### Choose the existing content type
+
+Model each thing with the content type that is built for it — `caseStudy` for customer stories, `blogPost` for articles/reports, `organization` for company logos, `quote` for testimonials, `factoid` for stats — even if some required fields end up as placeholders. `callToAction` is for promos with a button, not a catch-all, and don't add fields to it to imitate another type. Mapping table, required fields, and the stub convention: [`docs/contentful/choosing-content-types.md`](./docs/contentful/choosing-content-types.md).
+
 ### Slug route pattern
 
 Use `ContentSlugPage` — do not duplicate fetch + disclaimers + `ComponentResolver` in each route:

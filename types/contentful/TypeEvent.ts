@@ -11,16 +11,16 @@ import type { TypeMediaWrapperSkeleton } from "./TypeMediaWrapper";
 import type { TypeSeoSkeleton } from "./TypeSeo";
 
 export interface TypeEventFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   title?: EntryFieldTypes.Symbol;
   slug: EntryFieldTypes.Symbol;
-  media: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
-  teaser: EntryFieldTypes.Text;
+  media?: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  teaser?: EntryFieldTypes.Text;
   eventLocation?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeLocationSkeleton>>;
-  virtualEvent: EntryFieldTypes.Boolean;
+  virtualEvent?: EntryFieldTypes.Boolean;
   indexing?: EntryFieldTypes.Symbol<"Default" | "Hidden" | "Priority">;
   rsvpLink?: EntryFieldTypes.Symbol;
-  eventStart: EntryFieldTypes.Date;
+  eventStart?: EntryFieldTypes.Date;
   duration?: EntryFieldTypes.Integer;
   eventDescription?: EntryFieldTypes.RichText;
   seoMetadata?: EntryFieldTypes.EntryLink<TypeSeoSkeleton>;

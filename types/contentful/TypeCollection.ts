@@ -24,13 +24,13 @@ import type { TypeSupportArticleSkeleton } from "./TypeSupportArticle";
 import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
 
 export interface TypeCollectionFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   heading?: EntryFieldTypes.Symbol;
   introduction?: EntryFieldTypes.RichText;
   viewMoreLink?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<TypeContentHubSkeleton | TypeLinkSkeleton | TypeUniquePageSkeleton>
   >;
-  items: EntryFieldTypes.Array<
+  items?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<
       | TypeBlogPostSkeleton
       | TypeCallToActionSkeleton
@@ -48,8 +48,8 @@ export interface TypeCollectionFields {
       | TypeUniquePageSkeleton
     >
   >;
-  theme: EntryFieldTypes.Symbol<"Default" | "Emphasized" | "Subtle">;
-  layout: EntryFieldTypes.Symbol<
+  theme?: EntryFieldTypes.Symbol<"Default" | "Emphasized" | "Subtle">;
+  layout?: EntryFieldTypes.Symbol<
     | "Accordion"
     | "Alternating Stack"
     | "Analogous"

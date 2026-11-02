@@ -11,7 +11,7 @@ import type { TypeMediaWrapperSkeleton } from "./TypeMediaWrapper";
 import type { TypeSeoSkeleton } from "./TypeSeo";
 
 export interface TypeLocationFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   locationName: EntryFieldTypes.Symbol;
   slug: EntryFieldTypes.Symbol;
   media?: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;

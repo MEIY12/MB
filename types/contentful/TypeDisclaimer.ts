@@ -7,11 +7,11 @@ import type {
 } from "contentful";
 
 export interface TypeDisclaimerFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   title?: EntryFieldTypes.Symbol;
   start?: EntryFieldTypes.Date;
   end?: EntryFieldTypes.Date;
-  message: EntryFieldTypes.RichText;
+  message?: EntryFieldTypes.RichText;
 }
 
 export type TypeDisclaimerSkeleton = EntrySkeletonType<TypeDisclaimerFields, "disclaimer">;

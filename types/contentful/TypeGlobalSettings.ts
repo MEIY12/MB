@@ -14,10 +14,10 @@ import type { TypeSeoSkeleton } from "./TypeSeo";
 import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
 
 export interface TypeGlobalSettingsFields {
-  internalName: EntryFieldTypes.Symbol;
-  siteName: EntryFieldTypes.Symbol;
-  domain: EntryFieldTypes.Symbol;
-  logo: EntryFieldTypes.AssetLink;
+  internalName?: EntryFieldTypes.Symbol;
+  siteName?: EntryFieldTypes.Symbol;
+  domain?: EntryFieldTypes.Symbol;
+  logo?: EntryFieldTypes.AssetLink;
   announcement?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeAlertSkeleton>>;
   primaryNavigation?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<
@@ -28,9 +28,6 @@ export interface TypeGlobalSettingsFields {
     EntryFieldTypes.EntryLink<
       TypeLinkSkeleton | TypeNavigationItemSkeleton | TypeUniquePageSkeleton
     >
-  >;
-  mobileNavigation?: EntryFieldTypes.Array<
-    EntryFieldTypes.EntryLink<TypeLinkSkeleton | TypeNavigationItemSkeleton>
   >;
   footerNavigation?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<
@@ -45,8 +42,11 @@ export interface TypeGlobalSettingsFields {
       | TypeUniquePageSkeleton
     >
   >;
+  mobileNavigation?: EntryFieldTypes.Array<
+    EntryFieldTypes.EntryLink<TypeLinkSkeleton | TypeNavigationItemSkeleton>
+  >;
   systemPages?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeUniquePageSkeleton>>;
-  defaultSeoMetadata: EntryFieldTypes.EntryLink<TypeSeoSkeleton>;
+  defaultSeoMetadata?: EntryFieldTypes.EntryLink<TypeSeoSkeleton>;
   copyright?: EntryFieldTypes.Symbol;
 }
 

@@ -7,9 +7,9 @@ import type {
 } from "contentful";
 
 export interface TypeFactoidFields {
-  internalName: EntryFieldTypes.Symbol;
-  unit: EntryFieldTypes.Symbol;
-  label: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
+  unit?: EntryFieldTypes.Symbol;
+  label?: EntryFieldTypes.Symbol;
 }
 
 export type TypeFactoidSkeleton = EntrySkeletonType<TypeFactoidFields, "factoid">;

@@ -10,10 +10,10 @@ import type { TypeFaqItemSkeleton } from "./TypeFaqItem";
 import type { TypeSeoSkeleton } from "./TypeSeo";
 
 export interface TypeSupportArticleFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   title: EntryFieldTypes.Symbol;
   slug: EntryFieldTypes.Symbol;
-  teaser: EntryFieldTypes.Text;
+  teaser?: EntryFieldTypes.Text;
   body?: EntryFieldTypes.RichText;
   frequentlyAskedQuestions?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypeFaqItemSkeleton>>;
   seoMetadata?: EntryFieldTypes.EntryLink<TypeSeoSkeleton>;

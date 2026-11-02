@@ -50,7 +50,7 @@
       },
       "displayField": "internalName",
       "name": "🧩  Microcopy",
-      "description": "Configuration supporting key value pairs enabling reusable ux strings.",
+      "description": "Key/value UI strings such as button labels and empty states, so site text stays editable. Not for: page content.",
       "fields": [
         {
           "id": "internalName",
@@ -159,7 +159,7 @@
       },
       "displayField": "internalName",
       "name": "⚙️ Global Settings",
-      "description": "Configuration supporting global settings such as alert banners, navigation elements, and design tokens.",
+      "description": "Site-wide settings, one per site: name, domain, logo, announcement, navigation, footer, default SEO. The site finds it by siteName.",
       "fields": [
         {
           "id": "internalName",
@@ -488,7 +488,7 @@
       },
       "displayField": "internalName",
       "name": "🧭 Navigation Item",
-      "description": "Configuration supporting navigation structures and menus.",
+      "description": "A menu or footer item with a label, optional target, and child links. Use for: footer columns and menus with children. Not for: one plain link (link).",
       "fields": [
         {
           "id": "internalName",
@@ -701,7 +701,7 @@
       },
       "displayField": "internalName",
       "name": "📄 Content Hub",
-      "description": "Collection dynamically gathering items around a specific topic or theme with the ability to have sorting and filtering options.",
+      "description": "A listing page that gathers entries of one type, with sorting and filtering. Use for: index pages such as a blog. Not for: hand-picked groups (collection).",
       "fields": [
         {
           "id": "internalName",
@@ -930,7 +930,7 @@
       },
       "displayField": "internalName",
       "name": "🧩  Disclaimer",
-      "description": "Fragment supporting display of terms and conditions or promotion periods.",
+      "description": "Terms, legal text, or a promotion period shown as fine print inside rich text. Not for: visible announcements (alert).",
       "fields": [
         {
           "id": "internalName",
@@ -1067,7 +1067,7 @@
       },
       "displayField": "internalName",
       "name": "📈 SEO",
-      "description": "Configuration supporting search engine optimization.",
+      "description": "Search and social metadata (Open Graph, robots) that a page or settings entry links to.",
       "fields": [
         {
           "id": "internalName",
@@ -1311,7 +1311,7 @@
       },
       "displayField": "internalName",
       "name": "👤 Organization",
-      "description": "Fragment supporting core content for companies and business.",
+      "description": "A company: customer, partner, or employer. Use for: customer and partner logos, and company names on quotes and people. Not for: decorative images.",
       "fields": [
         {
           "id": "internalName",
@@ -1481,7 +1481,7 @@
       },
       "displayField": "internalName",
       "name": "📄 Blog Post",
-      "description": "Entity supporting core content for blog posts.",
+      "description": "An article read on its own page. Use for: blog posts, articles, reports, ebooks, press items. Not for: help content (supportArticle) or customer stories (caseStudy).",
       "fields": [
         {
           "id": "internalName",
@@ -1759,7 +1759,7 @@
       },
       "displayField": "internalName",
       "name": "📍 Location",
-      "description": "Entity supporting core content for locations.",
+      "description": "A physical place: store, office, venue. Use for: location pages and cards.",
       "fields": [
         {
           "id": "internalName",
@@ -1966,7 +1966,7 @@
       },
       "displayField": "internalName",
       "name": "👤 Person",
-      "description": "Entity supporting core content for people often used for authors and attributions.",
+      "description": "A named individual. Use for: authors, speakers, people quoted. Not for: their company (organization).",
       "fields": [
         {
           "id": "internalName",
@@ -2328,7 +2328,7 @@
       },
       "displayField": "internalName",
       "name": "🗓️ Event",
-      "description": "Entity supporting core content for events.",
+      "description": "An event or webinar with its own page, in person or virtual. Use for: events and webinars.",
       "fields": [
         {
           "id": "internalName",
@@ -2630,7 +2630,7 @@
       },
       "displayField": "internalName",
       "name": "📄 Case Study",
-      "description": "Entity supporting core content for case studies.",
+      "description": "A customer success story with its own page. Use for: story cards and featured stories (customer, headline, metrics, quote). Not for: generic promos (callToAction).",
       "fields": [
         {
           "id": "internalName",
@@ -2962,7 +2962,7 @@
       },
       "displayField": "internalName",
       "name": "🧩 Quote",
-      "description": "Fragment supporting quotes enhancing value propositions often associated with case studies and blog posts.",
+      "description": "A quotation, optionally attributed to a person and/or organization. Use for: testimonials and pull quotes. Not for: body copy.",
       "fields": [
         {
           "id": "internalName",
@@ -3074,7 +3074,7 @@
       },
       "displayField": "internalName",
       "name": "📄 Support Article",
-      "description": "Entity supporting core content for support articles.",
+      "description": "A help or documentation article with its own page and optional FAQs. Use for: help content. Not for: marketing articles (blogPost).",
       "fields": [
         {
           "id": "internalName",
@@ -3285,7 +3285,7 @@
       },
       "displayField": "internalName",
       "name": "🗄️ Dynamic Collection",
-      "description": "Collection gathering items for dynamically based on specific parameters like recency or alphabetically.",
+      "description": "An auto-filled group of one content type, by recency or alphabetically. Use for: \"latest posts\" sections. Not for: hand-picked groups (collection).",
       "fields": [
         {
           "id": "internalName",
@@ -3494,7 +3494,7 @@
       },
       "displayField": "internalName",
       "name": "🧩  Factoid",
-      "description": "Fragment supporting quick facts or metrics often associated with services, offerings, or case studies.",
+      "description": "One statistic: a short value plus a label, optionally paired with a customer logo. Use for: stats, proof points, case study metrics. Not for: sentences (flexFragment).",
       "fields": [
         {
           "id": "internalName",
@@ -3589,7 +3589,7 @@
       },
       "displayField": "internalName",
       "name": "🔗 Link",
-      "description": "Fragment supporting reusable internal and external links.",
+      "description": "A reusable internal or external link with a label. Use for: nav items, buttons, \"view more\" links.",
       "fields": [
         {
           "id": "internalName",
@@ -3714,7 +3714,7 @@
       },
       "displayField": "internalName",
       "name": "🧩  Flex Fragment",
-      "description": "Fragment supporting generic use of textual content across the system.",
+      "description": "A small block of heading, rich text, and links. Use for: tab panels and accordion rows with free-form copy. Not for: anything that has its own type (articles, stories, quotes).",
       "fields": [
         {
           "id": "internalName",
@@ -3897,7 +3897,7 @@
       },
       "displayField": "internalName",
       "name": "🧩  Call to Action",
-      "description": "Fragment supporting editorial messages with rich media often used for hero banner placement or to direct users into other areas of the system.",
+      "description": "A promo with a button that sends visitors somewhere. Use for: promo strips and \"talk to us\" blocks. Not for: customer stories (caseStudy), articles (blogPost), logos (organization), quotes (quote), or stats (factoid).",
       "fields": [
         {
           "id": "internalName",
@@ -4118,7 +4118,7 @@
       },
       "displayField": "internalName",
       "name": "🧩  Alert",
-      "description": "Fragment supporting system alerts and messages.",
+      "description": "A system message or site-wide announcement bar. Use for: notices and alerts. Not for: marketing promos (callToAction).",
       "fields": [
         {
           "id": "internalName",
@@ -4286,7 +4286,7 @@
       },
       "displayField": "internalName",
       "name": "🧩  FAQ Item",
-      "description": "Fragment supporting frequently asked questions often associated with support articles.",
+      "description": "One question with a rich text answer. Use for: FAQ and accordion rows. Not for: free-form expandable content (flexFragment).",
       "fields": [
         {
           "id": "internalName",
@@ -4556,7 +4556,7 @@
       },
       "displayField": "internalName",
       "name": "🗄️ Collection",
-      "description": "Collection gathering items for display as grids, carousels, stacks, accordions, or tabs.",
+      "description": "A hand-picked, ordered group of entries shown as a grid, carousel, stack, accordion, tabs, or another layout. Use for: any row or section of cards. Not for: auto-filled lists (dynamicCollection).",
       "fields": [
         {
           "id": "internalName",
@@ -4823,7 +4823,7 @@
       },
       "displayField": "internalName",
       "name": "📄 Unique Page",
-      "description": "Entity gathering items around a specific topic or message often used for \"snowflake\" pages that need a high degree of editorial flexibility like a Home page.",
+      "description": "A one-off page built from a hero and sections, like Home or a landing page. Use for: pages that don't fit another type.",
       "fields": [
         {
           "id": "internalName",
@@ -5215,7 +5215,7 @@
       },
       "displayField": "internalName",
       "name": "🖼️ Banner",
-      "description": "Full-width hero banner with heading, body, media, and buttons. Positioned content over or beside media. Reference from any hero field.",
+      "description": "The hero for a page's hero field: eyebrow, heading, body, buttons, and media beside or behind. Use for: the top-of-page hero. Not for: promos mid-page (callToAction).",
       "fields": [
         {
           "id": "internalName",
@@ -5506,7 +5506,7 @@
       },
       "displayField": "internalName",
       "name": "🖼️ Media Wrapper",
-      "description": "Fragment supporting rich media with focal point and metadata.",
+      "description": "An image with focal point, alt text, and an accent color. Use for: any image shown on the site. Not for: a company's logo (use organization).",
       "fields": [
         {
           "id": "internalName",

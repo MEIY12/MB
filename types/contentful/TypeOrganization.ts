@@ -7,15 +7,17 @@ import type {
 } from "contentful";
 
 export interface TypeOrganizationFields {
-  internalName: EntryFieldTypes.Symbol;
-  name: EntryFieldTypes.Symbol;
-  logo: EntryFieldTypes.AssetLink;
+  internalName?: EntryFieldTypes.Symbol;
+  name?: EntryFieldTypes.Symbol;
+  logo?: EntryFieldTypes.AssetLink;
   brandColor?: EntryFieldTypes.Object;
-  organizationSize: EntryFieldTypes.Symbol<"0-50" | "1000+" | "201-500" | "501-1000" | "51-200">;
-  industries: EntryFieldTypes.Array<
+  organizationSize?: EntryFieldTypes.Symbol<"0-50" | "1000+" | "201-500" | "501-1000" | "51-200">;
+  industries?: EntryFieldTypes.Array<
     EntryFieldTypes.Symbol<"Industry A" | "Industry B" | "Industry C">
   >;
-  headquarters: EntryFieldTypes.Symbol<"Asia Pacific" | "EMEA" | "Latin America" | "North America">;
+  headquarters?: EntryFieldTypes.Symbol<
+    "Asia Pacific" | "EMEA" | "Latin America" | "North America"
+  >;
 }
 
 export type TypeOrganizationSkeleton = EntrySkeletonType<TypeOrganizationFields, "organization">;

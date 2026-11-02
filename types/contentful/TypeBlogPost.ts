@@ -13,13 +13,13 @@ import type { TypeSeoSkeleton } from "./TypeSeo";
 import type { TypeUniquePageSkeleton } from "./TypeUniquePage";
 
 export interface TypeBlogPostFields {
-  internalName: EntryFieldTypes.Symbol;
+  internalName?: EntryFieldTypes.Symbol;
   title: EntryFieldTypes.Symbol;
-  publishDate: EntryFieldTypes.Date;
+  publishDate?: EntryFieldTypes.Date;
   author?: EntryFieldTypes.Array<EntryFieldTypes.EntryLink<TypePersonSkeleton>>;
   slug: EntryFieldTypes.Symbol;
-  teaser: EntryFieldTypes.Text;
-  media: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
+  teaser?: EntryFieldTypes.Text;
+  media?: EntryFieldTypes.EntryLink<TypeMediaWrapperSkeleton>;
   body?: EntryFieldTypes.RichText;
   relatedContent?: EntryFieldTypes.Array<
     EntryFieldTypes.EntryLink<TypeBlogPostSkeleton | TypeCaseStudySkeleton | TypeUniquePageSkeleton>
