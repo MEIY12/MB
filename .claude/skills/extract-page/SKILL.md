@@ -12,6 +12,7 @@ Deterministic first step of `xerox-page`. Opens the URL at 1440px, scrolls to tr
 - `images[]` — each tagged `content`, `logo` or `skipped` (with `reason`: tracking pixel, tiny svg icon, icon-sized, tracking host, hidden chrome/mega-menu, …). Only `content` and `logo` get imported. SVG logos are kept (only SVGs under 16px are skipped); hidden images outside the header/footer are kept because they are usually inactive tab/accordion slides. Entries with `source: "raster"` are screenshots of Lottie/canvas/inline-SVG art (`rasters/*.png`, `file:` src). `natural` is the intrinsic size (SVGs are authored at display size; rasters are usually 2x the `rect`). `fromPanel` marks images that only appeared after clicking a tab/row (lazy tab screenshots, per-row illustrations). The **array index** is what `x.mwAt(n)` / `x.assetAt(n)` use and is only stable for one extract: re-extract into a new `outDir`, not over a folder that scripts already index into.
 - `theme` — computed body/h1/h2/link/button styles, most-used background and text colors, font families, loaded font faces.
 - `sections[]` — top-level blocks of `<main>` with headings, text, links, image count, background, and `surfaces[]` (colored cards/panels/bands inside the section: exact `rgb()` color, radius, rect; use these instead of sampling screenshots).
+- `sections[].media[]` — `<video>`, `<audio>` and `<iframe>` elements (kind, src, poster, rect). A section with a video is a **video**, not an image: tell `xerox-page` so it can raise the content-type question before planning.
 - `interactive[]` — every `[role=tab]` and `button[aria-expanded]` in `<main>` is clicked and its panel text recorded (`kind`, `label`, `y`, `panelText`, `panelImages`), so copy and pictures hidden behind tabs/accordions can be reproduced verbatim. Panel images are also merged into `images[]` (with `fromPanel`) so import-assets uploads them.
 - `chrome` — header/nav and footer links.
 - `meta` — title, description, og tags, lang, page height.
@@ -38,3 +39,9 @@ bun run .claude/skills/extract-page/extract-page.ts <url> [outDir]
 ```
 
 Read the printed skipped-image count; review `images[]` skips if something important is missing.
+
+## Known gaps (check before trusting the JSON)
+
+- Section `text` is capped at 8000 characters and panel text at 4000. If a section looks cut off, scrape the full `innerText` of that section with a one-off Playwright script instead of guessing.
+- Carousels often embed logos and avatars as `data:image/...;base64` or inline SVG, which the image classifier skips. If a logo wall or testimonial carousel is on the page, pull those images from the DOM yourself (decode the data URI, or screenshot the element), find each one by the **person or company name next to it** (never by DOM order), and open every saved file before you import it. In one run seven logos were saved under the wrong names because they were matched by position.
+- Source pages can change height between loads (one site measured 12,288, 12,654 and 13,019px on different loads). Pick one capture as the baseline and measure against it.

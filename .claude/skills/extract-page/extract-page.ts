@@ -237,10 +237,18 @@ const data = await page.evaluate(() => {
     headings: [...el.querySelectorAll("h1,h2,h3,h4")]
       .map((h) => h.textContent?.trim())
       .filter(Boolean),
-    text: (el as HTMLElement).innerText?.trim().slice(0, 1200) ?? "",
+    text: (el as HTMLElement).innerText?.trim().slice(0, 8000) ?? "",
     imageCount: el.querySelectorAll("img").length,
+    // Video / audio / third-party embeds. These are NOT images: if a section has one, the plan
+    // must name what it is ("video") and ask about a type for it (xerox-page, hard stop 1).
+    media: [...el.querySelectorAll("video, audio, iframe")].map((m) => ({
+      kind: m.tagName.toLowerCase(),
+      src: (m as HTMLMediaElement).currentSrc || m.getAttribute("src") || "",
+      poster: m.getAttribute("poster") ?? "",
+      ...rectOf(m),
+    })),
     links: [...el.querySelectorAll("a")]
-      .slice(0, 12)
+      .slice(0, 40)
       .map((a) => ({ text: a.textContent?.trim() ?? "", href: abs(a.getAttribute("href") ?? "") })),
     background: getComputedStyle(el).backgroundColor,
     // Colored surfaces inside the section (cards, panels, bands): sample these instead of
@@ -353,7 +361,7 @@ const interactive = await page.evaluate(async () => {
       kind,
       label: el.innerText.trim().slice(0, 120),
       y: Math.round(el.getBoundingClientRect().y + scrollY),
-      panelText: (panel?.innerText ?? "").trim().slice(0, 1200),
+      panelText: (panel?.innerText ?? "").trim().slice(0, 4000),
     });
   }
   window.scrollTo(0, 0);
