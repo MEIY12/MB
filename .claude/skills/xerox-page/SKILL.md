@@ -9,6 +9,12 @@ Orchestrates `extract-page` → `import-assets` → `apply-theme` → (build ent
 
 Work in a `/goal`. Ask once up front (step 0), then run uninterrupted: **stop and ask only at the hard stops below**, and never guess past one. Everything else gets a default, a line in `decisions.md`, and a mention under "Decided for you" in the report.
 
+**Never stop between phases to ask "continue?" or "say go".** Finishing extract, theme, the plan or the first section is not a checkpoint: `plan.md` needs no approval (step 6b), and fan-out to subagents is pre-approved in step 0. The only reasons to stop are the hard stops, a failure you can't route around, or the finish line. Before each long tool call (build, compare, script run, subagent fan-out) post a one-line status so the user isn't left guessing.
+
+## Secondary goals: tokens and wall-clock
+
+Both are goals, equal to quality. Concretely: (1) fan out to subagents as soon as one section is proven (6d) instead of grinding through sections in one context; (2) one model round per content type (collect every change first); (3) script entries rather than calling MCP per entry; (4) read screenshots as bands/strips, never whole-page images repeatedly; (5) batch fixes per rebuild; (6) don't re-read files you just wrote or echo full MCP responses into your own reasoning. If a step can be done by a script, don't spend tokens doing it by hand.
+
 ## Finish line
 
 The pixel % is the scoreboard, not the goal. If the exact font isn't on Google Fonts (or the page has animated art), the diff plateaus well above 2% (first run: ~13% with Nunito Sans standing in for Avenir Next). Say that up front and state the target in the plan: **every section within ~5% of its source height, no missing or approximated sections, and a visual match on review**, with the % as a trend line. Chase < 2% only when the font is exact.
@@ -53,12 +59,12 @@ Only for things that are costly or impossible to undo, or that need the user's j
 
 ## Defaults (decide, don't ask)
 
-| Situation | Default | Why it's safe |
-| --- | --- | --- |
-| URL isn't clearly one content type | Pick the closest registered type from `CONTENT_TYPES`, preferring `uniquePage` | Changing a page's type later is one re-point |
-| `apply-theme` exits 2 (no exact Google Font) | Use the closest font it proposes, note the expected diff plateau | Font is two lines in `layout.tsx` / `theme-bridge.css` |
-| Same slug or `internalName` already exists | Create a new entry with a suffixed key (`-xerox`, `[p1]`); never touch the existing one | Nothing is overwritten |
-| `globalSettings.domain` is a different real site | Leave `globalSettings` alone, keep chrome in the diff, say so in the report | Nothing is overwritten |
+| Situation                                        | Default                                                                                 | Why it's safe                                          |
+| ------------------------------------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| URL isn't clearly one content type               | Pick the closest registered type from `CONTENT_TYPES`, preferring `uniquePage`          | Changing a page's type later is one re-point           |
+| `apply-theme` exits 2 (no exact Google Font)     | Use the closest font it proposes, note the expected diff plateau                        | Font is two lines in `layout.tsx` / `theme-bridge.css` |
+| Same slug or `internalName` already exists       | Create a new entry with a suffixed key (`-xerox`, `[p1]`); never touch the existing one | Nothing is overwritten                                 |
+| `globalSettings.domain` is a different real site | Leave `globalSettings` alone, keep chrome in the diff, say so in the report             | Nothing is overwritten                                 |
 
 Everything else: decide, and append one line to `.xerox/<host>/<slug>/decisions.md` (what and why, incl. every `--mask` used and every default above you took).
 
@@ -68,7 +74,17 @@ Everything else: decide, and append one line to `.xerox/<host>/<slug>/decisions.
 
 - `.env` has Contentful credentials; Chromium installed (`bunx playwright install chromium`); a **production** server on :3000 via `bash .claude/skills/xerox-page/serve.sh` (see Rules of the road). Rebuild after every component change (`serve.sh`); content changes need no rebuild (`serve.sh --no-build` or nothing).
 - Run `bun run .claude/skills/xerox-page/model-snapshot.ts --diff` to see how the connected space differs from the seed model.
-- **Ask everything in one `AskUserQuestion` now, then don't interrupt again** (skip any the user already answered): (1) permission for `update_content_type` / `publish_content_type` so the first model change doesn't stall the build (see the model procedure above); (2) the locale and target path if not given; (3) whether the URL is a page or another content type, only if it is not obvious from the URL.
+- **Ask everything up front, in back-to-back `AskUserQuestion` calls (max 4 questions each), before doing any work; then don't interrupt again.** Skip any the user already answered; err on asking more now rather than stopping later. Ask, with a recommended default on each:
+  1. Model edits: permission to `update_content_type` / `publish_content_type` on the connected space (add fields, layouts, dropdown values, raise limits; never remove or retype a field on a type that has entries).
+  2. Subagents: permission to fan sections out to parallel subagents once one section is proven (default yes; it is faster and cheaper in your context). They write code and entry scripts but never build or touch git; you own shared files, the build and the compare.
+  3. Locale and target path (and slug), if not given.
+  4. Page type, only if not obvious from the URL.
+  5. Font fallback: if the exact font isn't on Google Fonts, use the closest one and accept a diff plateau (default yes).
+  6. Site chrome: build `globalSettings` / nav / footer from the extract when the space has none (default yes; hover menus aren't captured, so nav grouping and footer column labels are guesses), or leave chrome alone.
+  7. Stubs and unbuilt destination pages: OK to create sparse/stub entries whose linked pages don't exist yet (default yes).
+  8. Scope of polish: desktop only, or desktop + mobile (390) pass (default both).
+  9. Docs: after the user confirms the result, offer step 9 (default: offer, don't start).
+     Also note once, in the question text, that git commits are left to the user.
 - Read `AGENTS.md` and `docs/components/` before building — rendering rules (`ComponentResolver`, inspector tagging, `buildUrlFromEntry`, `Link` from `@/components/ui/link`) apply to anything new.
 
 ### 1. Extract
@@ -103,14 +119,28 @@ Fetch `globalSettings` (via `getSettingsByName` or MCP `search_entries`). Compar
 
 **6b. Plan (write it, then execute it; no approval needed).** First read the component file and `components/rendering/configs/<type>.ts` of every type you are about to map to, plus `model-snapshot.ts --type <type>` for its real fields: the first run's plan assumed fields and layouts that didn't exist (`flexFragment.icon`, `faqItem` with media) and was corrected only after building. Then write `.xerox/<host>/<slug>/plan.md`: a table with one row per `sections[]` entry — source y/h, what it is, the **content type** (from step 2), the component/layout that renders it, and a "needs" column (`new collection layout`, `new item layoutType`, `new field` [say which existing type you checked first], `stubs: <type>`, `new type` ⇒ hard stop 1, `none`). Collect all needs first so the model/component work happens in one pass, and so every model change can go out in a single MCP round per type.
 
+**Before the first model round, check where each entry will live.** For every field an entry is going into (`collection.items`, `uniquePage.content`, `flexFragment.body` embeds, `navigationItem.children`, `caseStudy.metrics`, …) compare the planned child types against that field's allowed link types in `model-snapshot.ts --type <parent> --live`, and add any missing type to the same round. In the contentful.com run, `factoid` wasn't allowed in `collection.items` and cost an extra round on the busiest type. Do the same for caps (`quote.quote`, `factoid.unit`, `navigationItem.children`): list every source string that exceeds one and raise them now.
+
+Also write down, for each adjacent pair of sections, the source gap (end of one → start of next, from the extract rects) in the plan, so spacing is set from numbers rather than tuned by trial and error afterwards. A single global gap token can't match varying source gaps: use it for the typical value and add per-section spacing only where a gap differs by more than ~40px.
+
 **6c. Model + components.** Execute the plan: no model, component or entry work that isn't a row in `plan.md`. If the build uncovers something the plan missed, update the plan row first, then do it. Apply the plan's model changes via MCP (Rules of the road), then build the layouts/variants (registry steps and inspector tagging from `AGENTS.md`).
 
-**6d. Entries.** Build **one** section first (the most structurally different one), run compare + `compare-sections.ts`, adjust the shared pattern, then do the rest. Once that pattern is proven, the remaining sections are independent: offer the user a workflow/subagents (one per section, sharing only the registry and layout files through one owner) instead of grinding through them in one context.
+**6d. Entries.** Build **one** section first (the most structurally different one), run compare + `compare-sections.ts`, adjust the shared pattern, then **fan the rest out to parallel subagents without asking again** (approved in step 0): see [Subagent fan-out](#subagent-fan-out). Skip the fan-out only if fewer than ~5 sections remain.
 
 - Use the content type from the plan, not a look-alike (`caseStudy` cards, `blogPost` articles, `organization` logos, `quote` testimonials, `factoid` stats). Required fields with no source data are stubbed, not a reason to switch types — see [Stubs](#stubs).
 - Create entries with the Contentful MCP (`create_entry`, `publish_entry`) for a handful, but for a whole page write one script in `.xerox/<host>/<slug>/` that holds the data and upserts every entry with deterministic IDs (`xh-…`). Import the shared helpers from `.claude/skills/xerox-page/lib/cma.ts` instead of rewriting them: `loadXerox(import.meta.dir)` (gives `mwAt(n)` / `assetAt(n)`, the mediaWrapper / asset id of `extract.images[n]` (preferred, see the image sheet), `mw(section, n)`, and `rasterMw()`), `upsertEntry(id, type, fields, { tags })`, `ensureEntry` (create only if missing), `patchEntry`, `ref`/`refs`, `doc(...paragraphs)`, `setAccent`, `localImage`, `ensureTag`. It is idempotent, so a failed run is just re-run, and it avoids hundreds of tool calls that each echo a full entry. Text is copied **verbatim**. Entry `internalName` = `Xerox: <slug> – <section>`. Publish everything — compare-page sees the non-draft site. MCP `publish_entry` with several IDs can report failure and publish nothing: publish one ID per call (or use the script).
 - **Check field limits as you go** (numbers are from the seed model; the live space can differ, and publish returns a 422 naming the field). Every `Symbol` caps at 255 characters. Notable caps: `collection.items` 10 (an 11-logo wall doesn't fit), `.heading` 80, `.introduction` 300; `quote.quote` 200 (a long testimonial doesn't fit); `caseStudy.metrics` 2, `.customer` 1, `.challenge`/`.outcome` 500; `blogPost.teaser` 200; `callToAction.body` and `banner.body` 500, their `link` 2; `factoid.unit` 5 ("99.99%" is 6); `seo.ogDescription` 200; `navigationItem.children` 5 (footer columns have 6-7 links); `globalSettings` primary/secondary/footer/mobile navigation 5 (a 6-item nav bar), legal 9, announcement 2. Full table: `docs/contentful/choosing-content-types.md` (checked against the seed by `check-docs.ts`); `model-snapshot.ts --live` shows the current ones. Text is copied verbatim, so when it doesn't fit, raise the cap (a logged model change on the existing type) rather than truncating or switching types.
 - Set the page `slug` to match the source path so local URL ≈ source URL.
+
+#### Subagent fan-out
+
+Run after one section is proven. One message, all agents in parallel, `general-purpose`, each with a full brief (they know nothing else).
+
+- **Split** the remaining sections into 3-5 groups by shared components, so no two agents restyle the same file (e.g. case-study cards / icon columns + stats + closing / quotes + resources + logo wall / tabs + accordions). Give each a script prefix (`10-`, `20-`, …).
+- **Brief each with:** the live URL and goal, `AGENTS.md`, `plan.md`, `decisions.md`, a worked example script (`02-…ts`), the source band images to Read (`compare/1440/strips/source-N.png`, band N = y 1500N..1500(N+1)) and the image-sheet indices, content width / container / colours, and the rules below.
+- **Agent rules:** write components, configs and an idempotent entry script, and RUN the script. Verify only with `bunx tsc --noEmit -p .` and `bunx prettier --write <touched files>`. **Never** run `serve.sh` / `build` / dev server / compare-page, never touch git, never change the content model (report needs: field, cap or allowed-type) and never edit page `content` order. Prefer new files; edit shared files (`collection.tsx`, `layout-registry.ts`, `configs/*`, `globals.css`, `ui/*`) only with small exact-string inserts after re-reading. Report in under 250 words: top-level entry IDs in page order, files changed, shared-file edits, model needs, stubs, guesses, approximations.
+- **You (lead) then:** apply the reported model needs in one round per type, re-run scripts that were blocked on them, write `99-assemble.ts` (one script owns `uniquePage.content` order), `tsc`, one `serve.sh`, one compare, and iterate. Agents can't see renders, so expect a polish pass: do it by the `compare-sections` table, biggest |Δh| first.
+- Agents' prettier runs can reformat neighbours' files; ignore formatting-only diffs.
 
 #### Stubs
 
@@ -140,10 +170,13 @@ Where the first full run (contentful.com home, 19 sections) spent the most time 
 - **Script the entries** (6d), and format with `bunx prettier --write` _before_ scripted find-and-replace edits; prettier rewraps strings and breaks the match. If a type-check hook fires after every edit (older global setups do; the current one runs once when you stop), apply the dependency first (types → registry types → component → config) or expect transient errors.
 - **Rebuilds dominate wall-clock** (about a minute each; the second run did ~12). Batch fixes per rebuild, and use `--no-build` for content-only changes.
 - **Compare the right thing.** Content-only changes need no rebuild; code changes need `bun run build` (about a minute). Batch several fixes per rebuild (`serve.sh` is the one-line way). Use `strips.ts` for the source | local view of the band you're fixing instead of viewing whole-page images repeatedly. Use `next dev` to eyeball a style tweak if you like, but only trust numbers from the production server. Shell gotchas on macOS: BSD `sed -i` needs `-i ''` (prefer the Edit tool or a Python replace with an `assert`); `strips.ts` takes negative offsets either as `--local-offset -700` or `--local-offset=-700`; a `&&` chain keeps going into later `;` commands, so don't append log lines after a fragile command.
-- **Fan out only after the pattern is proven.** Once one section is verified end to end, sections are independent. If the user asks for a workflow/subagents, give each section its own component file and data block, and keep edits to shared files (`collection.tsx`, the registry, `section-theme.ts`) with one owner.
+- **Fan out only after the pattern is proven.** Once one section is verified end to end, sections are independent: fan out per [Subagent fan-out](#subagent-fan-out) (pre-approved in step 0), with each section on its own component file and data block and shared-file edits kept small.
+- **Don't tune a global token by feel.** In the contentful.com run `--page-gap` was changed four times (4 → 7 → 11 → 9 → 7rem) chasing a whole-page % that mostly measures cumulative offset. Set it once from the measured gaps in the plan, then judge by `compare-sections` Δh, not the page %.
 - **Mobile is its own pass.** Check 390 after desktop heights are close. Typical misses: media ordering (text first on phones), 2-column grids that collapse to 1, section padding that doesn't scale down.
 
 ### Known limits
+
+`compare-sections.ts` crashes at `--viewport=390` ("Image sizes do not match" in pixelmatch): judge mobile by the page % and `strips.ts --side --viewport 390` until that's fixed. Subagents can't render or compare, so visual defects surface only in the lead's compare after fan-out.
 
 The raster and interactive extraction (Lottie/canvas screenshots, click-through of tabs and accordions, panel images, surfaces) have only been exercised on contentful.com. On a new site, check `rasters/`, `interactive[]` (including `panelImages`) and `sections[].surfaces` in `extract.json` before relying on them, and note any miss in `decisions.md` so the extractor can be improved. Still not captured: avatars/icons inside tab triggers, icon-only link hrefs (social icons), and hover/mega-menu content.
 
