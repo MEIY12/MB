@@ -5,5 +5,4 @@
  */
 
 export { LivePreviewProvider, useDraftMode } from "./live-preview-provider";
-export { PreviewBar } from "./preview-bar";
 export { usePreviewProps } from "./use-preview-props";

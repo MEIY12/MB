@@ -33,7 +33,7 @@ type PreviewPanelProps = {
  * active (see `app/[locale]/layout.tsx`): the SDK docs call this a
  * development/staging tool, not something to ship to production visitors.
  * Draft mode is this project's existing signal for "an editor is looking at
- * this," so it's the natural gate — the same one `PreviewBar` uses.
+ * this," so it's the natural gate — the same gate the rest of the preview tooling uses.
  *
  * Dynamically imported so its Lit-based dependency graph never reaches the
  * production bundle for the common case (draft mode off).

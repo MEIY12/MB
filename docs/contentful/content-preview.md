@@ -220,10 +220,6 @@ function MyClientComponent() {
 
 Used by `ComponentResolver` (only logs the "no component registered" warning in draft mode), `Debug`, `ContentHub`, and `DynamicCollection`.
 
-## The Preview Bar
-
-When draft mode is active, a banner appears at the top of the page ([`app/[locale]/layout.tsx`](../../app/[locale]/layout.tsx)) with an **Exit Draft Mode** button that calls `/api/disable-draft`.
-
 ## Iframe Compatibility
 
 The enable-draft route re-sets the draft cookie with `SameSite=None` so preview works inside Contentful's iframe:
@@ -268,7 +264,7 @@ const content = await getContentBySlug(type, slug, locale, preview);
 
 ### Inspector Mode Not Working
 
-- Confirm draft mode is on (the preview bar is visible); `usePreviewProps` returns nothing otherwise
+- Confirm draft mode is on (the Contentful preview opened via `/api/enable-draft`); `usePreviewProps` returns nothing otherwise
 - Confirm the element has `data-contentful-entry-id` / `data-contentful-field-id` in the DOM; if not, the component is missing `{...getProps("fieldId")}`
 - `fieldId` must be the exact Contentful field ID
 - The tagged element must be a real DOM node (components that don't forward props silently drop the attributes)

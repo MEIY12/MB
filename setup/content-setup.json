@@ -4950,13 +4950,7 @@
           "type": "Array",
           "localized": false,
           "required": false,
-          "validations": [
-            {
-              "size": {
-                "max": 15
-              }
-            }
-          ],
+          "validations": [],
           "disabled": false,
           "omitted": false,
           "items": {

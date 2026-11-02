@@ -24,7 +24,7 @@ The locale is extracted from the URL and passed to Contentful queries to fetch c
 
 Locale setup is split across two layouts:
 
-- **`app/[locale]/layout.tsx`** — fetches settings + microcopy, mounts the providers, and renders `PreviewBar` in draft mode. No site chrome.
+- **`app/[locale]/layout.tsx`** — fetches settings + microcopy, mounts the providers (no draft banner). No site chrome.
 - **`app/[locale]/(site)/layout.tsx`** — a route-group layout that adds nav, announcements, and footer. The `(site)` prefix does not appear in the URL. This split lets the isolated component-preview route (`/[locale]/component/[id]`) mount providers without site chrome.
 
 ```typescript
@@ -42,7 +42,6 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
   return (
     <LivePreviewProvider locale={locale} isEnabled={isEnabled}>
       <GlobalSettingsProvider settings={settings} microcopy={microcopy}>
-        {isEnabled && <PreviewBar />}
         {children}
       </GlobalSettingsProvider>
     </LivePreviewProvider>

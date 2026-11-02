@@ -80,7 +80,6 @@ Stub text and verbatim source copy both have to fit the field. These caps are fr
 
 | Type                | Field                                                                                             | Cap        |
 | ------------------- | ------------------------------------------------------------------------------------------------- | ---------- |
-| `uniquePage`        | `content` (sections)                                                                              | 15 entries |
 | `uniquePage`        | `teaser`                                                                                          | 200        |
 | `collection`        | `items`                                                                                           | 10 entries |
 | `collection`        | `heading` / `introduction`                                                                        | 80 / 300   |
@@ -107,6 +106,15 @@ Stub text and verbatim source copy both have to fit the field. These caps are fr
 | `microcopy`         | `value`                                                                                           | 800        |
 
 **When the copy doesn't fit**, raise the cap on the existing type (`update_content_type` through the MCP, logged in `decisions.md`) rather than truncating the text or switching to a type with a roomier field. A limit is a validation, not part of what the type _is_. Stubs obey the caps too: keep placeholder text well under them.
+
+## When a `collection` is right
+
+A `collection` **groups several entries, or gives a set of entries a `heading` / `introduction`**. Both are real reasons. A one-item collection is rare and needs one of these:
+
+- **Group:** two or more entries shown together (a card row, logo wall, carousel, tabs, accordion).
+- **Heading or intro:** one or more entries that need a section title or intro paragraph above them, and no existing field on the entry itself holds it.
+
+It is **not** right for a lone entry with nothing to add (put the entry straight into the page's `content`), or for a heading the entry already has (use the entry's own heading field). If you reach for a one-item collection to change how a single entry looks (a slim strip instead of `editorial`), add a layout variant to that entry's type instead (rung 2); don't wrap it.
 
 ## When `callToAction` is right
 

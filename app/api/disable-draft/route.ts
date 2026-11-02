@@ -2,7 +2,7 @@
  * Disable Draft Mode API
  *
  * Disables Next.js draft mode and returns the user to viewing published content.
- * Called by the PreviewBar component's "Exit Draft Mode" button.
+ * Nothing in the UI calls it now; hit it manually to leave draft mode.
  *
  * Route: GET /api/disable-draft
  */

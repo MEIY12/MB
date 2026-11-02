@@ -12,7 +12,7 @@ import { draftMode } from "next/headers";
 import { GlobalSettingsProvider } from "@/components/global-settings";
 import { ChannelHotkeys } from "@/components/mobile";
 import { OptimizationProvider } from "@/components/optimization";
-import { LivePreviewProvider, PreviewBar } from "@/components/preview";
+import { LivePreviewProvider } from "@/components/preview";
 import {
   DEFAULT_SETTINGS_NAME,
   getMicrocopy,
@@ -92,7 +92,6 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           settings={typedSettings}
           microcopy={microcopy as TypeMicrocopy<undefined, string>[]}
         >
-          {isEnabled && <PreviewBar />}
           {/* Keys 1 / 2 switch between the web and mobile (/mobile) channels */}
           <ChannelHotkeys />
           {children}

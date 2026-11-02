@@ -93,7 +93,7 @@ Import both `isMergeTagEntry` and the `MergeTagEntry` type from the `/api-schema
 
 ## Preview Panel
 
-`@contentful/optimization-web-preview-panel` mounts a Lit-based Web Component (`<ctfl-opt-preview-panel>`) that lets editors browse configured audiences/experiences and override which variant renders, without needing live Experience API traffic data first. It's gated to **draft mode only** — the SDK's own docs call it a development/staging tool, not something to ship to production visitors, and this project's existing signal for "an editor is looking at this" is draft mode (the same one `PreviewBar` uses), not a separate build flag.
+`@contentful/optimization-web-preview-panel` mounts a Lit-based Web Component (`<ctfl-opt-preview-panel>`) that lets editors browse configured audiences/experiences and override which variant renders, without needing live Experience API traffic data first. It's gated to **draft mode only** — the SDK's own docs call it a development/staging tool, not something to ship to production visitors, and this project's existing signal for "an editor is looking at this" is draft mode (the same gate the rest of the preview tooling uses), not a separate build flag.
 
 ```
 app/[locale]/layout.tsx
