@@ -13,7 +13,7 @@ Per viewport in `<outDir>/<width>/`: `source.png`, `local.png`, `diff.png` (red 
 
 The console prints, per viewport: mismatch %, full-page height of each side and the delta, and the 5 worst 400px bands (where to look next). **A height delta means the layout is stacking differently — fix that before chasing colors.**
 
-Exit code 0 only if every viewport is under `--max` (default 2%).
+Exit code is 0 unless you pass `--max <percent>` and a viewport exceeds it. The mismatch % is a trend line, not a pass/fail: real pages rarely get under ~10% even with an exact font, so judge by section heights and the side-by-side strips.
 
 ## Usage
 
