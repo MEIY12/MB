@@ -59,13 +59,29 @@ bun run .claude/skills/compare-page/compare-sections.ts /en-US/home .xerox/<host
 
 ## Section offsets (older)
 
-`section-offsets.ts` does the same job by matching the first line of each source section to a top-level local element. It is stricter and misses sections whose local DOM is split or wrapped differently (about a third of rows on contentful.com); prefer `compare-sections.ts`.
+`section-offsets.ts` does the same job by matching the first line of each source section to a top-level local element. It is stricter and misses sections whose local DOM is split or wrapped differently; prefer `compare-sections.ts`.
 
 ```
 bun run .claude/skills/compare-page/section-offsets.ts /en-US/home .xerox/<host>/<slug> [--base=http://localhost:3000]
 ```
 
 ## Anchors (the reference for heights)
+
+### check.ts, tweak.ts (preferred)
+
+`check.ts` does what `anchors.ts`, `heading-diff.ts` and `align-audit.ts` do, in one browser session, and caches the source measurement so repeat runs only load localhost:
+
+```
+bun run .claude/skills/compare-page/check.ts <sourceUrl> <localPath> [--out <compareDir>] [--viewports 1440,390] [--align] [--refresh-source] [--no-cache]
+```
+
+`tweak.ts` scores CSS variants on the running production page with no rebuild (height Δ, last drift, Σ|step|, max|step| per variant; lower is better):
+
+```
+bun run .claude/skills/compare-page/tweak.ts <sourceUrl> <localPath> [--out <compareDir>] [--viewport 1440] --variant 'name=css' [--variant …]
+```
+
+`compare-page.ts --reuse-source` skips re-capturing the source when its screenshot already exists. Shared code lives in `measure.ts`. The three older scripts below still work and stay as-is.
 
 `anchors.ts` prints the y of every `h1/h2/h3` on the source and on localhost, the drift (local - source) and the step each section added:
 

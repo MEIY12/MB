@@ -7,27 +7,39 @@
  * page metadata. Deterministic — no Contentful access, no writes outside .xerox/.
  *
  * Usage:
- *   bun run .claude/skills/extract-page/extract-page.ts <url> [outDir]
+ *   bun run .claude/skills/extract-page/extract-page.ts <url> [outDir] [--root "<css selector>"]
+ *
+ * --root: the element whose direct children are the page's sections. Default is `main`
+ * (or `body`), descending through single-child wrappers. Pass it when the default picks
+ * the wrong container (no <main>, a page-wide wrapper with many children, a layout shell).
  */
 import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
 
-const url = process.argv[2];
+const args = process.argv.slice(2);
+const rootFlag = args.indexOf("--root");
+const rootSelector = rootFlag > -1 ? args.splice(rootFlag, 2)[1] : undefined;
+const url = args[0];
 if (!url) {
-  console.error("Usage: bun run .claude/skills/extract-page/extract-page.ts <url> [outDir]");
+  console.error(
+    'Usage: bun run .claude/skills/extract-page/extract-page.ts <url> [outDir] [--root "<css selector>"]'
+  );
   process.exit(1);
 }
 
 const { hostname, pathname } = new URL(url);
 const slug = pathname.replace(/^\/|\/$/g, "").replace(/\//g, "-") || "home";
-const outDir = process.argv[3] ?? join(".xerox", hostname, slug);
+const outDir = args[1] ?? join(".xerox", hostname, slug);
 mkdirSync(outDir, { recursive: true });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-await page.goto(url, { waitUntil: "networkidle", timeout: 60_000 });
+// "networkidle" never fires on pages with chat widgets, analytics beacons or video, so don't let
+// it be the gate: load first, then give the network a bounded chance to settle.
+await page.goto(url, { waitUntil: "load", timeout: 60_000 });
+await page.waitForLoadState("networkidle", { timeout: 8_000 }).catch(() => {});
 
 // Scroll through the page so lazy-loaded images resolve, then return to top.
 await page.evaluate(async () => {
@@ -37,10 +49,13 @@ await page.evaluate(async () => {
   }
   window.scrollTo(0, 0);
 });
-await page.waitForLoadState("networkidle").catch(() => {});
+await page.waitForLoadState("networkidle", { timeout: 8_000 }).catch(() => {});
 
 // Runs in the browser. Kept self-contained: no imports, no outer-scope references.
-const data = await page.evaluate(() => {
+if (rootSelector && !(await page.$(rootSelector)))
+  console.warn(`--root "${rootSelector}" matched nothing; falling back to main/body.`);
+
+const data = await page.evaluate((rootSel) => {
   const abs = (u: string) => {
     try {
       return new URL(u, location.href).href;
@@ -228,7 +243,10 @@ const data = await page.evaluate(() => {
   // Descend through single-child wrapper divs (e.g. #__next, #root) to reach the real sections.
   const visible = (el: Element) =>
     !/^(SCRIPT|STYLE|NOSCRIPT|LINK)$/.test(el.tagName) && rectOf(el).h > 20;
-  let root: Element = document.querySelector("main") ?? document.body;
+  let root: Element =
+    (rootSel ? document.querySelector(rootSel) : null) ??
+    document.querySelector("main") ??
+    document.body;
   while ([...root.children].filter(visible).length === 1 && root.children.length < 4)
     root = [...root.children].filter(visible)[0];
   const sections = [...root.children].filter(visible).map((el) => ({
@@ -289,7 +307,7 @@ const data = await page.evaluate(() => {
     sections,
     chrome: { header: linksOf("header, nav"), footer: linksOf("footer") },
   };
-});
+}, rootSelector);
 
 // ---- Rasterize media with no image URL --------------------------------------
 // Lottie/canvas/inline-SVG illustrations (hero art, product shots) have no file to import.

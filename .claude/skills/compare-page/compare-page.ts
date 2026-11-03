@@ -12,11 +12,15 @@
  *
  * Usage:
  *   bun run .claude/skills/compare-page/compare-page.ts <sourceUrl> <localUrlOrPath> [outDir]
- *     [--viewports 1440,390] [--max <percent>] [--mask ".sel1,.sel2"] [--mask-chrome]
+ *     [--viewports 1440,390] [--max <percent>] [--mask ".sel1,.sel2"] [--mask-chrome] [--reuse-source]
+ *
+ * --reuse-source skips re-capturing the source when <outDir>/<width>/source.png exists: the source
+ * does not change between fix iterations, so this halves capture time. Drop it after changing
+ * --mask/--mask-chrome (the masks are baked into the source screenshot) or if the source changed.
  *
  * A local path like "/en-US/blog/my-post" is prefixed with http://localhost:3000.
  */
-import { mkdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import pixelmatch from "pixelmatch";
@@ -30,6 +34,7 @@ const { values: flags, positionals } = parseArgs({
     max: { type: "string", default: "" },
     mask: { type: "string", default: "" },
     "mask-chrome": { type: "boolean", default: false },
+    "reuse-source": { type: "boolean", default: false },
   },
 });
 
@@ -130,8 +135,11 @@ for (const width of flags.viewports!.split(",").map(Number)) {
     viewport: { width, height: 900 },
     deviceScaleFactor: 1,
   });
+  const cachedSource = join(dir, "source.png");
   const [src, loc] = await Promise.all([
-    capture(await context.newPage(), sourceUrl),
+    flags["reuse-source"] && existsSync(cachedSource)
+      ? PNG.sync.read(readFileSync(cachedSource))
+      : capture(await context.newPage(), sourceUrl),
     capture(await context.newPage(), localUrl),
   ]);
   await context.close();

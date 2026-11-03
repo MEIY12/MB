@@ -35,15 +35,17 @@ It writes `images-sheet-1.png`, `-2.png`, … (40 tiles each; index, alt, displa
 ## Usage
 
 ```
-bun run .claude/skills/extract-page/extract-page.ts <url> [outDir]
+bun run .claude/skills/extract-page/extract-page.ts <url> [outDir] [--root "<css selector>"]
 ```
+
+`--root` names the element whose direct children are the page's sections. The default (`main`, else `body`, descending through single-child wrappers) can pick a layout shell or a page-wide wrapper; if `sections` looks like one giant block or dozens of fragments, re-run with `--root`. The load gate is `load` plus a bounded 8s wait for network idle, so pages with chat widgets or beacons no longer hang the run.
 
 Read the printed skipped-image count; review `images[]` skips if something important is missing.
 
 ## Known gaps (check before trusting the JSON)
 
 - Section `text` is capped at 8000 characters and panel text at 4000. If a section looks cut off, scrape the full `innerText` of that section with a one-off Playwright script instead of guessing.
-- Carousels and marquees often embed logos and avatars as `data:image/...;base64` sources. The extractor now decodes the unique ones to `rasters/data-N.{png,svg}` and lists them in `images[]` (`source: "data-uri"`). Marquees repeat their images and the same logo can appear in several colour variants, so match each file to a company or person by the **name next to it or the alt text** (never DOM order), open every file in the image sheet before importing, and re-capture by hand only inline `<svg>` art (that is what the raster step is for). In one run seven logos were saved under the wrong names because they were matched by position.
+- Carousels and marquees often embed logos and avatars as `data:image/...;base64` sources. The extractor now decodes the unique ones to `rasters/data-N.{png,svg}` and lists them in `images[]` (`source: "data-uri"`). Marquees repeat their images and the same logo can appear in several colour variants, so match each file to a company or person by the **name next to it or the alt text** (never DOM order), open every file in the image sheet before importing, and re-capture by hand only inline `<svg>` art (that is what the raster step is for). Matching by position has saved logos under the wrong names.
 - Cookie/consent banners and sticky headers appear in element and clip screenshots (hero art, video posters, logos). Hide them with a style tag (`[id*=cookie i],[class*=cookie i],[id*=consent i],[class*=consent i]{display:none!important}`) before capturing, and open every saved raster before importing it. Marquee logo strips repeat their images; save the unique ones from the `data:` URIs (the `alt` text names the company).
 - Source pages can change height between loads (one site measured 12,288, 12,654 and 13,019px on different loads). Lazy images are the usual reason: scroll to the very bottom before measuring. Pick one capture as the baseline and measure against it (`compare-page/anchors.ts` does the scroll for you).
 
