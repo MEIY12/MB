@@ -75,6 +75,14 @@ bun run .claude/skills/compare-page/anchors.ts <sourceUrl> <localPath> [--viewpo
 
 Both pages are scrolled to the very bottom first, because lazy images change the page height (one source measured 12,288 or 13,019px depending on how far the scroll went). The whole-page % mostly measures cumulative offset and `compare-sections.ts` can use a different capture, so fix heights by the step column, biggest first. Run it at 1440 and 390.
 
+## Heading diff (sticky-sidebar pages)
+
+`heading-diff.ts` is `anchors.ts` restricted to `<main>` headings outside `<aside>`: use it when the page has a sticky sidebar that repeats headings (anchors.ts then matches the wrong ones), or when full-page screenshots blank reveal-on-scroll content (hero, section headings) on both sides. It scrolls through once, then prints source y, local y, drift and per-section step, and a final `__height` row.
+
+```
+bun run .claude/skills/compare-page/heading-diff.ts <sourceUrl> <localPath> [--viewport 390]
+```
+
 ## Alignment audit
 
 `align-audit.ts` lists text nodes and images whose left edge differs from the source by more than 6px, or whose width/height differs by more than about 10-15%:
