@@ -77,7 +77,7 @@ Model each thing with the content type that is built for it — `caseStudy` for 
 
 ### Collections group things
 
-A `collection` groups several entries or gives them a `heading` / `introduction`. A one-item collection is rare: put a lone entry straight in the page `content` unless it needs that heading/intro. Rules: [`docs/contentful/choosing-content-types.md`](./docs/contentful/choosing-content-types.md#when-a-collection-is-right).
+A `collection` groups two or more entries (the group may have a `heading` / `introduction`). Never use one with zero or one item as a section wrapper: a heading + body block is a `flexFragment`, media carries its own title on its type, and a lone entry goes straight in the page `content`. Rules: [`docs/contentful/choosing-content-types.md`](./docs/contentful/choosing-content-types.md#when-a-collection-is-right).
 
 ### Slug route pattern
 

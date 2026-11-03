@@ -9,6 +9,7 @@
  * Usage:
  *   bun run .claude/skills/extract-page/extract-page.ts <url> [outDir]
  */
+import { createHash } from "node:crypto";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
@@ -320,6 +321,53 @@ for (const handle of rasterHandles) {
   });
 }
 await page.evaluate(() => window.scrollTo(0, 0));
+
+// ---- Inline (data:) images ---------------------------------------------------
+// Logo marquees and avatar carousels often ship base64 <img> sources, which the URL-based
+// classifier above skips. Decode each unique one to rasters/ and add it as a `file:` image
+// (source "data-uri") with the alt text that names the company/person. Marquees repeat their
+// images, so dedupe by content hash. Open the saved files (image-sheet) before trusting names.
+const inline = await page.evaluate(() =>
+  [...document.querySelectorAll("img")]
+    .filter((el) => el.currentSrc.startsWith("data:image/") && el.naturalWidth >= 32)
+    .map((el) => {
+      const r = el.getBoundingClientRect();
+      return {
+        data: el.currentSrc,
+        alt: el.alt,
+        x: Math.round(r.x),
+        y: Math.round(r.y + scrollY),
+        w: Math.round(r.width),
+        h: Math.round(r.height),
+      };
+    })
+);
+const inlineSeen = new Set<string>();
+let inlineIndex = 0;
+for (const item of inline) {
+  const hash = createHash("sha1").update(item.data).digest("hex");
+  if (inlineSeen.has(hash)) continue;
+  inlineSeen.add(hash);
+  const [meta, payload] = item.data.split(",");
+  const mime = meta.slice(5).split(";")[0];
+  const ext = mime.includes("svg")
+    ? "svg"
+    : mime.includes("jpeg")
+      ? "jpg"
+      : mime.split("/")[1] || "png";
+  const file = join(process.cwd(), outDir, "rasters", `data-${inlineIndex++}.${ext}`);
+  writeFileSync(
+    file,
+    meta.includes("base64") ? Buffer.from(payload, "base64") : decodeURIComponent(payload)
+  );
+  (data.images as unknown[]).push({
+    src: `file:${file}`,
+    alt: item.alt,
+    kind: "content",
+    source: "data-uri",
+    rect: { x: item.x, y: item.y, w: item.w, h: item.h },
+  });
+}
 
 // ---- Inactive tab / accordion panel text ------------------------------------
 // Visible-text extraction misses everything behind a tab or collapsed row. Click each

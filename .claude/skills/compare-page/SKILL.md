@@ -64,3 +64,23 @@ bun run .claude/skills/compare-page/compare-sections.ts /en-US/home .xerox/<host
 ```
 bun run .claude/skills/compare-page/section-offsets.ts /en-US/home .xerox/<host>/<slug> [--base=http://localhost:3000]
 ```
+
+## Anchors (the reference for heights)
+
+`anchors.ts` prints the y of every `h1/h2/h3` on the source and on localhost, the drift (local - source) and the step each section added:
+
+```
+bun run .claude/skills/compare-page/anchors.ts <sourceUrl> <localPath> [--viewport 390]
+```
+
+Both pages are scrolled to the very bottom first, because lazy images change the page height (one source measured 12,288 or 13,019px depending on how far the scroll went). The whole-page % mostly measures cumulative offset and `compare-sections.ts` can use a different capture, so fix heights by the step column, biggest first. Run it at 1440 and 390.
+
+## Alignment audit
+
+`align-audit.ts` lists text nodes and images whose left edge differs from the source by more than 6px, or whose width/height differs by more than about 10-15%:
+
+```
+bun run .claude/skills/compare-page/align-audit.ts <sourceUrl> <localPath> [--viewport 390]
+```
+
+Use it once heights are close and before reporting: heights can match while the nav sits 60px right, a second column starts 20px early or the footer is too wide. Look for patterns (every nav link, every second column). Wrapped-text widths and carousels that start on a different item are noise.

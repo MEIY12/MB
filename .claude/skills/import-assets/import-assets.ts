@@ -126,7 +126,11 @@ async function ensureAsset(
   // through the Upload API and reference the upload; remote srcs let Contentful fetch the URL.
   const file = src.startsWith("file:")
     ? {
-        contentType: "image/png",
+        // by extension: rasters are png, inline (data:) images keep their own type
+        contentType:
+          { svg: "image/svg+xml", jpg: "image/jpeg", webp: "image/webp", gif: "image/gif" }[
+            fileName.split(".").pop() ?? ""
+          ] ?? "image/png",
         fileName,
         uploadFrom: { sys: { type: "Link", linkType: "Upload", id: await uploadLocal(src) } },
       }
