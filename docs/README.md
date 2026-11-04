@@ -52,6 +52,7 @@ Common patterns and utilities used throughout the codebase.
 | [Utilities](./patterns/utilities.md)                     | Helper functions for styling, dates, URLs, and more |
 | [Styling](./patterns/styling.md)                         | Design tokens and CSS Modules customization         |
 | [Optimization](./patterns/optimization.md)               | Personalization + analytics via ComponentResolver   |
+| [PIM Data](./patterns/pim-data.md)                       | Products: PIM owns facts, Contentful enhances       |
 
 ## Recommended Reading Order
 
