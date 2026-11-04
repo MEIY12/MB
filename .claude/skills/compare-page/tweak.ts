@@ -37,7 +37,7 @@ if (!sourceUrl || !localPath || !f.variant!.length) {
   process.exit(1);
 }
 const width = Number(f.viewport);
-const out = f.out ?? `.xerox/${new URL(sourceUrl).hostname}/compare`;
+const out = f.out ?? `.xerox/${new URL(sourceUrl).hostname || "saved-copy"}/compare`;
 const localUrl = toLocalUrl(localPath);
 
 const browser = await chromium.launch();

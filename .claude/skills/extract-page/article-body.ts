@@ -4,11 +4,18 @@
  * section text is capped and loses structure; this keeps what a rich-text body needs. Feed the rows to
  * `.claude/skills/xerox-page/lib/richtext.ts` (rows -> Contentful rich text).
  *
- * Usage: bun run .claude/skills/extract-page/article-body.ts <url> <out.json>
+ * Usage: bun run .claude/skills/extract-page/article-body.ts <url> <out.json> [--html <saved.html>]
+ * --html reads a saved copy (SingleFile) instead of the live URL, for bot-blocked sites.
  */
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 
-const [url, out] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const hi = argv.indexOf("--html");
+const htmlFile = hi > -1 ? argv.splice(hi, 2)[1] : undefined;
+const [liveUrl, out] = argv;
+const url = htmlFile ? pathToFileURL(resolve(htmlFile)).href : liveUrl;
 const b = await chromium.launch();
 const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
 await p.goto(url, { waitUntil: "networkidle" });

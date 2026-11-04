@@ -12,6 +12,14 @@ Deterministic first step of `xerox-page`. Opens the URL at 1440px, scrolls to tr
 - `images[]` — each tagged `content`, `logo` or `skipped` (with `reason`: tracking pixel, tiny svg icon, icon-sized, tracking host, hidden chrome/mega-menu, …). Only `content` and `logo` get imported. SVG logos are kept (only SVGs under 16px are skipped); hidden images outside the header/footer are kept because they are usually inactive tab/accordion slides. Entries with `source: "raster"` are screenshots of Lottie/canvas/inline-SVG art (`rasters/*.png`, `file:` src). `natural` is the intrinsic size (SVGs are authored at display size; rasters are usually 2x the `rect`). `fromPanel` marks images that only appeared after clicking a tab/row (lazy tab screenshots, per-row illustrations). The **array index** is what `x.mwAt(n)` / `x.assetAt(n)` use and is only stable for one extract: re-extract into a new `outDir`, not over a folder that scripts already index into.
 - `theme` — computed body/h1/h2/link/button styles, most-used background and text colors, font families, loaded font faces.
 - `sections[]` — top-level blocks of `<main>` with headings, text, links, image count, background, and `surfaces[]` (colored cards/panels/bands inside the section: exact `rgb()` color, radius, rect; use these instead of sampling screenshots).
+- `sections[]` also carry **behaviour** that a screenshot cannot show, read from computed styles (nothing is scrolled or clicked). `behaviour[]` is the one-line summary per section; the detail is in:
+  - `stickyStacks[]` / `sticky[]` — elements pinned with `position: sticky|fixed`. A stack (3+ siblings pinned in one parent) reports `count`, `firstTop`, `topStep`, `firstWidth`, `widthStep`, `heights`, `pitch` and `runway` (height left in the parent after the last pinned element: why a static render shows a big empty gap). Rebuild the mechanism, don't pad the spacing.
+  - `gradients[]` — large (>=700x250) gradient backgrounds with the exact CSS string and rect; identical repeats (carousel overlays) collapse into `count`. A gradient taller than its section, or on a wrapper around several, is one backdrop shared by them.
+  - `hiddenText[]` / `hiddenMedia` — text and media that have layout but are not painted (opacity 0 on them or an ancestor): scroll-reveal that a saved copy or a fresh load has not triggered. They are real content, not missing content.
+  - `carousels[]` — rows of 3+ same-height items that spill outside a clipping ancestor: `total`, `visible`, `firstVisibleIndex`, `item` size, `gap`, `uniqueTexts` (loop clones make `total` > `uniqueTexts`). For transform-driven sliders `visible` can be 0; `note` says so.
+  - `type[]` — measured font size, weight, line-height, colour, alignment, max-width and rect for each heading and paragraph (first 14).
+  - `selected[]` — labels of the active tab / current item at capture time.
+  - `surfaces[]` also carry `shadow` and `border`, and the cap is now 24.
 - `sections[].media[]` — `<video>`, `<audio>` and `<iframe>` elements (kind, src, poster, rect). A section with a video is a **video**, not an image: tell `xerox-page` so it can raise the content-type question before planning.
 - `interactive[]` — every `[role=tab]` and `button[aria-expanded]` in `<main>` is clicked and its panel text recorded (`kind`, `label`, `y`, `panelText`, `panelImages`), so copy and pictures hidden behind tabs/accordions can be reproduced verbatim. Panel images are also merged into `images[]` (with `fromPanel`) so import-assets uploads them.
 - `chrome` — header/nav and footer links.
@@ -39,6 +47,16 @@ bun run .claude/skills/extract-page/extract-page.ts <url> [outDir] [--root "<css
 ```
 
 `--root` names the element whose direct children are the page's sections. The default (`main`, else `body`, descending through single-child wrappers) can pick a layout shell or a page-wide wrapper; if `sections` looks like one giant block or dozens of fragments, re-run with `--root`. The load gate is `load` plus a bounded 8s wait for network idle, so pages with chat widgets or beacons no longer hang the run.
+
+### Bot-blocked sites (exit 3)
+
+If the site serves headless Chromium an "Access Denied" / challenge page (HTTP error, block phrases in the title or a short body, or an almost empty page), the script writes **nothing**, prints how to capture the page, and exits **3**. It never retries with spoofed headers or stealth tricks. The SE saves the page from their own browser with the SingleFile extension (backup: Chrome "Save Page As → Webpage, Complete") to `.xerox/<host>/<slug>/source.html`; re-running the same command picks it up. Or point at any file:
+
+```
+bun run .claude/skills/extract-page/extract-page.ts [<url>] --html <saved.html> [--url <original-url>]
+```
+
+`--url` names the original page (it drives `<host>/<slug>`, link resolution and the `globalSettings.domain` check); if omitted it is read from SingleFile's `url:` header comment. Scripts are gone from a saved copy, so tab/accordion panels are read statically via `aria-controls` (hidden panels stay in the DOM) instead of clicked, and `data:` images (also CSS backgrounds) are decoded to `rasters/data-N.*` as usual. `article-body.ts` takes the same `--html <file>`.
 
 Read the printed skipped-image count; review `images[]` skips if something important is missing.
 

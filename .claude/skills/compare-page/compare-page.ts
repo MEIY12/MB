@@ -46,7 +46,7 @@ if (!sourceUrl || !localArg) {
   process.exit(1);
 }
 const localUrl = localArg.startsWith("/") ? `http://localhost:3000${localArg}` : localArg;
-const outDir = outArg ?? join(".xerox", new URL(sourceUrl).hostname, "compare");
+const outDir = outArg ?? join(".xerox", new URL(sourceUrl).hostname || "saved-copy", "compare");
 // Optional pass/fail gate. Off by default: pixel % is dominated by text drift and art/crop differences, so a fixed bar like 2% is not reachable on real pages.
 const maxPercent = flags.max ? Number(flags.max) : Infinity;
 const BAND = 400;

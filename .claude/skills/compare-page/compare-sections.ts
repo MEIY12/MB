@@ -20,7 +20,8 @@
  *     [--viewport=1440] [--base=http://localhost:3000] [--compare=<dir>]
  */
 import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import pixelmatch from "pixelmatch";
 import { type Page, chromium } from "playwright";
 import { PNG } from "pngjs";
@@ -102,7 +103,11 @@ async function measure(url: string) {
   await page.close();
   return { ys, height };
 }
-const src = await measure(extract.url);
+// A saved copy (bot-blocked source, see extract-page) stands in for the live URL.
+const savedCopy = join(folder, "source.html");
+const src = await measure(
+  existsSync(savedCopy) ? pathToFileURL(resolve(savedCopy)).href : extract.url
+);
 const loc = await measure(base + localPath);
 await browser.close();
 

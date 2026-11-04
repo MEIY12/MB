@@ -36,7 +36,7 @@ if (!sourceUrl || !localPath) {
   );
   process.exit(1);
 }
-const out = f.out ?? `.xerox/${new URL(sourceUrl).hostname}/compare`;
+const out = f.out ?? `.xerox/${new URL(sourceUrl).hostname || "saved-copy"}/compare`;
 const localUrl = toLocalUrl(localPath);
 
 const browser = await chromium.launch();
