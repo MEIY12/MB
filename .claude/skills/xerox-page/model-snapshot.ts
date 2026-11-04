@@ -17,6 +17,7 @@
  *   --json <id>    print that type's LIVE `fields` array as JSON, ready to paste into the Contentful
  *                  MCP `update_content_type` (it REPLACES the whole array: send every field, plus
  *                  your edit). Keeps only what the API needs (no disabled/omitted noise).
+ *                  To apply an edit without hand-editing the array, use model-patch.ts.
  *
  * Usage:
  *   bun run .claude/skills/xerox-page/model-snapshot.ts [--live | --diff] [--type collection] [--all]
@@ -24,6 +25,8 @@
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+
+import { cleanFields } from "./lib/model";
 
 type Validation = {
   size?: { min?: number; max?: number };
@@ -101,25 +104,7 @@ if (has("json")) {
     console.error(`No content type "${id}" in the live space.`);
     process.exit(1);
   }
-  const clean = t.fields.map((f) => {
-    const o: Record<string, unknown> = {
-      id: f.id,
-      name: f.name,
-      type: f.type,
-      required: !!f.required,
-      localized: !!f.localized,
-    };
-    if (f.linkType) o.linkType = f.linkType;
-    if (f.validations?.length) o.validations = f.validations;
-    if (f.items) {
-      o.items = { type: f.items.type } as Record<string, unknown>;
-      if (f.items.linkType) (o.items as Record<string, unknown>).linkType = f.items.linkType;
-      if (f.items.validations?.length)
-        (o.items as Record<string, unknown>).validations = f.items.validations;
-    }
-    if (f.defaultValue) o.defaultValue = f.defaultValue;
-    return o;
-  });
+  const clean = cleanFields(t.fields);
   console.log(JSON.stringify(clean));
   process.exit(0);
 }

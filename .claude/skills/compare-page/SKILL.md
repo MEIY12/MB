@@ -67,6 +67,14 @@ bun run .claude/skills/compare-page/section-offsets.ts /en-US/home .xerox/<host>
 
 ## Anchors (the reference for heights)
 
+### scroll-check.ts (behaviour, not pixels)
+
+Does the page move on its own? Scrolls to `--y` (default 1500), samples `scrollY` every `--every` ms (default 3500) for `--samples` samples, and exits 1 if it changed. Catches carousels/tabs that call `scrollIntoView()` (which scrolls the window) and focus or layout jumps. Screenshots can't show this.
+
+```bash
+bun run .claude/skills/compare-page/scroll-check.ts http://localhost:3000/<locale>/<path> [--y 1500] [--every 3500] [--samples 5] [--viewport 1440]
+```
+
 ### check.ts, tweak.ts (preferred)
 
 `check.ts` does what `anchors.ts`, `heading-diff.ts` and `align-audit.ts` do, in one browser session, and caches the source measurement so repeat runs only load localhost:

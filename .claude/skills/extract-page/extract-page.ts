@@ -592,6 +592,44 @@ const data = await page.evaluate((a) => {
     document.querySelector(`meta[name="${n}"], meta[property="${n}"]`)?.getAttribute("content") ??
     null;
 
+  // ---- Page surfaces ---------------------------------------------------
+  // Wide, tall elements with a gradient or a non-white fill, INCLUDING ancestors of several
+  // sections (the per-section `gradients[]` only sees descendants). A dark band that runs behind
+  // a hero, a tile row, a carousel and a stack is one element here. Pseudo-elements are checked
+  // too (a fill is often on ::before). Identical repeats collapse into `count`.
+  const surfaceMap = new Map<string, Record<string, unknown>>();
+  for (const e of document.querySelectorAll("body *")) {
+    const r = e.getBoundingClientRect();
+    if (r.width < window.innerWidth * 0.9 || r.height < 400) continue;
+    for (const pseudo of [null, "::before", "::after"] as const) {
+      const cs = getComputedStyle(e, pseudo);
+      if (pseudo && (cs.content === "none" || cs.display === "none")) continue;
+      const bg = cs.backgroundColor;
+      const filled = bg !== "rgba(0, 0, 0, 0)" && bg !== "rgb(255, 255, 255)";
+      const gradient = cs.backgroundImage.includes("gradient");
+      if (!filled && !gradient) continue;
+      const rect = {
+        x: Math.round(r.left),
+        y: Math.round(r.top + window.scrollY),
+        w: Math.round(r.width),
+        h: Math.round(r.height),
+      };
+      const key = `${pseudo}|${bg}|${cs.backgroundImage}|${rect.y}|${rect.h}`;
+      const hit = surfaceMap.get(key);
+      if (hit) (hit.count as number)++;
+      else
+        surfaceMap.set(key, {
+          selector: `${e.tagName.toLowerCase()}${pseudo ?? ""}${typeof e.className === "string" && e.className ? "." + e.className.trim().split(/\s+/)[0] : ""}`,
+          backgroundColor: filled ? bg : null,
+          backgroundImage: gradient ? cs.backgroundImage.slice(0, 400) : null,
+          position: cs.position,
+          count: 1,
+          ...rect,
+        });
+    }
+  }
+  const pageSurfaces = [...surfaceMap.values()].slice(0, 24);
+
   return {
     meta: {
       title: document.title,
@@ -604,9 +642,22 @@ const data = await page.evaluate((a) => {
     images,
     theme,
     sections,
+    pageSurfaces,
     chrome: { header: linksOf("header, nav"), footer: linksOf("footer") },
   };
 }, evalArgs);
+
+// Which sections does each page surface cover? A surface that covers 2+ sections is a shared
+// backdrop: build those sections transparent inside ONE wrapper with this fill (see lessons.md).
+{
+  type Box = { y: number; h: number };
+  const secs = (data.sections as { rect?: Box }[]).map((s) => s.rect);
+  for (const surf of data.pageSurfaces as (Box & { spansSections?: number[] })[]) {
+    surf.spansSections = secs.flatMap((r, i) =>
+      r && r.y < surf.y + surf.h && r.y + r.h > surf.y ? [i] : []
+    );
+  }
+}
 
 // ---- Rasterize media with no image URL --------------------------------------
 // Lottie/canvas/inline-SVG illustrations (hero art, product shots) have no file to import.
