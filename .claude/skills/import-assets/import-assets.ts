@@ -43,7 +43,6 @@ const extract = JSON.parse(readFileSync(extractPath, "utf8")) as {
   url: string;
   images: { src: string; alt: string; kind: string; caption?: string }[];
 };
-const pageSlug = basename(dirname(extractPath));
 
 const CMA_BASE = "https://api.contentful.com";
 const envPath = `/spaces/${spaceId}/environments/${environmentId}`;
@@ -194,7 +193,7 @@ for (const img of wanted) {
   try {
     const assetNew = await ensureAsset(assetId, img.src, label, img.alt);
     const fields: Record<string, unknown> = {
-      internalName: loc(`Xerox: ${pageSlug} – ${label}`.slice(0, 248) + ` ·${hash.slice(0, 6)}`),
+      internalName: loc(label.slice(0, 248) + ` ·${hash.slice(0, 6)}`),
       image: loc({ sys: { type: "Link", linkType: "Asset", id: assetId } }),
       textOverlay: loc("Align left"),
     };

@@ -14,7 +14,7 @@ Light theme only. `.dark` is not touched — apply a dark theme only when the us
 
 ## Fonts: exact match or stop
 
-Source font families are looked up in Google Fonts' public metadata. An exact family match is used automatically. If there is none, **nothing is written**, the script exits 2 and prints popular same-category fonts. That is a stop-and-ask point: pick the closest font (compare category, weight, width, x-height with the source screenshot), confirm with the user, then re-run with `--body "<Font>"` and/or `--heading "<Font>"`.
+Source font families are looked up in Google Fonts' public metadata. An exact family match is used automatically. If there is none, **nothing is written**, the script exits 2 and prints popular same-category fonts. The caller decides: under `xerox-page` the default is to take the closest font without asking; used alone, confirm with the user. Pick the closest font (compare category, weight, width, x-height with the source screenshot), then re-run with `--body "<Font>"` and/or `--heading "<Font>"`.
 
 ## Usage
 

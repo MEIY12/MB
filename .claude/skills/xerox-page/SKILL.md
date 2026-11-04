@@ -21,16 +21,18 @@ The pixel % is a trend line, not the goal, and **2% is not reachable on real pag
 
 ## Time log
 
-Record where the run goes, so the next one can be tuned from numbers. Mark the **end** of each activity with the label for what just finished (the time since the previous mark is attributed to it): `bun run .claude/skills/xerox-page/phase.ts .xerox/<host>/<slug> <label>`. First mark is `start`. Labels (reuse them so repeats add up): `asked-user`, `extract`, `assets`, `theme`, `plan`, `model`, `components`, `entries`, `fan-out`, `build`, `compare`, `fix`, `report`. One short Bash call each; don't narrate them. Step 8 prints `phase.ts <dir> --summary` in the report.
+Record where the run goes, so the next one can be tuned from numbers. Mark the **end** of each activity with the label for what just finished (the time since the previous mark is attributed to it): `bun run .claude/skills/xerox-page/phase.ts .xerox/<host>/<slug> <label>`. First mark is `start`. Labels are listed in `phase.ts`'s header; reuse them so repeats add up. One short Bash call each; don't narrate them. Step 8 prints `phase.ts <dir> --summary` in the report.
 
 ## Order of work (by impact)
 
-1. **Setup that makes numbers trustworthy:** production server, port cleared, full extract (rasters, interactive text, logos).
-2. **Look at the source** (see [Working efficiently](#working-efficiently)) before planning: the extract's text doesn't show card shapes, alignment, or which sections are really one component. Also check `sections[].media` in `extract.json`: a `<video>`/`<audio>`/`<iframe>` is a video, not an image.
-3. **Global look** (design-system pass): spacing, heading scale, buttons, container. This moved the diff more than anything else. Check the container at **two widths: 1440 and ≥1867** (Tailwind's default `container` steps up to 96rem at the 2xl breakpoint, so a page that matches at 1440 can be 250px too wide on a big monitor).
-4. **Name what every section _is_, then write the plan** (see [Model the thing, not the look](#model-the-thing-not-the-look)): a noun per section first, an existing type or a flagged gap second, layouts and model changes third, all decided in one pass. This happens **before** the up-front questions in step 0, so every new type and every stretch of a type goes to the user in that single round, not into the report afterwards.
-5. **Build one section end to end**, compare it with `compare-sections.ts`, and fix the pattern before batching the rest. A wrong assumption (padding, heading size, card shape) then costs one section, not twenty.
-6. **Details last:** pills, icons, nav search, small alignments.
+Run order against the numbered [Steps](#steps): 0 (preconditions only) → 1 → 2 → 0 (the up-front questions) → 3–5 → 6 → 7 → 8. The list below is the same order by what matters most.
+
+1. **Setup that makes numbers trustworthy** (step 0 preconditions, step 1): production server, port cleared, full extract (rasters, interactive text, logos).
+2. **Look at the source** (step 1; see [Working efficiently](#working-efficiently)) before planning: the extract's text doesn't show card shapes, alignment, or which sections are really one component. Also check `sections[].media` in `extract.json`: a `<video>`/`<audio>`/`<iframe>` is a video, not an image.
+3. **Global look** (step 6a, design-system pass): spacing, heading scale, buttons, container. This moved the diff more than anything else. Check the container at **two widths: 1440 and ≥1867** (Tailwind's default `container` steps up to 96rem at the 2xl breakpoint, so a page that matches at 1440 can be 250px too wide on a big monitor).
+4. **Name what every section _is_, then write the plan** (steps 2 and 6b; see [Model the thing, not the look](#model-the-thing-not-the-look)): a noun per section first, an existing type or a flagged gap second, layouts and model changes third, all decided in one pass. This happens **before** the up-front questions (step 0, second half), so every new type and every stretch of a type goes to the user in that single round, not into the report afterwards.
+5. **Build one section end to end** (6d), compare it with `compare-sections.ts`, and fix the pattern before batching the rest. A wrong assumption (padding, heading size, card shape) then costs one section, not twenty.
+6. **Details last** (step 7): pills, icons, nav search, small alignments.
 
 ## Model the thing, not the look
 
@@ -96,7 +98,9 @@ Everything else: decide, and append one line to `.xerox/<host>/<slug>/decisions.
 
 ## Steps
 
-### 0. Preconditions
+### 0. Preconditions, then the up-front questions
+
+Two halves with steps 1–2 between them: do the preconditions now, run steps 1 and 2, then ask the questions.
 
 - Mark `phase.ts … start` (see [Time log](#time-log)). `.env` has Contentful credentials; Chromium installed (`bunx playwright install chromium`); a **production** server on :3000 via `bash .claude/skills/xerox-page/serve.sh` (see Rules of the road). Rebuild after every component change (`serve.sh`); content changes need no rebuild (`serve.sh --no-build` or nothing).
 - Run `bun run .claude/skills/xerox-page/model-snapshot.ts --diff` to see how the connected space differs from the seed model.
@@ -186,7 +190,13 @@ Run after one section is proven. One message, all agents in parallel, `general-p
 - **Split** the remaining sections into 3-5 groups by shared components, so no two agents restyle the same file (e.g. case-study cards / icon columns + stats + closing / quotes + resources + logo wall / tabs + accordions). Give each a script prefix (`10-`, `20-`, …) **and an entry-id prefix** (`xh-hero-*`, `xh-stack-*`) so two agents never upsert the same id; write both in `brief.md`. After the fan-out, check the scripts and the space for duplicate ids and `internalName`s before assembling.
 - **Brief each with:** the live URL and goal, `AGENTS.md`, `plan.md`, `decisions.md`, a worked example script (`02-…ts`), the source band images to Read (`compare/1440/strips/source-N.png`, band N = y 1500N..1500(N+1)) and the image-sheet indices, content width / container / colours, and the rules below.
 - **Source measurements:** point every agent at `bun run .claude/skills/compare-page/inspect-source.ts "<text in the section>" --src <source url or file>` (rect, fonts, colours, radius, shadow, padding of the section and its children). Briefs that say "match the screenshot" yield approximations; briefs with measured numbers converge. **File ownership:** list in each brief the files that agent alone may edit (its components and configs, its scripts) and the shared files it must not touch (`collection.tsx`, `collection-layouts.tsx`, `layout-registry.ts`, `config.ts`, `globals.css`); agents report layout needs and you apply them. Register new content types (`content-type-ids.ts`, `configs/index.ts`) and scaffold placeholder components/configs yourself before launching, so no two agents edit the registry. Settle theme-level concerns before launching, because agents can report them but not edit shared files: a surface that spans two collections, carousel card width, how a callToAction with media registers.
-- **Agent rules:** write components, configs and an idempotent entry script, and RUN the script. Verify only with `bunx tsc --noEmit -p .` and `bunx prettier --write <touched files>`. **Never** run `serve.sh` / `build` / dev server / `compare-page.ts`, never touch git, never change the content model (report needs: field, cap or allowed-type) and never edit page `content` order. Prefer new files; edit shared files (`collection.tsx`, `layout-registry.ts`, `configs/*`, `globals.css`, `ui/*`) only with small exact-string inserts after re-reading. **Read-only checks are allowed** against the server the lead already built (`:3000`): after writing and running their entry script, an agent can run `bun run .claude/skills/compare-page/check.ts <url> <path> --no-cache --viewports 1440` and `strips.ts` to see their section's heading drift. Entry (data) changes show up immediately; their component changes do not until the lead rebuilds, so for those they report and the lead checks. Report in under 250 words: top-level entry IDs in page order, files changed, shared-file edits, model needs, stubs, guesses, approximations. Also tell them: keep each file compiling at every save (a type-checking stop hook fails on half-written files); verify with `bunx eslint <files>` as well as `tsc` (the `react-hooks/rules-of-hooks` rule catches `if (x) return …` before a hook call, which two agents wrote); write shared context once in `.xerox/<host>/<slug>/brief.md` and point each agent at it instead of repeating it; items inside collections are wrapped in a `display: contents` element, so CSS like `:first-child` on a grid must target the wrapper's child too (`[&>:first-child>*]`); and **open every image they save** (logo crops were mislabeled once). When copy exceeds a field cap, report it: never truncate text to fit (one agent cut two teasers with "…").
+- **Agent rules:** write components, configs and an idempotent entry script, and RUN the script. Verify only with `bunx tsc --noEmit -p .`, `bunx eslint <files>` and `bunx prettier --write <touched files>`. Never run `serve.sh` / `build` / dev server / `compare-page.ts`, never touch git, never change the content model (report needs: field, cap or allowed-type) and never edit page `content` order. Prefer new files; edit shared files (`collection.tsx`, `layout-registry.ts`, `configs/*`, `globals.css`, `ui/*`) only with small exact-string inserts after re-reading.
+  - **Read-only checks are allowed** against the server the lead already built (`:3000`): after running their entry script, an agent can run `check.ts <url> <path> --no-cache --viewports 1440` and `strips.ts` to see their section's heading drift. Entry (data) changes show up immediately; component changes do not until the lead rebuilds, so for those they report and the lead checks.
+  - **Keep each file compiling at every save** (a type-checking stop hook fails on half-written files). `react-hooks/rules-of-hooks` catches `if (x) return …` before a hook call, which two agents wrote.
+  - **Items inside collections sit in a `display: contents` wrapper**, so CSS like `:first-child` on a grid must target the wrapper's child too (`[&>:first-child>*]`).
+  - **Open every image they save** (logo crops were mislabeled once). When copy exceeds a field cap, report it: never truncate text to fit (one agent cut two teasers with "…").
+  - **Shared context goes once in `.xerox/<host>/<slug>/brief.md`**; each prompt points at it instead of repeating it.
+  - **Report in under 250 words:** top-level entry IDs in page order, files changed, shared-file edits, model needs, stubs, guesses, approximations.
 - **You (lead) then:** apply the reported model needs in one round per type, re-run scripts that were blocked on them, write `99-assemble.ts` (one script owns `uniquePage.content` order), `tsc`, one `serve.sh`, one compare, and iterate. Agents can't see renders, so expect a polish pass: do it by the `compare-sections` table, biggest |Δh| first. Do a quick render check (scrolled screenshot, see `lessons.md`) as soon as the first agent returns (one build, one strip of its section) rather than after all five: wrong assumptions repeat across agents otherwise. Rule out the cheap errors first: logos matched to the right people, quote marks not doubled, text colour on dark surfaces (the rich-text styles override inherited colours, so set the colour on the paragraphs explicitly).
 - Agents' prettier runs can reformat neighbours' files; ignore formatting-only diffs.
 
@@ -238,14 +248,11 @@ After each run, run `check.ts` (below; it replaces running `anchors.ts`, `headin
 
 ### Working efficiently
 
-The short version; trigger → fix entries for specific symptoms are in [`lessons.md`](./lessons.md) (read it when something misbehaves, and add to it in the same shape).
+Model rounds, scripted entries and fan-out are covered in Rules of the road and step 6. Symptom → fix entries are in [`lessons.md`](./lessons.md) (read it when something misbehaves, and add to it in the same shape). Beyond those:
 
-- **Look at the source before planning** (`compare-page` once, then `strips.ts`), so model changes land in one batch.
-- **One model round per type**, and a caps pass during planning (`model-snapshot.ts --live`).
-- **Script the entries**; batch fixes per rebuild; `--no-build` for content-only changes.
-- **Measure with heading anchors** (`anchors.ts`, `heading-diff.ts`) at 1440 and 390; the whole-page % is a trend line.
+- **Look at the source before planning:** run `compare-page` once after the theme step (the local route can be empty; you only need `compare/1440/source.png`), then `strips.ts` for ~1,500px bands to Read. Planning from extracted text alone finds the real layouts late and changes the model in several rounds.
+- **Measure with heading anchors** (`check.ts`, `anchors.ts`, `heading-diff.ts`) at 1440 and 390; the whole-page % is a trend line.
 - **Probe computed margins before touching a spacing token**, and set `my-0` on every new `<section>`.
-- **Fan out only after one section is proven.**
 
 ### Saved-copy mode (bot-blocked sites)
 
@@ -258,7 +265,7 @@ With `source.html` in `.xerox/<host>/<slug>/` (or `--html <file> [--url <origina
 
 ### Known limits
 
-Mobile `compare-sections.ts` crashes at `--viewport=390`; subagents can't render, so visual defects surface only in the lead's compare after fan-out. Extractor coverage on unfamiliar sites, and the `--root` escape hatch, are in `lessons.md` → "Extractor coverage". A bot-blocked source can only be recreated from a saved copy (hard stop 5): no hover menus, and the diff is against the saved render.
+Subagents can't render, so visual defects surface only in the lead's compare after fan-out. Extractor coverage on unfamiliar sites, and the `--root` escape hatch, are in `lessons.md` → "Extractor coverage". A bot-blocked source can only be recreated from a saved copy (hard stop 5): no hover menus, and the diff is against the saved render.
 
 ### 8. Report
 

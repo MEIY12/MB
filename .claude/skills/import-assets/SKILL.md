@@ -8,7 +8,7 @@ description: Uploads the content images and logo found by extract-page to Conten
 Takes `extract.json` from `extract-page` and, for every image tagged `content` or `logo`:
 
 1. Creates an asset by Contentful fetching the source URL (no local download), processes it, and publishes it.
-2. Creates and publishes a `mediaWrapper` entry: `internalName` (`Xerox: <slug> – <alt>`), `image` link, `altText` (≤150 chars), `caption` (only if ≤50 chars), `textOverlay` "Align left". `focalPoint` is left empty.
+2. Creates and publishes a `mediaWrapper` entry: `internalName` (the alt text or file name, no tool or page prefix), `image` link, `altText` (≤150 chars), `caption` (only if ≤50 chars), `textOverlay` "Align left". `focalPoint` is left empty.
 
 Writes `assets.json` beside `extract.json`: `{ locale, mapping: { <src>: { assetId, mediaWrapperId, kind, reused } }, notes }`.
 

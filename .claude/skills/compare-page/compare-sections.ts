@@ -116,12 +116,14 @@ const readPng = (p: string) => (existsSync(p) ? PNG.sync.read(readFileSync(p)) :
 const srcPng = readPng(join(compareDir, String(viewport), "source.png"));
 const locPng = readPng(join(compareDir, String(viewport), "local.png"));
 
-function crop(png: PNG, y: number, h: number): PNG {
-  const out = new PNG({ width: png.width, height: h });
+// Both crops use the narrower screenshot's width: at 390 the local page can overflow sideways and
+// produce a wider PNG, and pixelmatch throws "Image sizes do not match" on unequal sizes.
+function crop(png: PNG, y: number, h: number, width = png.width): PNG {
+  const out = new PNG({ width, height: h });
   out.data.fill(255);
   const top = Math.max(0, y);
   const rows = Math.max(0, Math.min(h - (top - y), png.height - top));
-  if (rows > 0) PNG.bitblt(png, out, 0, top, png.width, rows, 0, top - y);
+  if (rows > 0) PNG.bitblt(png, out, 0, top, width, rows, 0, top - y);
   return out;
 }
 
@@ -138,8 +140,9 @@ for (const [n, i] of matched.entries()) {
   let diff: number | null = null;
   if (srcPng && locPng && sh > 0) {
     const H = Math.max(sh, lh);
-    const a = crop(srcPng, sy, H);
-    const b = crop(locPng, ly, H);
+    const W = Math.min(srcPng.width, locPng.width);
+    const a = crop(srcPng, sy, H, W);
+    const b = crop(locPng, ly, H, W);
     const bad = pixelmatch(a.data, b.data, null, a.width, a.height, { threshold: 0.1 });
     diff = (bad / (a.width * a.height)) * 100;
   }
