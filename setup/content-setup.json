@@ -84,7 +84,7 @@
           "id": "value",
           "name": "Value",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -429,7 +429,7 @@
           "id": "copyright",
           "name": "Copyright",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -544,7 +544,7 @@
           "id": "label",
           "name": "Label",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -572,7 +572,7 @@
           "id": "description",
           "name": "Description",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -755,7 +755,7 @@
           "id": "title",
           "name": "Title",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": true,
           "validations": [
           ],
@@ -780,7 +780,7 @@
           "id": "teaser",
           "name": "Teaser",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -950,7 +950,7 @@
           "id": "title",
           "name": "Title",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -983,7 +983,7 @@
           "id": "message",
           "name": "Message",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -1087,7 +1087,7 @@
           "id": "siteSearchTerms",
           "name": "Site search terms",
           "type": "Array",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -1117,7 +1117,7 @@
           "id": "ogTitle",
           "name": "OG: Title",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -1134,7 +1134,7 @@
           "id": "ogDescription",
           "name": "OG: Description",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -1175,7 +1175,7 @@
           "id": "ogImageAltText",
           "name": "OG: Image alt text",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -1501,7 +1501,7 @@
           "id": "title",
           "name": "Title",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": true,
           "validations": [
           ],
@@ -1564,7 +1564,7 @@
           "id": "teaser",
           "name": "Teaser",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -1597,7 +1597,7 @@
           "id": "body",
           "name": "Body",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -1776,7 +1776,7 @@
           "id": "locationName",
           "name": "Location name",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": true,
           "validations": [
           ],
@@ -2039,7 +2039,7 @@
           "id": "role",
           "name": "Role",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -2067,7 +2067,7 @@
           "id": "shortBio",
           "name": "Short bio",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -2083,7 +2083,7 @@
           "id": "bio",
           "name": "Bio",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -2348,7 +2348,7 @@
           "id": "title",
           "name": "Title",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -2390,7 +2390,7 @@
           "id": "teaser",
           "name": "Teaser",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -2499,7 +2499,7 @@
           "id": "eventDescription",
           "name": "Event description",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -2677,7 +2677,7 @@
           "id": "title",
           "name": "Title",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": true,
           "validations": [
             {
@@ -2722,7 +2722,7 @@
           "id": "challenge",
           "name": "Challenge",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -2738,7 +2738,7 @@
           "id": "outcome",
           "name": "Outcome",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -2808,7 +2808,7 @@
           "id": "editorializedStory",
           "name": "Editorialized story",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -2982,7 +2982,7 @@
           "id": "quote",
           "name": "Quote",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -3094,7 +3094,7 @@
           "id": "title",
           "name": "Title",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": true,
           "validations": [
           ],
@@ -3119,7 +3119,7 @@
           "id": "teaser",
           "name": "Teaser",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -3135,7 +3135,7 @@
           "id": "body",
           "name": "Body",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -3305,7 +3305,7 @@
           "id": "heading",
           "name": "Heading",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -3321,7 +3321,7 @@
           "id": "introduction",
           "name": "Introduction",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -3514,7 +3514,7 @@
           "id": "unit",
           "name": "Unit",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -3530,7 +3530,7 @@
           "id": "label",
           "name": "Label",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -3609,7 +3609,7 @@
           "id": "label",
           "name": "Label",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -3734,7 +3734,7 @@
           "id": "heading",
           "name": "Heading",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -3745,7 +3745,7 @@
           "id": "body",
           "name": "Body",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -3956,7 +3956,7 @@
           "id": "heading",
           "name": "Heading",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -3967,7 +3967,7 @@
           "id": "body",
           "name": "Body",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -4160,7 +4160,7 @@
           "id": "heading",
           "name": "Heading",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -4171,7 +4171,7 @@
           "id": "message",
           "name": "Message",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -4306,7 +4306,7 @@
           "id": "question",
           "name": "Question",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -4317,7 +4317,7 @@
           "id": "answer",
           "name": "Answer",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -4576,7 +4576,7 @@
           "id": "heading",
           "name": "Heading",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -4592,7 +4592,7 @@
           "id": "introduction",
           "name": "Introduction",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -4861,7 +4861,7 @@
           "id": "title",
           "name": "Title",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": true,
           "validations": [
           ],
@@ -4886,7 +4886,7 @@
           "id": "teaser",
           "name": "Teaser",
           "type": "Text",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -5251,7 +5251,7 @@
           "id": "heading",
           "name": "Heading",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
           ],
@@ -5262,7 +5262,7 @@
           "id": "body",
           "name": "Body",
           "type": "RichText",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -5575,7 +5575,7 @@
           "id": "caption",
           "name": "Caption",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
@@ -5591,7 +5591,7 @@
           "id": "altText",
           "name": "Alt text",
           "type": "Symbol",
-          "localized": false,
+          "localized": true,
           "required": false,
           "validations": [
             {
