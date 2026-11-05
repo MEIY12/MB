@@ -34,4 +34,4 @@ This is **not idempotent** — every run creates a new space. If `CONTENTFUL_SPA
 bun run .claude/skills/create-space/create-space.ts --name="Some Space Name"
 ```
 
-After it finishes, run `import-content-model` to populate the new space, then the other setup skills (`setup-apps`, `setup-content-timeline`, `setup-content-preview`, and optionally `setup-content-personalization`). Or use `setup-demo-space` to run the whole chain in one go.
+After it finishes, run `import-content-model` to populate the new space, then the other setup skills (`setup-apps`, `setup-content-timeline`, `setup-content-preview`, and optionally `setup-content-personalization` and `setup-content-workflow`). Or use `setup-demo-space` to run the whole chain in one go.

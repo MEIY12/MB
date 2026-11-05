@@ -18,10 +18,10 @@ Exit code is 0 unless you pass `--max <percent>` and a viewport exceeds it. The 
 ## Usage
 
 ```
-bun run .claude/skills/compare-page/compare-page.ts <sourceUrl> <localUrlOrPath> [outDir] [--viewports 1440,390] [--max 2] [--mask ".sel1,.sel2"] [--mask-chrome]
+bun run .claude/skills/compare-page/compare-page.ts <sourceUrl> <localUrlOrPath> [outDir] [--viewports 1440,390] [--max <percent>] [--mask ".sel1,.sel2"] [--mask-chrome]
 ```
 
-- `localUrlOrPath`: a path like `/en-US/blog/my-post` is prefixed with `http://localhost:3000` (serve a **production** build — `bun run build && bun run start`, clearing the port first; `next dev` never goes idle and self-reloads, and the script warns when it detects it; production HTML that merely references `turbopack-*.js` chunks is no longer misread as dev. The page must be published, not draft).
+- `localUrlOrPath`: a path like `/en-US/blog/my-post` is prefixed with `http://localhost:3000` (serve a **production** build — `bun run build && bun run start`, clearing the port first; `next dev` never goes idle and self-reloads, and the script warns when it detects it; production HTML that merely references `turbopack-*.js` chunks is not mistaken for dev. The page must be published, not draft).
 - `--mask`: extra CSS selectors hidden on both pages (carousels, tickers, ads — anything that never matches).
 - `--mask-chrome`: also hides header/nav/footer. Use when the site chrome was already recreated on an earlier page (see xerox-page), so the diff scores the content area.
 
@@ -68,7 +68,7 @@ bun run .claude/skills/compare-page/compare-sections.ts /en-US/home .xerox/<host
  13   5343/1242         5040/1082          -303   -160    6.0   one dynamic content platform
 ```
 
-- **Height** of a section is the distance to the next matched anchor, so it works however the local DOM is nested (unlike `section-offsets.ts`, which needs matching top-level elements).
+- **Height** of a section is the distance to the next matched anchor, so it works however the local DOM is nested.
 - **diff%** is the pixel mismatch of that section's crop, aligned on its anchor, taken from `<outDir>/<viewport>/source.png` and `local.png`: run `compare-page.ts` first and again after every rebuild or the crops are stale.
 - Unmatched rows are sections with no text (hairline dividers, art-only blocks).
 - Footer lines: sum of |Δh|, the 3 biggest height gaps and the 3 highest aligned mismatches. Fix the height gaps first.
@@ -116,11 +116,3 @@ bun run .claude/skills/compare-page/align-audit.ts <sourceUrl> <localPath> [--vi
 ```
 
 Use it once heights are close and before reporting: heights can match while the nav sits 60px right, a second column starts 20px early or the footer is too wide. Look for patterns (every nav link, every second column). Wrapped-text widths and carousels that start on a different item are noise.
-
-## section-offsets.ts (older)
-
-`section-offsets.ts` does the same job by matching the first line of each source section to a top-level local element. It is stricter and misses sections whose local DOM is split or wrapped differently; prefer `compare-sections.ts`.
-
-```
-bun run .claude/skills/compare-page/section-offsets.ts /en-US/home .xerox/<host>/<slug> [--base=http://localhost:3000]
-```

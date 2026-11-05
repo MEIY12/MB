@@ -13,7 +13,7 @@
  *       -> source | local per band over the whole page: strips/side-<i>.png
  *   ... --y0 4200 --y1 5400 [--local-offset 120]
  *       -> one source | local strip of that range (the local side starts `local-offset` px lower,
- *          use the Δy from section-offsets.ts to line a section up): strips/side-<y0>-<y1>.png
+ *          use the Δy from compare-sections.ts to line a section up): strips/side-<y0>-<y1>.png
  *
  * Prints the written paths, one per line, so you can open them with Read.
  */

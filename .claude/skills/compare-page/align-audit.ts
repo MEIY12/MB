@@ -28,7 +28,10 @@ for (const [name, url] of [
   ["src", sourceUrl],
   ["loc", local],
 ] as const) {
-  const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width, height: width < 600 ? 844 : 900 } });
+  const page = await browser.newPage({
+    reducedMotion: "reduce",
+    viewport: { width, height: width < 600 ? 844 : 900 },
+  });
   await page.goto(url, { waitUntil: "load", timeout: 60_000 });
   await page.waitForTimeout(1500);
   for (let y = 0; y < 30_000; y += 600) {

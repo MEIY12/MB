@@ -162,9 +162,14 @@ if (primary) {
   );
 }
 const radiusPx = parseFloat(ctas[0]?.radius ?? theme.button?.["border-radius"] ?? "");
-if (Number.isFinite(radiusPx) && radiusPx > 0 && radiusPx < 100) {
+if (Number.isFinite(radiusPx) && radiusPx > 0 && radiusPx <= 24) {
   tokens["--radius"] = `${+(radiusPx / 16).toFixed(3)}rem`;
   decisions.push(`--radius ${tokens["--radius"]} from CTA border-radius ${radiusPx}px`);
+} else if (Number.isFinite(radiusPx) && radiusPx > 24) {
+  // A pill button (large radius) would round every card; --radius is the card radius.
+  decisions.push(
+    `--radius kept at kernel default: CTA radius ${radiusPx}px looks like a pill; set --radius from a card's radius (sections[].surfaces) and make button.tsx pill-shaped`
+  );
 }
 
 // =============================================================================

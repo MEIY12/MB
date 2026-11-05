@@ -2,9 +2,7 @@
  * Compare Sections Script
  *
  * Per-section scoreboard. The whole-page pixel diff mostly measures cumulative offset (one
- * section 100px short makes everything below it "wrong"), and `section-offsets.ts` only matches
- * sections that happen to be top-level elements with the same text. This script instead anchors on
- * TEXT: for each source section (from extract.json) it finds where that section's first line sits
+ * section 100px short makes everything below it "wrong"). This script anchors on TEXT: for each source section (from extract.json) it finds where that section's first line sits
  * on the source page and on the local page, so the height of a section is "distance to the next
  * anchor" on both sides, whatever the DOM looks like. It then crops each section out of the two
  * full-page screenshots from compare-page, aligned on their anchors, and diffs just that crop.

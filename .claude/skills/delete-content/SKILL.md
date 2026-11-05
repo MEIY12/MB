@@ -5,35 +5,21 @@ description: Deletes entries and/or assets from a Contentful space — all of th
 
 # Delete Content
 
-Deletes entries and/or assets from a space, with no bearing on the content
-model itself (content types are untouched — see `delete-content-types` for
-that). This is a standalone, destructive cleanup script for clearing a space
-between demos or before a content-model change. It is deliberately **not**
-part of the `setup-demo-space` chain — run it directly, as a one-off, when
-you actually want to empty a space out.
+Deletes entries and/or assets from a space, with no bearing on the content model itself (content types are untouched — see `delete-content-types` for that). This is a standalone, destructive cleanup script for clearing a space between demos or before a content-model change. It is deliberately **not** part of the `setup-demo-space` chain — run it directly, as a one-off, when you actually want to empty a space out.
 
 ## What it does
 
 Runs `.claude/skills/delete-content/delete-content.ts`, which:
 
-1. Counts what's in scope (entries, assets, or both — optionally scoped to
-   one content type) and prints it in a confirmation banner.
+1. Counts what's in scope (entries, assets, or both — optionally scoped to one content type) and prints it in a confirmation banner.
 2. Requires you to type `DELETE` to proceed, unless `--yes` was passed.
 3. For each item in scope: unpublishes it if published, then deletes it.
-4. Retries on HTTP 429 (rate limit) with a fixed backoff — this script makes
-   far more requests than the provisioning skills, so it's the first one
-   likely to actually hit one.
-5. Reports a final count of entries/assets deleted, and warns (without
-   aborting) about any individual item that failed to delete.
+4. Retries on HTTP 429 (rate limit) with a fixed backoff — this script makes far more requests than the provisioning skills, so it's the first one likely to actually hit one.
+5. Reports a final count of entries/assets deleted, and warns (without aborting) about any individual item that failed to delete.
 
 ## ⚠ Destructive
 
-This is **irreversible** — deleted entries and assets cannot be restored
-via the API. Preview first with `--dry-run` (prints the banner, deletes
-nothing); then the confirmation prompt (or `--yes` for scripted use) is the
-only safety net. Double-check `CONTENTFUL_SPACE_ID`
-and `CONTENTFUL_ENVIRONMENT_ID` in `.env` before running this against
-anything you care about.
+This is **irreversible** — deleted entries and assets cannot be restored via the API. Preview first with `--dry-run` (prints the banner, deletes nothing); then the confirmation prompt (or `--yes` for scripted use) is the only safety net. Double-check `CONTENTFUL_SPACE_ID` and `CONTENTFUL_ENVIRONMENT_ID` in `.env` before running this against anything you care about.
 
 ## Prerequisites
 
@@ -65,10 +51,6 @@ bun run .claude/skills/delete-content/delete-content.ts --dry-run
 bun run .claude/skills/delete-content/delete-content.ts --yes
 ```
 
-`--content-type` and `--assets-only` can't be combined (assets have no
-content type). `--entries-only` and `--assets-only` can't be combined with
-each other.
+`--content-type` and `--assets-only` can't be combined (assets have no content type). `--entries-only` and `--assets-only` can't be combined with each other.
 
-If you also want to delete the content type definitions themselves (not
-just their entries), run `delete-content-types` afterward — it refuses to
-delete a content type while entries of that type still exist.
+If you also want to delete the content type definitions themselves (not just their entries), run `delete-content-types` afterward — it refuses to delete a content type while entries of that type still exist.

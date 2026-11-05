@@ -88,7 +88,10 @@ export async function sourceMeasure(
     const cached = JSON.parse(readFileSync(file, "utf8")) as Measure;
     if (cached.url === url && (!opts.boxes || Object.keys(cached.boxes).length > 0)) return cached;
   }
-  const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width, height: width < 600 ? 844 : 900 } });
+  const page = await browser.newPage({
+    reducedMotion: "reduce",
+    viewport: { width, height: width < 600 ? 844 : 900 },
+  });
   await load(page, url);
   const m = await measure(page, url, opts.boxes);
   await page.close();

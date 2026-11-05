@@ -42,7 +42,10 @@ const localUrl = toLocalUrl(localPath);
 
 const browser = await chromium.launch();
 const src = await sourceMeasure(browser, sourceUrl, width, { out });
-const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width, height: width < 600 ? 844 : 900 } });
+const page = await browser.newPage({
+  reducedMotion: "reduce",
+  viewport: { width, height: width < 600 ? 844 : 900 },
+});
 await load(page, localUrl);
 
 const variants = [

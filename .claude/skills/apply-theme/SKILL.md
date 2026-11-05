@@ -7,7 +7,7 @@ description: Applies the theme found by extract-page to this project — light-t
 
 Rewrites the project's theme from `extract.json`:
 
-- **`app/globals.css`** (`:root` only): `--background`, `--foreground`, `--card*`, `--popover*`, `--primary`, `--primary-hover` (8% darker), `--primary-foreground`, and `--radius` (from the button's border-radius). Primary is the first brand-like (saturated, not near-black/white) color among button background, link color and top backgrounds.
+- **`app/globals.css`** (`:root` only): `--background`, `--foreground`, `--card*`, `--popover*`, `--primary`, `--primary-hover` (8% darker), `--primary-foreground`, and `--radius` (from the button's border-radius; skipped above 24px, since a pill button would round every card — set it from a card's radius in `sections[].surfaces` and make `button.tsx` pill-shaped). Primary is the first brand-like (saturated, not near-black/white) color among button background, link color and top backgrounds.
 - **`app/layout.tsx`** + **`app/styles/theme-bridge.css`**: replaces Geist with the body Google Font (`--font-body-src` → `--font-sans`). If the h1 font differs, adds a heading font (`--font-heading-src`, plus a marked `@layer base` rule at the end of globals.css).
 
 Light theme only. `.dark` is not touched — apply a dark theme only when the user asks or the source has both modes (`hasDarkMode` in extract.json).

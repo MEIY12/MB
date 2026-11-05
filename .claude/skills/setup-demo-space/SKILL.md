@@ -1,6 +1,6 @@
 ---
 name: setup-demo-space
-description: Orchestrates full space setup for a new project-kernel fork — creates or reuses a Contentful space, imports the content model, and runs apps/timeline/preview/personalization setup, asking all required questions up front. Triggers on "set up this project", "provision this demo", "bootstrap this space", "run full setup", "set up everything".
+description: Orchestrates full space setup for a new project-kernel fork — creates or reuses a Contentful space, imports the content model, and runs apps/timeline/preview/personalization/workflow setup, asking all required questions up front. Triggers on "set up this project", "provision this demo", "bootstrap this space", "run full setup", "set up everything".
 ---
 
 # Setup Demo Space
@@ -26,7 +26,7 @@ Then, in the same up-front round — ask all of the below together (e.g. via `As
    - If set, ask: reuse this space, or create a new one?
    - If creating new (or none is set), ask for a space name.
 2. **Content:** Content model only, or content model + example content? (Maps to `--content-model-only`.)
-3. **Personalization:** Set up Contentful Personalization (Ninetailed) too? (yes/no — the other three provisioning skills below always run.)
+3. **Personalization:** Set up Contentful Personalization (Ninetailed) too? (yes/no — apps, timeline and preview below always run; workflow is asked separately.)
 4. **Content workflow:** Set up a content review workflow too? (yes/no.) If yes, in the same round:
    - Which content types should it apply to? Read `setup/content-setup.json`'s `contentTypes[]` (id + name) and ask via multi-select, with "All content types" as the default option.
    - Keep the default steps (In Progress → Needs Review → Ready to Publish — "Needs Review" gets an auto-assigned task notification) or supply a custom ordered, comma-separated list? (Plain question — this is free-form, not a fixed choice.)
@@ -42,7 +42,7 @@ Then, in the same up-front round — ask all of the below together (e.g. via `As
    - `setup-content-personalization` (`.claude/skills/setup-content-personalization/setup-content-personalization.ts`) — only if the user opted in.
    - `setup-content-workflow` (`.claude/skills/setup-content-workflow/setup-content-workflow.ts [--content-types=...] [--steps=...]`) — if the user opted in. If they **declined**, still run it with `--remove`: the imported content model can carry the Workflows sidebar widget, which would be broken without the app installed.
 
-Run each step with `Bash`, exactly as a user would run it manually. If a step fails, keep going with the remaining independent steps (steps 3's four scripts don't depend on each other) rather than aborting the whole run, but report the failure clearly.
+Run each step with `Bash`, exactly as a user would run it manually. If a step fails, keep going with the remaining independent steps (step 3's five scripts don't depend on each other) rather than aborting the whole run, but report the failure clearly.
 
 ## At the end
 

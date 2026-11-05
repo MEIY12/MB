@@ -19,22 +19,11 @@ Both are goals, equal to quality. Concretely: (1) fan out to subagents as soon a
 
 If the run drops something on purpose (a scroll runway, a widget), log it in `decisions.md` as `deliberate-delta[@1440]: -964 <reason>`: `check.ts` subtracts it and prints the remaining unexplained gap, which is what the finish line is judged on.
 
-The pixel % is a trend line, not the goal, and **2% is not reachable on real pages** (runs ended at ~12-19%, including one with an exact font). Text blocks a few pixels off, photo-band crops and overlays, animated or mobile-specific art and live content keep it up. Don't chase it. The target, stated in the plan: **every section within ~5% of its source height (checked with heading anchors at 1440 and 390), no missing or approximated sections (listed in the report), and a visual match on side-by-side strips.** Stop when that is met: more rounds on the % are wasted. If the font isn't on Google Fonts expect a few points more.
+The pixel % is a trend line, not the goal, and **2% is not reachable on real pages** (real runs end around 12-19%, even with an exact font). Text blocks a few pixels off, photo-band crops and overlays, animated or mobile-specific art and live content keep it up. Don't chase it. The target, stated in the plan: **every section within ~5% of its source height (checked with heading anchors at 1440 and 390), no missing or approximated sections (listed in the report), and a visual match on side-by-side strips.** Stop when that is met: more rounds on the % are wasted. If the font isn't on Google Fonts expect a few points more.
 
 ## Time log
 
 Record where the run goes, so the next one can be tuned from numbers. Mark the **end** of each activity with the label for what just finished (the time since the previous mark is attributed to it): `bun run .claude/skills/xerox-page/phase.ts .xerox/<host>/<slug> <label>`. First mark is `start`. Labels are listed in `phase.ts`'s header; reuse them so repeats add up. One short Bash call each; don't narrate them. Step 8 prints `phase.ts <dir> --summary` in the report.
-
-## Order of work (by impact)
-
-Run order against the numbered [Steps](#steps): 0 (preconditions only) → 1 → 2 → 0 (the up-front questions) → 3–5 → 6 → 7 → 8. The list below is the same order by what matters most.
-
-1. **Setup that makes numbers trustworthy** (step 0 preconditions, step 1): production server, port cleared, full extract (rasters, interactive text, logos).
-2. **Look at the source** (step 1; see [Working efficiently](#working-efficiently)) before planning: the extract's text doesn't show card shapes, alignment, or which sections are really one component. Also check `sections[].media` in `extract.json`: a `<video>`/`<audio>`/`<iframe>` is a video, not an image.
-3. **Global look** (step 6a, design-system pass): spacing, heading scale, buttons, container. This moved the diff more than anything else. Check the container at **two widths: 1440 and ≥1867** (Tailwind's default `container` steps up to 96rem at the 2xl breakpoint, so a page that matches at 1440 can be 250px too wide on a big monitor).
-4. **Name what every section _is_, then write the plan** (steps 2 and 6b; see [Model the thing, not the look](#model-the-thing-not-the-look)): a noun per section first, an existing type or a flagged gap second, layouts and model changes third, all decided in one pass. This happens **before** the up-front questions (step 0, second half), so every new type and every stretch of a type goes to the user in that single round, not into the report afterwards.
-5. **Build one section end to end** (6d), compare it with `compare-sections.ts`, and fix the pattern before batching the rest. A wrong assumption (padding, heading size, card shape) then costs one section, not twenty.
-6. **Details last** (step 7): pills, icons, nav search, small alignments.
 
 ## Model the thing, not the look
 
@@ -45,7 +34,7 @@ The content type says **what the content is** (a case study, a person, a video, 
 3. **Playable or embeddable media is its own thing.** Anything in `sections[].media[]` (video, audio, iframe) needs a type that holds the URL, a poster and what it is. A `callToAction` with a poster and a "Watch demo" link that goes nowhere is a lie, not a video. Raise it in step 0.
 4. **Context picks the layout, not the entry.** An entry carries no layout knowledge and its component must not branch on whether an optional field is filled (`if (icon) cardA else cardB`): that is a hidden presentation switch. Put the variation in the container (a `collection.layout` value, a page slot) and name layout values for the relationship ("feature grid", "logo wall", "featured stack"), not for a look ("Two Column", "Showcase").
 5. **Fields describe the thing.** `title`, `poster`, `videoUrl`, `role`, `eyebrow` are content. `layout`, `align`, `variant`, `columns` and anything shaped like "so it looks like the screenshot" are presentation: they belong in the container or the component. Ask of every field you add: would any other entry of this type also have it?
-6. **Stretch gate.** If you use a type for something its description says "Not for", or you need more than one repurposed field, mark the row **stretch** in the plan with the reason. Stretches are listed in the step 0 questions and in the report. Never present a stretch as a clean fit (an earlier plan called a play button over a poster image "a real promo").
+6. **Stretch gate.** If you use a type for something its description says "Not for", or you need more than one repurposed field, mark the row **stretch** in the plan with the reason. Stretches are listed in the step 0 questions and in the report. Never present a stretch as a clean fit.
 
 ## Plan table (write this in `plan.md` before any entry or component work)
 
@@ -123,7 +112,12 @@ Two halves with steps 1–2 between them: do the preconditions now, run steps 1 
 
 ### 1. Extract
 
-`bun run .claude/skills/extract-page/extract-page.ts <url>` → `.xerox/<host>/<slug>/extract.json`. Skim `sections`, `images` skips, `hasDarkMode`. Two things the extractor captures that plain text scraping misses: `images[].source === "raster"` (Lottie/canvas/inline-SVG art screenshotted to `rasters/*.png`; import-assets uploads them) and `interactive[]` (the text behind every tab and accordion row, found by clicking — use it verbatim instead of guessing hidden copy). For article pages (blog, guides) run `bun run .claude/skills/extract-page/article-body.ts <url> <out>/body.json`: section text is capped and flat, this keeps headings, inline links, lists, tables, blockquotes and embedded promos in order (convert with `lib/richtext.ts`). Also: `interactive[].panelImages` and `images[].fromPanel` (images revealed by each click, e.g. one screenshot per tab; they are added to `images[]` so import-assets uploads them), `images[].natural` (intrinsic size: SVGs are authored at display size, rasters are usually 2x), and `sections[].surfaces` (colored cards/bands with exact `rgb()` and radius: use these instead of sampling screenshots). Then run `bun run .claude/skills/extract-page/image-sheet.ts .xerox/<host>/<slug>` and Read the `images-sheet-*.png` files: numbered tiles show which image is which (the number is what `mwAt(n)` takes). Read the **Known gaps** at the bottom of `extract-page/SKILL.md` first: section text is capped, carousel logos/avatars are often base64 and skipped, and the source page height can change between loads. Inline `data:` images (logo marquees, avatar carousels) are decoded to `rasters/data-*.{png,svg}` and listed in `images[]` with `source: "data-uri"`; marquees repeat, so check the image sheet and name each by its alt text or the nearby name.
+`bun run .claude/skills/extract-page/extract-page.ts <url>` → `.xerox/<host>/<slug>/extract.json`. Field-by-field reference, bot-block handling and known gaps are in `extract-page/SKILL.md`; read its **Known gaps** first. Skim `sections`, `images` skips and `hasDarkMode`, then:
+
+- Use `interactive[]` verbatim for tab and accordion copy (found by clicking); use `images[].source === "raster"` / `"data-uri"` entries as-is (import-assets uploads them). Marquees repeat, so name each logo by its alt text or nearby name.
+- Check `sections[].media` (video/audio/iframe), `sections[].surfaces` (exact `rgb()` and radius; use these instead of sampling screenshots) and `images[].natural`.
+- Article pages (blog, guides): also run `bun run .claude/skills/extract-page/article-body.ts <url> <out>/body.json`; it keeps headings, inline links, lists, tables, blockquotes and embedded promos in order (convert with `lib/richtext.ts`).
+- Run `bun run .claude/skills/extract-page/image-sheet.ts .xerox/<host>/<slug>` and Read the `images-sheet-*.png` files: the tile number is what `mwAt(n)` takes.
 
 ### 2. Pick the content types (use the default if unsure)
 
@@ -149,17 +143,17 @@ Two halves with steps 1–2 between them: do the preconditions now, run steps 1 
 
 **Every section.** Fill in the plan table from [Model the thing, not the look](#model-the-thing-not-the-look): noun first, then the type using `docs/contentful/choosing-content-types.md` (source pattern → type → layouts that fit). Anything you map to `callToAction` needs a one-line reason that it is a promo with a button; anything that plays (video/audio/embed) is a gap until the user says otherwise.
 
-### 3. Site chrome (once per site)
+### 3. Import images
+
+`bun run .claude/skills/import-assets/import-assets.ts .xerox/<host>/<slug>` → `assets.json` maps each source URL to `assetId` / `mediaWrapperId`. Existing `xerox-*` items are reused, never overwritten. Report the skipped count to the user.
+
+### 4. Site chrome (once per site)
 
 Fetch `globalSettings` (via `getSettingsByName` or MCP `search_entries`). Compare `domain` to the source origin:
 
 - **Match** → chrome already done. Use `--mask-chrome` in compare-page.
-- **No match / kernel default** → first page: update `siteName` (must equal `DEFAULT_SETTINGS_NAME`, see Rules of the road), `logo` (use the `kind: "logo"` mediaWrapper/asset from step 4), `domain`, and navigation/footer entries from `extract.chrome`. Note the live caps (`primaryNavigation` 5, `navigationItem.children` 5) before counting nav items. Then diff with chrome included.
+- **No match / kernel default** → first page: update `siteName` (must equal `DEFAULT_SETTINGS_NAME`, see Rules of the road), `logo` (use the `kind: "logo"` mediaWrapper/asset from step 3), `domain`, and navigation/footer entries from `extract.chrome`. Note the live caps (`primaryNavigation` 5, `navigationItem.children` 5) before counting nav items. Then diff with chrome included.
 - **`domain` is a different real site** → take the default in the table above.
-
-### 4. Import images
-
-`bun run .claude/skills/import-assets/import-assets.ts .xerox/<host>/<slug>` → `assets.json` maps each source URL to `assetId` / `mediaWrapperId`. Existing `xerox-*` items are reused, never overwritten. Report the skipped count to the user.
 
 ### 5. Apply theme
 
@@ -236,7 +230,7 @@ When you derive something from another field instead of giving it its own (sideb
 bun run .claude/skills/compare-page/compare-page.ts <url> /<locale>/<path> .xerox/<host>/<slug>/compare [--mask-chrome] [--mask ".carousel"]
 ```
 
-After each run, run `check.ts` (below; it replaces running `anchors.ts`, `heading-diff.ts` and `align-audit.ts` separately) and optionally `bun run .claude/skills/compare-page/compare-sections.ts /<locale>/<path> .xerox/<host>/<slug>` — the per-section scoreboard. It anchors each source section on its first line of text, so a section's height is "distance to the next anchor" on both pages whatever the DOM looks like, and it diffs just that section's aligned crop. Per row: source vs local y/h, Δy, Δh and the aligned mismatch %. The whole-page % mostly measures cumulative offset (it went _up_ while correct sections were added), so fix by the `anchors.ts` step column (biggest first), then use this table to find which section's aligned % is worst. Rows that are only a hairline or spacer show as unmatched; that is expected. (`section-offsets.ts` is the older, stricter DOM-based version.) Re-run `compare-page.ts` first so the crops are fresh. To look at a section, cut a side-by-side instead of opening whole-page images: `bun run .claude/skills/compare-page/strips.ts .xerox/<host>/<slug>/compare --y0 <sourceY> --y1 <sourceY+h> --local-offset <Δy>` writes source | local for that range and prints the path to Read (`--side` does the whole page in bands; `--viewport 390` for mobile). Open `diff.png` only when hunting a specific band. Fix in this order — **height delta first** (wrong stacking/spacing/missing section), then the worst bands, then typography (font, weight, size, line-height), then color. Re-run after each fix. Add `--mask` only for regions that can never match (carousels, tickers, live widgets) and log each one. Stop when the finish line is met on both viewports (1440 and 390) — see Finish line — or at a stall (hard stop 3).
+After each run, run `check.ts` (below; it replaces running `anchors.ts`, `heading-diff.ts` and `align-audit.ts` separately) and optionally `bun run .claude/skills/compare-page/compare-sections.ts /<locale>/<path> .xerox/<host>/<slug>` — the per-section scoreboard. It anchors each source section on its first line of text, so a section's height is "distance to the next anchor" on both pages whatever the DOM looks like, and it diffs just that section's aligned crop. Per row: source vs local y/h, Δy, Δh and the aligned mismatch %. The whole-page % mostly measures cumulative offset (it went _up_ while correct sections were added), so fix by the `anchors.ts` step column (biggest first), then use this table to find which section's aligned % is worst. Rows that are only a hairline or spacer show as unmatched; that is expected. Re-run `compare-page.ts` first so the crops are fresh. To look at a section, cut a side-by-side instead of opening whole-page images: `bun run .claude/skills/compare-page/strips.ts .xerox/<host>/<slug>/compare --y0 <sourceY> --y1 <sourceY+h> --local-offset <Δy>` writes source | local for that range and prints the path to Read (`--side` does the whole page in bands; `--viewport 390` for mobile). Open `diff.png` only when hunting a specific band. Fix in this order — **height delta first** (wrong stacking/spacing/missing section), then the worst bands, then typography (font, weight, size, line-height), then color. Re-run after each fix. Add `--mask` only for regions that can never match (carousels, tickers, live widgets) and log each one. Stop when the finish line is met on both viewports (1440 and 390) — see Finish line — or at a stall (hard stop 3).
 
 **Autoplay and captures:** the compare tools emulate `prefers-reduced-motion`, so every autoplaying carousel must stop its timer under `usePrefersReducedMotion()` (`lib/use-reduced-motion.ts`); otherwise the capture catches a later slide and heights drift. `scroll-check.ts` does not emulate it, because it needs the ticks.
 
@@ -249,27 +243,6 @@ After each run, run `check.ts` (below; it replaces running `anchors.ts`, `headin
 - `compare-page.ts … --reuse-source` skips re-capturing the source when `compare/<width>/source.png` exists (the source doesn't change between iterations). Drop it after changing `--mask`/`--mask-chrome`, since masks are baked into the source shot.
 - `bun run .claude/skills/compare-page/check.ts <url> /<locale>/<path> --out .xerox/<host>/<slug>/compare [--align]`: heading drift + page height at 1440 and 390 (add `--align` for the left-edge/width audit) in one browser session. The source measurement is cached in `compare/<width>/source-measure.json`, so repeat runs only load localhost (a few seconds); `--refresh-source` re-measures it. Headings are matched by text, main-only, so sticky sidebars don't break it.
 - `bun run .claude/skills/compare-page/tweak.ts <url> /<locale>/<path> --out … --variant 'gap-7=:root{--page-gap:7rem}' --variant 'gap-9=:root{--page-gap:9rem}'`: injects each CSS variant into the running production page, re-measures and prints height Δ, last drift, Σ|step| and max|step| per variant, **no rebuild**. Use it for any spacing/size value (`--page-gap`, heading size, section padding), then write the winner into the code and rebuild once. Plain CSS only; Tailwind classes that weren't emitted by the build don't exist at runtime.
-
-### Working efficiently
-
-Model rounds, scripted entries and fan-out are covered in Rules of the road and step 6. Symptom → fix entries are in [`lessons.md`](./lessons.md) (read it when something misbehaves, and add to it in the same shape). Beyond those:
-
-- **Look at the source before planning:** run `compare-page` once after the theme step (the local route can be empty; you only need `compare/1440/source.png`), then `strips.ts` for ~1,500px bands to Read. Planning from extracted text alone finds the real layouts late and changes the model in several rounds.
-- **Measure with heading anchors** (`check.ts`, `anchors.ts`, `heading-diff.ts`) at 1440 and 390; the whole-page % is a trend line.
-- **Probe computed margins before touching a spacing token**, and set `my-0` on every new `<section>`.
-
-### Saved-copy mode (bot-blocked sites)
-
-With `source.html` in `.xerox/<host>/<slug>/` (or `--html <file> [--url <original>]`), `extract-page` and `article-body` read the saved file instead of the live site, and everything else follows from that:
-
-- Use `file:///<abs path>/source.html` wherever a step takes the source URL (`compare-page`, `check`, `anchors`, `heading-diff`, `align-audit`, `tweak`) and always pass `--out`/`outDir`, since a `file:` URL has no host to name the folder. `compare-sections` uses `source.html` in the folder automatically.
-- The diff compares against the saved render, not the live site: say so in the report ("source: saved copy") and under "Decided for you".
-- Scripts are stripped from a saved copy, so tabs and accordions can't be clicked. `interactive[]` is filled by reading each panel via `aria-controls` instead; anything that only exists after a script runs is not captured. Hover/dropdown content is often still in the file as hidden markup (check `navPanels[]` and grep `source.html`), so verify before logging a gap in `decisions.md`.
-- Ask the SE for specific panel text only if a section needs it.
-
-### Known limits
-
-Subagents can't render, so visual defects surface only in the lead's compare after fan-out. Extractor coverage on unfamiliar sites, and the `--root` escape hatch, are in `lessons.md` → "Extractor coverage". A bot-blocked source can only be recreated from a saved copy (hard stop 5): no hover menus, and the diff is against the saved render.
 
 ### 8. Report
 
@@ -293,3 +266,26 @@ Do **not** start this until the user has said the page looks right: a build in p
 - After editing `docs/contentful/choosing-content-types.md`, run `bun run .claude/skills/xerox-page/check-docs.ts`: it fails if a required-field or cap claim disagrees with `setup/content-setup.json`.
 - Never edit `setup/content-setup.json`. If the seed itself looks wrong or its type descriptions disagree with its fields (e.g. `banner` and `factoid` descriptions mention an eyebrow and a logo that the fields don't have), note it for the maintainer, who re-exports it from a migration (`docs/contributing-upstream.md`).
 - Leave the changes uncommitted and suggest a commit message.
+
+## Reference
+
+### Working efficiently
+
+Model rounds, scripted entries and fan-out are covered in Rules of the road and step 6. Symptom → fix entries are in [`lessons.md`](./lessons.md) (read it when something misbehaves, and add to it in the same shape). Beyond those:
+
+- **Look at the source before planning:** run `compare-page` once after the theme step (the local route can be empty; you only need `compare/1440/source.png`), then `strips.ts` for ~1,500px bands to Read. Planning from extracted text alone finds the real layouts late and changes the model in several rounds.
+- **Measure with heading anchors** (`check.ts`, `anchors.ts`, `heading-diff.ts`) at 1440 and 390; the whole-page % is a trend line.
+- **Probe computed margins before touching a spacing token**, and set `my-0` on every new `<section>`.
+
+### Saved-copy mode (bot-blocked sites)
+
+With `source.html` in `.xerox/<host>/<slug>/` (or `--html <file> [--url <original>]`), `extract-page` and `article-body` read the saved file instead of the live site, and everything else follows from that:
+
+- Use `file:///<abs path>/source.html` wherever a step takes the source URL (`compare-page`, `check`, `anchors`, `heading-diff`, `align-audit`, `tweak`) and always pass `--out`/`outDir`, since a `file:` URL has no host to name the folder. `compare-sections` uses `source.html` in the folder automatically.
+- The diff compares against the saved render, not the live site: say so in the report ("source: saved copy") and under "Decided for you".
+- Scripts are stripped from a saved copy, so tabs and accordions can't be clicked. `interactive[]` is filled by reading each panel via `aria-controls` instead; anything that only exists after a script runs is not captured. Hover/dropdown content is often still in the file as hidden markup (check `navPanels[]` and grep `source.html`), so verify before logging a gap in `decisions.md`.
+- Ask the SE for specific panel text only if a section needs it.
+
+### Known limits
+
+Subagents can't render, so visual defects surface only in the lead's compare after fan-out. Extractor coverage on unfamiliar sites, and the `--root` escape hatch, are in `lessons.md` → "Extractor coverage". A bot-blocked source can only be recreated from a saved copy (hard stop 5): no hover menus, and the diff is against the saved render.
