@@ -14,6 +14,8 @@
  * --refresh-source re-measure the source (do it if the source page itself changed)
  * --no-cache       never read or write the cache (use in parallel subagents sharing one out dir)
  */
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { chromium } from "playwright";
 
@@ -39,6 +41,20 @@ if (!sourceUrl || !localPath) {
 const out = f.out ?? `.xerox/${new URL(sourceUrl).hostname || "saved-copy"}/compare`;
 const localUrl = toLocalUrl(localPath);
 
+/**
+ * Height deltas the run chose on purpose (a dropped scroll runway, a removed widget), written
+ * in `decisions.md` next to the compare folder as `deliberate-delta[@1440]: -964 <reason>`
+ * (negative = local is meant to be shorter). Without a width it applies to every viewport.
+ */
+function deliberateDelta(width: number): number {
+  const file = join(out, "..", "decisions.md");
+  if (!existsSync(file)) return 0;
+  let sum = 0;
+  for (const m of readFileSync(file, "utf8").matchAll(/deliberate-delta(?:@(\d+))?:\s*(-?\d+)/gi))
+    if (!m[1] || Number(m[1]) === width) sum += Number(m[2]);
+  return sum;
+}
+
 const browser = await chromium.launch();
 for (const width of f.viewports!.split(",").map(Number)) {
   const [src, loc] = await Promise.all([
@@ -49,7 +65,10 @@ for (const width of f.viewports!.split(",").map(Number)) {
       cache: !f["no-cache"],
     }),
     (async () => {
-      const page = await browser.newPage({ viewport: { width, height: width < 600 ? 844 : 900 } });
+      const page = await browser.newPage({
+        reducedMotion: "reduce",
+        viewport: { width, height: width < 600 ? 844 : 900 },
+      });
       await load(page, localUrl);
       const m = await measure(page, localUrl, f.align);
       await page.close();
@@ -69,6 +88,11 @@ for (const width of f.viewports!.split(",").map(Number)) {
   console.log(
     `page height: source ${src.height}, local ${loc.height} (${d.heightDelta >= 0 ? "+" : ""}${d.heightDelta}) | sum|step| ${d.sumAbsStep}, max|step| ${d.maxAbsStep}, missing locally ${d.missing}, extra locally ${d.extraLocal}`
   );
+  const planned = deliberateDelta(width);
+  if (planned)
+    console.log(
+      `deliberate deltas (decisions.md): ${planned}px -> remaining unexplained gap ${d.heightDelta - planned}px`
+    );
   if (d.missing || d.extraLocal)
     console.log(
       "! heading sets differ: a missing or renamed section, or copy that was not verbatim"

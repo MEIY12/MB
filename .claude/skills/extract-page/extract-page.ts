@@ -147,7 +147,26 @@ const data = await page.evaluate((a) => {
       h: Math.round(r.height),
     };
   };
-  const within = (el: Element, sel: string) => !!el.closest(sel);
+  // Component-based sites (e.g. <hgf-c360nav>) render their header inside OPEN shadow roots, which
+  // document.querySelectorAll and Element.closest never enter: the logo and nav simply vanish.
+  const shadowRoots = (root: ParentNode = document): ShadowRoot[] => {
+    const out: ShadowRoot[] = [];
+    for (const el of root.querySelectorAll("*")) {
+      if (el.shadowRoot) out.push(el.shadowRoot, ...shadowRoots(el.shadowRoot));
+    }
+    return out;
+  };
+  const roots: ParentNode[] = [document, ...shadowRoots()];
+  const deepAll = (sel: string): Element[] => roots.flatMap((r) => [...r.querySelectorAll(sel)]);
+  /** closest() that also climbs out of shadow roots through their host. */
+  const within = (el: Element, sel: string): boolean => {
+    for (let n: Element | null = el; n;) {
+      if (n.closest(sel)) return true;
+      const root = n.getRootNode();
+      n = root instanceof ShadowRoot ? root.host : null;
+    }
+    return false;
+  };
 
   // ---- Images ----------------------------------------------------------
   type Img = {
@@ -192,7 +211,9 @@ const data = await page.evaluate((a) => {
       return within(el, "header, nav, footer, [role=banner]")
         ? { kind: "skipped", reason: "hidden chrome/mega-menu" }
         : { kind: "content" };
-    const inChrome = within(el, "header, nav, [role=banner]");
+    // Also treat anything wholly inside the top 140px band as header chrome (headers built from
+    // plain divs inside a shadow root have no <header>/<nav> ancestor).
+    const inChrome = within(el, "header, nav, [role=banner]") || rect.y + rect.h <= 140;
     const looksLogo = /logo|brand/i.test(`${src} ${alt} ${(el as HTMLElement).className ?? ""}`);
     if (inChrome && looksLogo) return { kind: "logo" };
     if (/\.svg(\?|$)/i.test(src) && (rect.w < 16 || rect.h < 16))
@@ -203,7 +224,7 @@ const data = await page.evaluate((a) => {
       return { kind: "skipped", reason: "footer logo duplicate" };
     return { kind: "content" };
   };
-  document.querySelectorAll("img").forEach((el) => {
+  (deepAll("img") as HTMLImageElement[]).forEach((el) => {
     const src = abs(el.currentSrc || el.src);
     const rect = rectOf(el);
     const alt = el.alt ?? "";
@@ -582,12 +603,41 @@ const data = await page.evaluate((a) => {
 
   // ---- Chrome + meta ---------------------------------------------------
   const linksOf = (sel: string) =>
-    [...document.querySelectorAll(`${sel} a`)]
+    deepAll(
+      `${sel
+        .split(",")
+        .map((x) => `${x.trim()} a`)
+        .join(", ")}`
+    )
+      .filter((a) => sel.includes("footer") || !within(a, "footer"))
       .map((a) => ({
         text: a.textContent?.trim() ?? "",
         href: abs(a.getAttribute("href") ?? ""),
       }))
       .filter((l) => l.text);
+  /** <header>/<nav> links plus any visible link in the top 140px band (div-built or shadow-DOM headers). */
+  const headerLinks = () => {
+    const band = (deepAll("a") as HTMLAnchorElement[])
+      .filter((a) => {
+        const r = a.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.y + scrollY < 140;
+      })
+      .map((a) => ({ text: a.textContent?.trim() ?? "", href: abs(a.getAttribute("href") ?? "") }))
+      .filter((l) => l.text);
+    // Top-band buttons (dropdown triggers such as "Products") carry the nav labels but have no href.
+    const triggers = (deepAll("button, [role=button], hgf-button") as HTMLElement[])
+      .filter((b) => {
+        const r = b.getBoundingClientRect();
+        return r.width > 0 && r.height > 0 && r.y + scrollY < 140;
+      })
+      .map((b) => ({ text: (b.textContent ?? "").trim(), href: "" }))
+      .filter((l) => l.text && l.text.length < 40);
+    const seen = new Set<string>();
+    return [...linksOf("header, nav"), ...band, ...triggers].filter((l) => {
+      const k = `${l.text}|${l.href}`;
+      return seen.has(k) ? false : (seen.add(k), true);
+    });
+  };
   const meta = (n: string) =>
     document.querySelector(`meta[name="${n}"], meta[property="${n}"]`)?.getAttribute("content") ??
     null;
@@ -643,7 +693,34 @@ const data = await page.evaluate((a) => {
     theme,
     sections,
     pageSurfaces,
-    chrome: { header: linksOf("header, nav"), footer: linksOf("footer") },
+    chrome: {
+      header: headerLinks(),
+      footer: linksOf("footer"),
+    },
+    // Every link (hidden ones included) in the shadow roots that host the top-band chrome: the
+    // mega-menu / dropdown panels exist in the DOM even though they are not painted.
+    navPanels: (() => {
+      const hostRoots = new Set<ParentNode>();
+      for (const el of deepAll("a, button, hgf-button")) {
+        const r = el.getBoundingClientRect();
+        const root = el.getRootNode();
+        if (r.width > 0 && r.y + scrollY < 140 && root instanceof ShadowRoot) hostRoots.add(root);
+      }
+      const seen = new Set<string>();
+      return [...hostRoots]
+        .flatMap((r) => [...r.querySelectorAll("a")])
+        .map((a) => ({
+          text: a.textContent?.trim() ?? "",
+          href: abs(a.getAttribute("href") ?? ""),
+        }))
+        .filter(
+          (l) => l.text && !seen.has(`${l.text}|${l.href}`) && !!seen.add(`${l.text}|${l.href}`)
+        );
+    })(),
+    coverage: {
+      shadowRoots: roots.length - 1,
+      headerNavTags: document.querySelectorAll("header, nav").length,
+    },
   };
 }, evalArgs);
 
@@ -707,8 +784,20 @@ const inline = await page.evaluate(() => {
       h: Math.round(r.height),
     };
   };
-  const out = [...document.querySelectorAll("img")]
-    .filter((el) => el.currentSrc.startsWith("data:image/") && el.naturalWidth >= 32)
+  const rootsOf = (root: ParentNode): ParentNode[] => [
+    root,
+    ...[...root.querySelectorAll("*")].flatMap((el) =>
+      el.shadowRoot ? rootsOf(el.shadowRoot) : []
+    ),
+  ];
+  // SVGs with only a viewBox report naturalWidth 0, so fall back to the rendered width.
+  const out = rootsOf(document)
+    .flatMap((r) => [...r.querySelectorAll("img")])
+    .filter(
+      (el) =>
+        el.currentSrc.startsWith("data:image/") &&
+        (el.naturalWidth >= 32 || el.getBoundingClientRect().width >= 32)
+    )
     .map((el) => box(el, el.currentSrc, el.alt));
   // CSS backgrounds as data: URIs (SingleFile inlines every background image).
   for (const el of document.querySelectorAll("body *")) {
@@ -741,7 +830,7 @@ for (const item of inline) {
   (data.images as unknown[]).push({
     src: `file:${file}`,
     alt: item.alt,
-    kind: "content",
+    kind: item.y + item.h <= 140 ? "logo" : "content",
     source: "data-uri",
     rect: { x: item.x, y: item.y, w: item.w, h: item.h },
   });
@@ -890,3 +979,18 @@ console.log(
   `Images: ${byKind("content")} content, ${byKind("logo")} logo, ${byKind("skipped")} skipped`
 );
 console.log(`Sections: ${data.sections.length} | dark mode: ${hasDarkMode}`);
+
+// ---- Coverage warnings: a zero here is almost always a miss, not a fact about the page --------
+const cov = (data as { coverage?: { shadowRoots: number; headerNavTags: number } }).coverage;
+console.log(`Shadow roots searched: ${cov?.shadowRoots ?? 0}`);
+const warn = (m: string) => console.warn(`WARNING: ${m}`);
+if (byKind("logo") === 0)
+  warn(
+    "no logo image found. Before drawing or substituting one, grep source for the brand name / alt text / `logo` class: it is usually in a shadow root, an iframe, a CSS background or an inline SVG."
+  );
+if ((data.chrome.header?.length ?? 0) < 3)
+  warn(
+    `only ${data.chrome.header?.length ?? 0} header links captured. The nav is probably in a closed shadow root or iframe; do not label nav hrefs "guesses" until you have grepped the raw source.`
+  );
+if (cov && cov.headerNavTags === 0 && cov.shadowRoots === 0)
+  warn("no <header>/<nav> and no shadow roots: the chrome may live in an iframe.");

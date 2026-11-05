@@ -132,6 +132,8 @@ for (const width of flags.viewports!.split(",").map(Number)) {
   const dir = join(outDir, String(width));
   mkdirSync(dir, { recursive: true });
   const context = await browser.newContext({
+    // Autoplaying carousels honor this, so every capture shows the first slide.
+    reducedMotion: "reduce",
     viewport: { width, height: 900 },
     deviceScaleFactor: 1,
   });
