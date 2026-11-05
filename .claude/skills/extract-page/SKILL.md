@@ -51,7 +51,7 @@ bun run .claude/skills/extract-page/extract-page.ts <url> [outDir] [--root "<css
 
 ### Bot-blocked sites (exit 3)
 
-If the site serves headless Chromium an "Access Denied" / challenge page (HTTP error, block phrases in the title or a short body, or an almost empty page), the script writes **nothing**, prints how to capture the page, and exits **3**. It never retries with spoofed headers or stealth tricks. The SE saves the page from their own browser with the SingleFile extension (backup: Chrome "Save Page As → Webpage, Complete") to `.xerox/<host>/<slug>/source.html`; re-running the same command picks it up. Or point at any file:
+If the site serves headless Chromium an "Access Denied" / challenge page (HTTP error, block phrases in the title or a short body, or an almost empty page), the script writes **nothing**, prints how to capture the page, and exits **3**. It never retries with spoofed headers or stealth tricks. The SE saves the page from their own browser with the SingleFile extension (backup: Chrome "Save Page As → Webpage, Complete") to `.xerox/<host>/<slug>/source.html`; re-running the same command picks it up. The script prints the numbered steps; the same list lives in `xerox-page/SKILL.md` → "Getting a saved copy (SingleFile)". Maintenance and "we're working on it" pages are treated as blocks too, and an extract with 4 or fewer sections and 3 or fewer images prints a thin-page WARNING: treat that as "not the real page" until the SE confirms. Or point at any file:
 
 ```
 bun run .claude/skills/extract-page/extract-page.ts [<url>] --html <saved.html> [--url <original-url>]

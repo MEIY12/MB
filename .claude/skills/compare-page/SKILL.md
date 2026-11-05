@@ -89,6 +89,16 @@ Finds the smallest element containing some text on the source (URL or saved `.ht
 bun run .claude/skills/compare-page/inspect-source.ts "<text inside the section>" --src <url|file.html> [--depth 3] [--width 1440]
 ```
 
+## hover-probe.ts (hover states of the source)
+
+`bun run .claude/skills/compare-page/hover-probe.ts <url|file://…> --out .xerox/<host>/<slug> [--viewport 1440] [--max 40]` hovers the first element of every distinct link/button/card group and writes `hover/hover.md`: per group, the style changes on the element, its ancestors and descendants (color, background, underline, opacity, transform/scale, shadow, rect) with the transition duration/easing, plus a pixel diff of the element's box between rest and hover. More than 6% changed pixels is flagged DRAMATIC and saved as `NN-rest.png` / `NN-hover.png` (this catches `::before`/`::after` overlays and sibling captions that no style diff shows). Read the DRAMATIC pairs; copy durations and easings. Reads a saved copy too (CSS only).
+
+When checking your own build, remember Tailwind v4 `hover:scale-*` sets the CSS `scale` property, not `transform`: read `getComputedStyle(el).scale`.
+
+## trim-source.ts (like-for-like % after a deliberate omission)
+
+`bun run .claude/skills/compare-page/trim-source.ts <source.html> --hide "<selector>" --local <local url>` writes `source-trimmed.html` with the block collapsed and a margin that makes the source page height equal the local one at 1440 and 390 (it appends the style at the end of the file, which works on minified SingleFile saves). Compare against it into a separate folder so the untrimmed numbers stay available.
+
 ## anchors.ts
 
 `anchors.ts` prints the y of every `h1/h2/h3` on the source and on localhost, the drift (local - source) and the step each section added:

@@ -86,7 +86,7 @@ await page.waitForLoadState("networkidle", { timeout: 8_000 }).catch(() => {});
     images: document.images.length,
   }));
   const phrases =
-    /access denied|you don'?t have permission to access|reference #\d|pardon our interruption|checking your browser|just a moment|attention required|verify you are (a )?human|unusual traffic|request blocked|are you a robot/i;
+    /access denied|you don'?t have permission to access|reference #\d|pardon our interruption|checking your browser|just a moment|attention required|verify you are (a )?human|unusual traffic|request blocked|are you a robot|system maintenance|we.?re working on it|be right back|temporarily unavailable|under maintenance|scheduled maintenance|service unavailable/i;
   const short = probe.text.length < 1500;
   const status = staticMode ? 200 : (response?.status() ?? 200);
   const blocked =
@@ -104,10 +104,19 @@ await page.waitForLoadState("networkidle", { timeout: 8_000 }).catch(() => {});
     );
     console.error(
       [
-        "Nothing was written. Ask the SE to capture the page from their own browser:",
-        "  1. Install the SingleFile extension, open the page, let it fully load, click SingleFile.",
-        `  2. Save the .html to ${dropPath}  (backup: Chrome "Save Page As" → Webpage, Complete)`,
-        `  3. Re-run: bun run .claude/skills/extract-page/extract-page.ts ${url}`,
+        "Nothing was written. The site did not serve this browser the real page (bot protection,",
+        "a maintenance page or a challenge). Ask the SE to save the page from their own browser:",
+        "",
+        '  1. Install SingleFile (Chrome Web Store: search "SingleFile", by gildas; also Firefox/Edge).',
+        "  2. In their normal browser, open the page URL and wait until it has fully loaded.",
+        "  3. Scroll slowly to the bottom and back to the top, so lazy images and sections load.",
+        "  4. Dismiss cookie/consent banners and pop-ups, then click the SingleFile toolbar icon.",
+        "     It downloads one .html file (a few MB is normal) when the progress badge finishes.",
+        `  5. Move or rename that file to  ${dropPath}`,
+        '     (no SingleFile? Chrome: Cmd/Ctrl+S → Format: "Webpage, Complete", same destination.)',
+        `  6. Re-run: bun run .claude/skills/extract-page/extract-page.ts ${url}`,
+        "",
+        "Open the saved file in a browser first: it should look like the real page, not an error.",
       ].join("\n")
     );
     process.exit(3);
@@ -979,6 +988,11 @@ console.log(
   `Images: ${byKind("content")} content, ${byKind("logo")} logo, ${byKind("skipped")} skipped`
 );
 console.log(`Sections: ${data.sections.length} | dark mode: ${hasDarkMode}`);
+if (data.sections.length <= 4 && data.images.length <= 3) {
+  console.warn(
+    "WARNING: very thin page (<=4 sections, <=3 images). Compare with what the SE expects: this may be a splash, consent wall or maintenance page. If so, get a SingleFile copy (see the steps printed on a bot block) before planning anything."
+  );
+}
 
 // ---- Coverage warnings: a zero here is almost always a miss, not a fact about the page --------
 const cov = (data as { coverage?: { shadowRoots: number; headerNavTags: number } }).coverage;
