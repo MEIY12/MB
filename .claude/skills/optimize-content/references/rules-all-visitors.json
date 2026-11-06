@@ -1,0 +1,45 @@
+{
+  "any": [
+    {
+      "all": [
+        {
+          "type": "page",
+          "count": "1",
+          "key": "",
+          "operator": "greaterThanInclusive",
+          "value": "",
+          "conditions": [
+            {
+              "key": {
+                "id": "context_page_url",
+                "value": "",
+                "key": "context_page_url",
+                "category": {
+                  "name": "url",
+                  "label": "URL",
+                  "type": "string"
+                },
+                "label": "URL",
+                "useOnce": true
+              },
+              "operator": "equal",
+              "value": "*"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "all": [
+        {
+          "type": "track",
+          "count": "1",
+          "key": "",
+          "operator": "greaterThanInclusive",
+          "value": "*",
+          "conditions": []
+        }
+      ]
+    }
+  ]
+}

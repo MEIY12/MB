@@ -1,0 +1,16 @@
+{
+  "any": [
+    {
+      "all": [
+        {
+          "key": "countryCode",
+          "type": "location",
+          "count": "1",
+          "value": "US",
+          "operator": "equal",
+          "conditions": []
+        }
+      ]
+    }
+  ]
+}

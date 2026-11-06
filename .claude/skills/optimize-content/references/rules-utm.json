@@ -1,0 +1,33 @@
+{
+  "any": [
+    {
+      "all": [
+        {
+          "type": "page",
+          "count": "1",
+          "key": "",
+          "operator": "greaterThanInclusive",
+          "value": "",
+          "conditions": [
+            {
+              "key": {
+                "id": "context_campaign_name",
+                "value": "context_campaign_name",
+                "key": "context_campaign_name",
+                "category": {
+                  "name": "utm_parameter",
+                  "label": "UTM Parameter",
+                  "type": "string"
+                },
+                "label": "Campaign Name",
+                "useOnce": true
+              },
+              "operator": "equal",
+              "value": "email"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

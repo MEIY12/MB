@@ -1,0 +1,33 @@
+{
+  "any": [
+    {
+      "all": [
+        {
+          "type": "device",
+          "key": "",
+          "count": "1",
+          "operator": "equal",
+          "value": "",
+          "conditions": [
+            {
+              "key": {
+                "id": "type",
+                "value": "type",
+                "key": "type",
+                "category": {
+                  "name": "type",
+                  "label": "type",
+                  "type": "type"
+                },
+                "label": "type",
+                "useOnce": true
+              },
+              "operator": "equal",
+              "value": "mobile"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

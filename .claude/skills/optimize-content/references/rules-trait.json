@@ -1,0 +1,16 @@
+{
+  "any": [
+    {
+      "all": [
+        {
+          "type": "identify",
+          "count": "1",
+          "key": "loyalty_program",
+          "operator": "equal",
+          "value": "true",
+          "conditions": []
+        }
+      ]
+    }
+  ]
+}

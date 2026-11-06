@@ -1,0 +1,33 @@
+{
+  "any": [
+    {
+      "all": [
+        {
+          "key": null,
+          "type": "page",
+          "count": 3,
+          "value": null,
+          "operator": "greaterThanInclusive",
+          "conditions": [
+            {
+              "key": {
+                "id": "context_page_url",
+                "key": "context_page_url",
+                "label": "URL",
+                "value": null,
+                "useOnce": true,
+                "category": {
+                  "name": "url",
+                  "type": "string",
+                  "label": "URL"
+                }
+              },
+              "value": "*",
+              "operator": "equal"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
