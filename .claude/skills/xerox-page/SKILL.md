@@ -108,6 +108,7 @@ Two halves with steps 1–2 between them: do the preconditions now, run steps 1 
   8. Scope of polish: desktop only, or desktop + mobile (390) pass (default both).
   9. Docs: after the user confirms the result, offer step 9 (default: offer, don't start).
      Also note once, in the question text, that git commits are left to the user.
+  - **Flag the last batch.** Say in the final `AskUserQuestion` text that these are the last questions, and once answered post one line ("no more questions, I'm working now") before the first build, so the SE knows they can step away. If something unexpected needs a decision later, batch it and say so.
 - Read `AGENTS.md` and `docs/components/` before building — rendering rules (`ComponentResolver`, inspector tagging, `buildUrlFromEntry`, `Link` from `@/components/ui/link`) apply to anything new.
 
 ### 1. Extract

@@ -24,6 +24,11 @@ Read this when a step in `SKILL.md` misbehaves or before a long run. Each entry 
 - **Don't remove a control to match a rest state.** The source showed only a "next" arrow because the carousel sat at its start; dropping "previous" left a one-way carousel. Keep both arrows (the stock component disables the one that can't move).
 - **Tile and card widths from a desktop screenshot are not responsive.** A fixed 383px tile worked at 1440 and was wrong everywhere else. Derive widths from the viewport per breakpoint (one tile on phones, two from `sm`, three from `md`, ~3.5 at `lg`), and let the _item count_ in the container pick wider tiles when there are few (three tiles split the row, seven peek). Scale type with the tile using a container query (`@container` + `text-[7cqw]`) rather than a fixed size.
 
+- **Tell the SE when the last question has been asked.** After the step 0 questions, say plainly "that was the last question, I'm working now" so they know they can walk away. Don't ask mid-run; if something new needs a decision, batch it and say so.
+- **Let Contentful generate entry ids; don't hand-pick `xh-…` ids.** (SE preference.) Custom ids like `xh-page-home` clutter the space and tempt agents into collisions. Make scripts idempotent by looking an entry up by `internalName` (unique per type) and storing the generated ids in a small `ids.json` in the run folder. NOTE: `lib/cma.ts` and the SKILL.md rules still assume deterministic ids; until `upsertEntry` supports lookup-by-internalName, existing runs keep `xh-` ids.
+- **Settle the shared look before fan-out.** Container width, section-header size and `--page-gap` are shared tokens; agents measure against whatever is built when they launch. This run launched first and every agent measured a 1248px container instead of 1152px, so photo widths, grid widths and indents were all re-tuned afterwards. Fix them from `extract.json` rects, rebuild once, then launch.
+- **A page right after publish can show "Not Found" for ~10 seconds** (delivery API lag; HTTP 200 with a 404 body). Wait and retry before debugging the entry or the route.
+
 ## Hover and interaction
 
 - **Probe hover on the source before planning.** `compare-page/hover-probe.ts` hovers every distinct link/button/card group and reports style changes plus a pixel diff of the box. Run it with the extract (it works on a saved copy: CSS `:hover` survives, only JS-driven menus are lost) and put the findings in the plan's Behaviour column. Do not rely on a quick manual probe: hovering by a text selector hits the inner `<span>`, and a nav link that underlines on its anchor looked like "no change".
@@ -51,6 +56,9 @@ Read this when a step in `SKILL.md` misbehaves or before a long run. Each entry 
 - **Widths at two viewports before polishing.** Compare `x`/`width` of container edges, hero columns and card columns at 1440 **and** 1867+. Equal there means structurally right; later mismatches are detail.
 - **`compare-sections.ts --viewport=390`** works (crops use the narrower screenshot's width); on mobile still trust `check.ts` heading drift over the per-section %. Write it with `=`: the space form (`--viewport 390`) is silently ignored and prints the 1440 table.
 
+- **Embeds differ per viewport.** One iframe rendered at 1440 and not at 390, and the reviews widget was 240px tall at 1440 but 305px at 390. Log `deliberate-delta@390` separately from `@1440`.
+- **`check.ts --viewports 1440 390` only printed the first viewport in this run** (not confirmed as a bug); run the viewports as separate commands.
+
 ## Spacing and layout
 
 - **Probe before tuning a spacing token.** `app/globals.css` has `section { my-24 }` (96px top and bottom) and flex gaps don't collapse margins, so a section inside `.stack` gets `--page-gap` + 192px. Check the computed margins of a section's ancestors (a 10-line probe) before touching `--page-gap`.
@@ -62,6 +70,9 @@ Read this when a step in `SKILL.md` misbehaves or before a long run. Each entry 
 - **Mobile (390) checklist:** logo walls wrap to two rows (`flex-nowrap overflow-hidden` below `md`); fixed image heights (`h-[400px]`) become an aspect ratio below `md`; buttons go full width; media order (text first); 2-column grids collapse to 1; section padding scales down. Sources often swap in a different mobile hero image you can't match from desktop captures.
 
 - **An image that is in the HTML and returns 200 but is invisible.** Trigger: a card or promo with a `CardThumbnail` shows an empty half. Cause: the thumbnail styles every descendant `absolute`, so a box with `h-auto` (or centred by a parent grid's `items-center`) is 0px tall. Fix: give the thumbnail its own size (an `aspect-*` plus a width). Type-check and lint cannot see this: open a strip of the section after the first rebuild.
+
+- **`.container` stops at Tailwind's breakpoint widths (1280px at 1440).** A source column of 1152px left every section ~100px too wide, which showed up only at the first full compare. In the design-system pass (6a) set `max-width` (plus the padding) in `@utility container` from the measured column at 1440 and 1867, and rebuild before building sections.
+- **Mobile often removes things, not just reflows them.** Seen on one page: a 2-col card grid became a horizontal swipe row of fixed-width cards, decorative illustrations and a second photo disappeared, buttons went full width and body text grew to 16px. Cut the 390 strips right after the first desktop pass instead of after the last section; fixing them late cost four rebuilds.
 
 ## Scroll-driven sections and layered backgrounds
 
@@ -85,6 +96,8 @@ Read this when a step in `SKILL.md` misbehaves or before a long run. Each entry 
 - **Video posters: screenshot once, right after load.** A full-page capture can catch a player in a transient state (a splash the live page doesn't show). Capture the container right after load, open it, move on; don't hunt for frames or install ffmpeg.
 - **Re-capturing an image needs a new key AND new alt text:** `localImage` skips re-upload for an existing key, and mediaWrapper `internalName` must be unique.
 
+- **Saved-copy SVGs can be invalid XML.** An inline logo copied from `source.html` had unquoted attributes (`class=foo`): it uploaded and published fine, then rendered as alt text (`naturalWidth` 0). Run `xmllint --noout file.svg` before upload, and re-quote attributes if it fails. A helper that returns early when the asset id exists (`svgAsset`) will not replace the file: upload under a new id and re-link.
+
 ## Content model
 
 - **A strip above the hero doesn't fit the `hero` field.** `uniquePage` renders only `hero[0]`, full-bleed, before `content`, so shortcut pills or a ribbon that sits above the hero have nowhere to go. Options, depending on what the site needs: (a) if it is a site-wide message, use `globalSettings.announcement` (raise the cap if needed); (b) allow `banner` in `uniquePage.content` and render banners full-bleed, then put the strip and the hero in `content` in source order (it also allows a banner mid-page); (c) add a field for the slot above the hero, named for the relationship rather than the position. Not a rule: pick by whether the strip is site-wide or per page, and don't add a field until a page needs it.
@@ -93,6 +106,9 @@ Read this when a step in `SKILL.md` misbehaves or before a long run. Each entry 
 - **`--radius` comes from the CTA radius, which is wrong for pill buttons.** `apply-theme` skips radii above 24px and logs why; set `--radius` from a card's radius (`sections[].surfaces`) and make the button pill-shaped in `button.tsx`.
 - **Check displayed dates against the source.** Date-only Contentful values (`2026-05-31`) render a day early for viewers west of UTC unless formatted in UTC (`formatPublishDate` does).
 - **Subagent mistakes seen more than once:** hooks called after an early `return` (`react-hooks/rules-of-hooks`), logo crops matched to the wrong person, doubled quote marks, text colour lost on dark surfaces (rich-text styles override inherited colours, so set it on the paragraphs), copy truncated with "…" to fit a cap.
+
+- **Count images per section against the type's media fields in step 0.** A band with two photos does not fit `callToAction` (one `media`); this run found that stretch after the first question batch and needed a second round of questions. Group the section's `images[]`, compare to the candidate type, and put mismatches in the first batch.
+- **Chrome strings meet field caps too.** A 759-character footer disclaimer hit the 255-character `Symbol` cap on `globalSettings.copyright`, and the legal row and footer columns hit their link caps. Include chrome strings and link counts in the 6b caps check. Never retype an existing field (Symbol to Text): add a new `Text` field (`legalText`) and raise the caps.
 
 ## Extractor coverage
 
