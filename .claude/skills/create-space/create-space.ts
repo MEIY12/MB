@@ -1,12 +1,14 @@
 /**
  * Space Creation Script
  *
- * Creates a new Contentful space under CONTENTFUL_ORG_ID, makes `master` an
- * alias pointing at a `main` environment (skipped if aliasing isn't available
- * on the org's plan; `master` is then the real environment), always writes
- * CONTENTFUL_ENVIRONMENT_ID=master, creates an `empty` environment alongside it,
- * creates an API key for CDA/CPA access, and writes every resolved value into
- * .env. Generates CONTENTFUL_PREVIEW_SECRET if one isn't already set.
+ * Creates a new Contentful space under CONTENTFUL_ORG_ID and runs everything on
+ * the default `master` environment (no `main`/`empty` environments, no alias:
+ * environment aliases currently break personalization). Pass `--with-environments`
+ * to opt back in: `master` becomes an alias of `main` (skipped if the org's plan
+ * has no aliasing) and an `empty` environment is created alongside it.
+ * Always writes CONTENTFUL_ENVIRONMENT_ID=master, creates an API key for CDA/CPA
+ * access, and writes every resolved value into .env. Generates
+ * CONTENTFUL_PREVIEW_SECRET if one isn't already set.
  *
  * Prerequisites:
  * - Set the following environment variables in your .env file:
@@ -14,7 +16,7 @@
  *   - CONTENTFUL_MANAGEMENT_API_TOKEN
  *
  * Usage:
- *   bun run .claude/skills/create-space/create-space.ts --name="Some Space Name" [--skip-environments]
+ *   bun run .claude/skills/create-space/create-space.ts --name="Some Space Name" [--with-environments]
  */
 import { getOrgId } from "../../../lib/contentful/env";
 
@@ -51,8 +53,11 @@ if (!spaceName) {
   process.exit(1);
 }
 
-/** `--skip-environments`: no `master` → `main` alias and no `empty` env — use the default `master` only. */
-const skipEnvironments = process.argv.includes("--skip-environments");
+/**
+ * Default: no `master` → `main` alias and no `empty` env — use the default `master` only
+ * (aliases currently break personalization). `--with-environments` opts back in.
+ */
+const skipEnvironments = !process.argv.includes("--with-environments");
 
 const CMA_BASE = "https://api.contentful.com";
 const MAIN_ENV_ID = "main";

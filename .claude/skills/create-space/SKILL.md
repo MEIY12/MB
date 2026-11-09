@@ -1,6 +1,6 @@
 ---
 name: create-space
-description: Creates a new Contentful space under CONTENTFUL_ORG_ID, makes "master" an alias of a "main" environment (with a fallback), creates an "empty" environment, generates an API key and preview secret, and writes it all into .env. Triggers on "create a Contentful space", "provision a new space", "set up a new space", "create demo space".
+description: Creates a new Contentful space under CONTENTFUL_ORG_ID that runs entirely on the default "master" environment (no main/empty environments or alias; opt in with --with-environments), generates an API key and preview secret, and writes it all into .env. Triggers on "create a Contentful space", "provision a new space", "set up a new space", "create demo space".
 ---
 
 # Create Space
@@ -12,12 +12,10 @@ Automates the space-creation step Contentful's web app otherwise has you click t
 Runs `.claude/skills/create-space/create-space.ts`, which:
 
 1. Creates a new space under `CONTENTFUL_ORG_ID` with the given name.
-2. Makes `master` an alias pointing at a `main` environment (non-fatal — if the org's plan doesn't support aliasing, `master` stays a plain environment). `.env` always gets `CONTENTFUL_ENVIRONMENT_ID=master`.
-3. Creates an `empty` environment alongside it (non-fatal).
-4. Waits for each new environment to report `ready` before continuing.
-5. Creates an API key enabled on `master`, `main` and `empty` (whichever exist), giving CDA (Delivery) and CPA (Preview) tokens.
-6. Generates `CONTENTFUL_PREVIEW_SECRET` if one isn't already set in `.env`.
-7. Writes `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ENVIRONMENT_ID`, `CONTENTFUL_DELIVERY_API_TOKEN`, `CONTENTFUL_PREVIEW_API_TOKEN`, and `CONTENTFUL_PREVIEW_SECRET` into `.env`.
+2. Uses the default `master` environment as is. **No `main` or `empty` environment and no alias**: environment aliases currently break personalization, so this is the default. `.env` always gets `CONTENTFUL_ENVIRONMENT_ID=master`. Pass `--with-environments` to opt back in: `master` becomes an alias of a `main` environment (non-fatal if the org's plan has no aliasing) and an `empty` environment is created alongside it, each waited on until `ready`.
+3. Creates an API key enabled on `master` (plus `main` and `empty` with `--with-environments`), giving CDA (Delivery) and CPA (Preview) tokens.
+4. Generates `CONTENTFUL_PREVIEW_SECRET` if one isn't already set in `.env`.
+5. Writes `CONTENTFUL_SPACE_ID`, `CONTENTFUL_ENVIRONMENT_ID`, `CONTENTFUL_DELIVERY_API_TOKEN`, `CONTENTFUL_PREVIEW_API_TOKEN`, and `CONTENTFUL_PREVIEW_SECRET` into `.env`.
 
 This is **not idempotent** — every run creates a new space. If `CONTENTFUL_SPACE_ID` is already set and you want to reuse that space instead, skip this skill.
 
