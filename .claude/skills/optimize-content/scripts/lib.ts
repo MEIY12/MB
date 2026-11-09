@@ -70,9 +70,8 @@ export async function cma<T = unknown>(
   init: RequestInit & { contentType?: string; version?: number } = {},
 ): Promise<T> {
   const { contentType, version, ...rest } = init;
-  const response = await fetch(
-    `${CMA_BASE}/spaces/${t.spaceId}/environments/${t.environmentId}${path}`,
-    {
+  const request = () =>
+    fetch(`${CMA_BASE}/spaces/${t.spaceId}/environments/${t.environmentId}${path}`, {
       ...rest,
       headers: {
         Authorization: `Bearer ${token}`,
@@ -80,8 +79,14 @@ export async function cma<T = unknown>(
         ...(contentType ? { "X-Contentful-Content-Type": contentType } : {}),
         ...(version !== undefined ? { "X-Contentful-Version": String(version) } : {}),
       },
-    },
-  );
+    });
+  // 429 = rate limited: wait (Contentful sends the seconds in X-Contentful-RateLimit-Reset) and retry.
+  let response = await request();
+  for (let attempt = 0; response.status === 429 && attempt < 5; attempt++) {
+    const wait = Number(response.headers.get("X-Contentful-RateLimit-Reset")) || 1 + attempt;
+    await new Promise((r) => setTimeout(r, wait * 1000));
+    response = await request();
+  }
   if (!response.ok) {
     throw new Error(`${rest.method ?? "GET"} ${path} → ${response.status}: ${await response.text()}`);
   }

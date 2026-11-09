@@ -23,24 +23,26 @@ For SDK/provider/code problems, hand off to the plugin's `contentful-personaliza
 
 ## Scope
 
-In: `nt_personalization` (one audience, one variant) and `nt_experiment` (A/B, one baseline + one or more variants, even split). Audiences: All Visitors, page count (returning visitor), and any rule type that has a template in `references/`. Location, device, UTM and traits need templates captured from a wizard-made example first; without one, send the user to the Personalization App wizard to build that audience, then link it by ID.
+In: `nt_personalization` (one audience, one variant) and `nt_experiment` (A/B, one baseline + one or more variants, even split). Audiences: All Visitors, page count (returning visitor), and any rule type that has a template in `references/`. Templates exist for page count, page URL, UTM campaign name, location, device and traits (see `references/`); for any rule type without one, send the user to the Personalization App wizard to build that audience, then link it by ID.
 Out: custom traffic splits, goals/primary metrics, multiple components per experience. Say so and offer the wizard.
 
 ## Workflow: create
 
 Ask **one question at a time**, with a recommended answer. Define any CS term in a clause the first time (the user is a frontend/CSS person).
 
-1. **Baseline.** Which component, on which page? Look it up with the MCP (`search_entries`, `get_entry`). Check rules 1 and 2.
+1. **Baseline.** Which component, on which page? Run `bun run .claude/skills/optimize-content/scripts/find-baseline.ts <page-slug>` to list the page's components and the experiences (with audiences) already on each. Check rules 1 and 2. If the baseline already has experiences, tell the user and ask in step 3 whether the new one should win ties (`"priority": "first"`; first match wins, see data-model.md).
 2. **Goal.** Personalize for an audience, or A/B test? Recommend by their description.
 3. **Audience.** Recommend All Visitors first (rule 3). For a specific audience, use an existing one (list `nt_audience` entries) or a templated rule type.
-4. **Variants.** Does each variant use the same content type, a different one, or an existing entry? What changes (copy, image, CTA)? Draft the copy and let them edit. Every created variant needs its own `internalName` (plain descriptor, e.g. "Hero Banner – Loyal Customers").
-5. **Plan.** Write the plan file ([`plan-format.md`](./references/plan-format.md)), run `--dry-run`, and show the user the entries and JSON it would create. Get an explicit yes. Report anything unverified (see data-model.md: A/B `traffic`).
-6. **Apply.**
+4. **Variants.** Does each variant use the same content type, a different one, or an existing entry? What changes (copy, image, CTA)? Draft the copy and let them edit. If a variant needs a CTA button, add a `linkEntries` item to the plan instead of creating the `link` entry by hand. Every created variant needs its own `internalName` (plain descriptor, e.g. "Hero Banner – Loyal Customers").
+5. **Plan + dry run.** Write the plan file ([`plan-format.md`](./references/plan-format.md)) and run it with `--dry-run`. It writes nothing; it checks everything that could stop a create or publish (baseline is a published component, targets exist and are published, `nt_name` is unique) and prints what would be created. Show the user the entries in plain terms (names, audience rule, variant copy, link target, resulting order on the baseline) and report anything unverified. Wait until the user says the content is good.
    ```
    bun run .claude/skills/optimize-content/scripts/apply-plan.ts <plan.json> --dry-run
+   ```
+6. **Apply.** On that yes, one command creates the drafts, audits them, then publishes in order (audience, link entries, variants, experience, baseline) and logs to `.optimize/` at the repo root (gitignored):
+   ```
    bun run .claude/skills/optimize-content/scripts/apply-plan.ts <plan.json>
    ```
-   The script drafts everything, links the baseline last, audits the drafts, then publishes in order (audience, variants, experience, baseline) and logs to `runs/`. If the audit or any step fails it stops; offer `--rollback runs/<log>.json` and explain what it removes.
+   If the audit or any step fails it stops before publishing; offer `--rollback .optimize/<log>.json`, which puts everything back to how it was before the run (created entries removed, the baseline's `nt_experiences` restored).
 7. **Verify.** Tell the user how to see it: open the page, use the preview panel (`docs/patterns/optimization.md`), and if the profile request 404s clear localhost cookies and localStorage.
 
 If the script can't run (no token in `.env`), fall back to the MCP (`create_entry`, `update_entry`, `publish_entry`) following the same order and shapes, and run the audit afterwards.

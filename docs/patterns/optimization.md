@@ -158,6 +158,14 @@ Currently extended in this space (per the generated types in `types/contentful/`
 
 The `nt_experience`, `nt_audience`, and `nt_mergetag` content types themselves (installed by the Contentful Personalization app) are generated too — see `types/contentful/TypeNt_experience.ts`, `TypeNt_audience.ts`, `TypeNt_mergetag.ts`.
 
+## Several Experiences on One Component
+
+A component's `nt_experiences` is an ordered list, and the SDK renders the **first** experience in it that the visitor is selected into (`OptimizedEntryResolver.getOptimizationEntry` runs a `.find()` over the array). Array order is the priority: if a visitor matches two audiences, the one listed first wins. An experience with no `nt_audience` matches everyone (the preview panel shows it under an "All Visitors" group), so put it last unless it should override the rest. To change priority, reorder the list on the baseline entry and republish it.
+
+## Creating Experiences With `/optimize-content`
+
+The `/optimize-content` skill builds the audience, variant, experience and `nt_experiences` link for you (and audits or troubleshoots existing ones). It dry-runs the plan first, then creates and publishes on your approval, and `--rollback` restores the baseline's list. `find-baseline.ts <page-slug>` lists a page's components and the experiences already on each. See `.claude/skills/optimize-content/SKILL.md`.
+
 ## Adding New Personalizable Content
 
 Because everything routes through `ComponentResolver`, there is no "Optimization" step in [Adding Components](../components/adding-components.md) — register your new content type there exactly as documented, and it gets analytics + personalization for free once rendered.

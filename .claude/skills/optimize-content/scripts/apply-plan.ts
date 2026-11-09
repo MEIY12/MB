@@ -6,15 +6,15 @@
  *   2. create     — audience / variants / experience as DRAFTS, then link the baseline last
  *   3. audit      — audit-experience checks on the drafts; stop (no publish) if any fail
  *   4. publish    — dependency order: audience, variants, experience, baseline
- * Every created/changed entry is logged to runs/<timestamp>.json so --rollback undoes exactly this run.
+ * Every created/changed entry is logged to .optimize/<timestamp>.json so --rollback undoes exactly this run.
  *
  * Usage:
  *   bun run .claude/skills/optimize-content/scripts/apply-plan.ts <plan.json> [--dry-run] [--draft-only]
- *   bun run .claude/skills/optimize-content/scripts/apply-plan.ts --rollback <runs/log.json>
+ *   bun run .claude/skills/optimize-content/scripts/apply-plan.ts --rollback <.optimize/log.json>
  *
  * Plan shape: see references/plan-format.md.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { auditExperience, printChecks } from "./audit-experience";
@@ -58,13 +58,17 @@ type Plan = {
   };
   audience: AudiencePlan;
   variants: VariantPlan[];
+  /** Where the experience goes in the baseline's nt_experiences. The SDK uses the FIRST match, so "first" wins ties. Default "last". */
+  priority?: "first" | "last";
+  /** `link` entries (CTA buttons) created and published before the variants; reference them in variant fields as `{"$ref": "<ref>"}`. */
+  linkEntries?: { ref: string; internalName: string; label: string; targetId: string }[];
 };
 
 /** What this run touched, in creation order — the rollback ledger. */
 type RunLog = {
   target: Target;
   created: { id: string; contentType: string; published: boolean }[];
-  baseline?: { id: string; linkId: string; hadPublished: boolean; published: boolean };
+  baseline?: { id: string; linkId: string; hadPublished: boolean; published: boolean; before?: Link[] };
 };
 
 const SKILL_DIR = resolve(import.meta.dir, "..");
@@ -80,7 +84,9 @@ async function rollback(logPath: string) {
 
   if (log.baseline) {
     const b = await getEntry(t, log.baseline.id);
-    const links = (val<Link[]>(b, "nt_experiences", L) ?? []).filter((l) => l.sys.id !== log.baseline!.linkId);
+    // Restore the list exactly as it was before this run (older logs lack `before`: just drop our link).
+    const links =
+      log.baseline.before ?? (val<Link[]>(b, "nt_experiences", L) ?? []).filter((l) => l.sys.id !== log.baseline!.linkId);
     const fields = { ...b.fields };
     if (links.length) fields.nt_experiences = { [L]: links };
     else delete fields.nt_experiences;
@@ -196,6 +202,35 @@ if ("existingId" in plan.audience) {
   });
 }
 
+// Link entries first, so they publish before the variants that point at them.
+const refIds: Record<string, string> = {};
+for (const l of plan.linkEntries ?? []) {
+  const target = await findEntry(t, l.targetId);
+  if (!target) fail(`linkEntries "${l.ref}": target ${l.targetId} not found`);
+  if (!isPublished(target)) fail(`linkEntries "${l.ref}": target ${l.targetId} is not published`);
+  const id = newId();
+  refIds[l.ref] = id;
+  ops.push({
+    id,
+    contentType: "link",
+    fields: localize({ internalName: l.internalName, label: l.label, internalTarget: link(l.targetId) }, L),
+  });
+}
+
+/** Replaces `{"$ref": "x"}` anywhere in a value with a Link to the linkEntries entry "x". */
+const resolveRefs = (v: unknown): unknown => {
+  if (Array.isArray(v)) return v.map(resolveRefs);
+  if (v && typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    if (typeof o.$ref === "string") {
+      if (!refIds[o.$ref]) fail(`Unknown $ref "${o.$ref}" — add it to linkEntries`);
+      return link(refIds[o.$ref]);
+    }
+    return Object.fromEntries(Object.entries(o).map(([k, x]) => [k, resolveRefs(x)]));
+  }
+  return v;
+};
+
 const variantIds: string[] = [];
 for (const v of plan.variants) {
   if ("existingId" in v) {
@@ -209,7 +244,11 @@ for (const v of plan.variants) {
     contentType === baselineType && v.create.cloneBaseline !== false
       ? Object.fromEntries(Object.entries(baseline.fields).filter(([k]) => k !== "nt_experiences"))
       : {};
-  ops.push({ id, contentType, fields: { ...base, ...localize(v.create.fields, L) } });
+  ops.push({
+    id,
+    contentType,
+    fields: { ...base, ...localize(resolveRefs(v.create.fields) as Record<string, unknown>, L) },
+  });
 }
 
 const experienceId = newId();
@@ -235,14 +274,21 @@ ops.push({
 if (dryRun) {
   console.log(`Dry run — target ${t.spaceId}/${t.environmentId} (${L}). Nothing written.\n`);
   for (const op of ops) console.log(`create ${op.contentType} ${op.id}\n${JSON.stringify(op.fields, null, 2)}\n`);
-  console.log(`link ${experienceId} into ${baselineType} ${baseline.sys.id} nt_experiences`);
+  console.log(
+    `link ${experienceId} into ${baselineType} ${baseline.sys.id} nt_experiences (${plan.priority ?? "last"}; first match wins)`,
+  );
+  const current = val<Link[]>(baseline, "nt_experiences", L) ?? [];
+  console.log(`baseline's existing experiences: ${current.map((l) => l.sys.id).join(", ") || "none"}`);
   process.exit(0);
 }
 
 // --- 2. create drafts, link baseline last ------------------------------------------
 
 const log: RunLog = { target: t, created: [] };
-const logPath = resolve(SKILL_DIR, "runs", `${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
+// Run logs are per-project working state, not skill code: .optimize/ at the repo root (gitignored), like .xerox/.
+const RUNS_DIR = resolve(SKILL_DIR, "../../..", ".optimize");
+mkdirSync(RUNS_DIR, { recursive: true });
+const logPath = resolve(RUNS_DIR, `${new Date().toISOString().replace(/[:.]/g, "-")}.json`);
 const save = () => writeFileSync(logPath, JSON.stringify(log, null, 2));
 
 try {
@@ -263,10 +309,15 @@ try {
     method: "PUT",
     version: fresh.sys.version,
     body: JSON.stringify({
-      fields: { ...fresh.fields, nt_experiences: { [L]: [...existing, link(experienceId)] } },
+      fields: {
+        ...fresh.fields,
+        nt_experiences: {
+          [L]: plan.priority === "first" ? [link(experienceId), ...existing] : [...existing, link(experienceId)],
+        },
+      },
     }),
   });
-  log.baseline = { id: fresh.sys.id, linkId: experienceId, hadPublished: true, published: false };
+  log.baseline = { id: fresh.sys.id, linkId: experienceId, hadPublished: true, published: false, before: existing };
   save();
   console.log(`+ linked experience into baseline ${fresh.sys.id}`);
 
@@ -278,7 +329,7 @@ try {
   }
 
   if (draftOnly) {
-    console.log(`\nDrafts only. Publish later by re-running without --draft-only, or undo: --rollback ${logPath}`);
+    console.log(`\nDrafts only. Undo: --rollback ${logPath}`);
     process.exit(0);
   }
 

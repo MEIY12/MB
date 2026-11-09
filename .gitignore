@@ -50,3 +50,6 @@ next-env.d.ts
 
 # xerox-page working files
 .xerox/
+
+# optimize-content run logs (rollback ledgers)
+.optimize/
