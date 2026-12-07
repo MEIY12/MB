@@ -156,6 +156,10 @@ Return plain text only: line 1 = ogTitle, line 2 = ogDescription.`,
     });
   }
 
+  if (!action) {
+    throw new Error(`Failed to create or update AI action "${AI_ACTION_NAME}"`);
+  }
+
   await cma(`${spaceBase}/ai/actions/${action.sys.id}/published`, {
     method: "PUT",
     headers: { "X-Contentful-Version": String(action.sys.version) },

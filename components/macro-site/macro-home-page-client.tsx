@@ -522,8 +522,7 @@ function MacroHomePageView({
     [layoutFingerprint, revisionFingerprint, page]
   );
 
-  const pagePreviewEntry = page?.sys?.id ? { sys: { id: page.sys.id } } : vm.page;
-  const { getProps: pagePreview } = useMacroInspect(pagePreviewEntry);
+  const { getProps: pagePreview } = useMacroInspect(page ?? vm.page);
   const pageFields =
     page?.fields && typeof page.fields === "object"
       ? (page.fields as { title?: string; internalName?: string })

@@ -1071,7 +1071,7 @@ export function mapMacroHomePage(
       slides: staticFallback.slides,
       cards: staticFallback.cards,
       bannerDuo: staticFallback.bannerDuo,
-      accesos: staticFallback.accesos,
+      accesos: staticFallback.accesos.map((a, i) => accesoFromStatic(a, i)),
       benefits: staticFallback.bm.slice(0, 5),
       h2s: staticFallback.h2s,
     };
