@@ -22,6 +22,9 @@ import { TIMELINE_HEADER } from "@/lib/contentful/timeline";
 /** Request header read by app/layout.tsx to set `<html lang>`. */
 export const LOCALE_HEADER = "x-locale";
 
+/** Original pathname for server components that need the active route (e.g. portal nav). */
+export const PATHNAME_HEADER = "x-pathname";
+
 /** Avoid a Contentful round-trip on every middleware invocation. */
 const LOCALES_CACHE_TTL_MS = 60_000;
 let cachedLocales: string[] | null = null;
@@ -79,6 +82,7 @@ function getLocaleFromPathname(pathname: string, locales: string[]): string | nu
 function nextWithLocale(request: NextRequest, locale: string) {
   const requestHeaders = new Headers(request.headers);
   requestHeaders.set(LOCALE_HEADER, locale);
+  requestHeaders.set(PATHNAME_HEADER, request.nextUrl.pathname);
 
   const timeline = request.nextUrl.searchParams.get("timeline");
   if (timeline) {

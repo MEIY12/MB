@@ -1,14 +1,8 @@
 /**
  * Root Layout
- *
- * The top-level layout that wraps the entire application.
- * Sets up fonts and global styles. Derives `<html lang>` from the locale
- * prefix set by proxy.ts via the x-locale request header.
- *
- * Layout: /* (all routes)
  */
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono, Public_Sans, Titillium_Web } from "next/font/google";
 import { headers } from "next/headers";
 
 import { DEFAULT_LOCALE } from "@/lib/contentful";
@@ -16,32 +10,31 @@ import { LOCALE_HEADER } from "@/proxy";
 
 import "./globals.css";
 
-// =============================================================================
-// Font Configuration
-// =============================================================================
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const titillium = Titillium_Web({
+  variable: "--font-macro-body",
   subsets: ["latin"],
+  weight: ["300", "400", "600", "700"],
+  display: "swap",
+});
+
+const publicSans = Public_Sans({
+  variable: "--font-macro-nav",
+  subsets: ["latin"],
+  weight: ["400", "600"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  display: "swap",
 });
 
-// =============================================================================
-// Metadata
-// =============================================================================
-
 export const metadata: Metadata = {
-  title: "Project Kernel | Contentful",
-  description: "A project kernel for building with Contentful and Next.js",
+  title: "Banco Macro",
+  description: "Banco Macro — demo en Contentful (project-kernel).",
+  icons: { icon: "/macro-logo-header-blue.svg" },
 };
-
-// =============================================================================
-// Layout Component
-// =============================================================================
 
 export default async function RootLayout({
   children,
@@ -54,7 +47,8 @@ export default async function RootLayout({
   return (
     <html lang={locale}>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} flex min-h-screen flex-col antialiased`}
+        className={`${titillium.variable} ${publicSans.variable} ${geistMono.variable} min-h-screen antialiased`}
+        style={{ margin: 0 }}
       >
         {children}
       </body>

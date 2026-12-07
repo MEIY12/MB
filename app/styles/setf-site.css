@@ -1,0 +1,339 @@
+/* SETF.com marketing chrome — structure/classes mirror www.setf.com (archived reference). */
+.setf-site-root {
+  --setf-navy: #002c5f;
+  --setf-red: #eb0a1e;
+  --setf-red-hover: #c40010;
+  --setf-footer-bg: #002c5f;
+  --setf-text: #333333;
+  --setf-container: 1200px;
+  font-family: "Toyota Type", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  color: var(--setf-text);
+}
+
+.setf-site-root .container {
+  max-width: var(--setf-container);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Header */
+.setf-site-root .header {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 60;
+}
+
+.setf-site-root .header__wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 72px;
+}
+
+.setf-site-root .logo__image {
+  height: 40px;
+  width: auto;
+  max-width: 220px;
+}
+
+.setf-site-root .primary-nav {
+  display: none;
+  flex: 1;
+  margin-left: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .setf-site-root .primary-nav {
+    display: block;
+  }
+}
+
+.setf-site-root .menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.setf-site-root .nav-button,
+.setf-site-root .nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--setf-navy);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  border-radius: 4px;
+}
+
+.setf-site-root .nav-button:hover,
+.setf-site-root .nav-link:hover {
+  background: #f3f4f6;
+}
+
+.setf-site-root .nav-button__arrow {
+  width: 0;
+  height: 0;
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid var(--setf-navy);
+}
+
+.setf-site-root .account-nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.setf-site-root .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.setf-site-root .btn--primary {
+  background: var(--setf-red);
+  color: #fff;
+  border-color: var(--setf-red);
+}
+
+.setf-site-root .btn--primary:hover {
+  background: var(--setf-red-hover);
+  border-color: var(--setf-red-hover);
+}
+
+.setf-site-root .btn--secondary {
+  background: #fff;
+  color: var(--setf-navy);
+  border-color: var(--setf-navy);
+}
+
+.setf-site-root .btn--small {
+  padding: 0.45rem 1.1rem;
+  font-size: 0.875rem;
+}
+
+.setf-site-root .language__nav__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--setf-navy);
+}
+
+.setf-site-root .language__desktop {
+  display: none;
+  padding: 0.35rem 0 0.75rem;
+}
+
+@media (min-width: 1024px) {
+  .setf-site-root .language__desktop {
+    display: block;
+  }
+}
+
+.setf-site-root .portal-account-nav {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.setf-site-root .portal-account-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-width: var(--setf-container);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+.setf-site-root .portal-account-nav a {
+  position: relative;
+  display: block;
+  padding: 0.85rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #5c6b7a;
+  text-decoration: none;
+}
+
+.setf-site-root .portal-account-nav a:hover {
+  color: var(--setf-navy);
+}
+
+.setf-site-root .portal-account-nav a.is-active {
+  color: var(--setf-red);
+}
+
+.setf-site-root .portal-account-nav a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0;
+  height: 3px;
+  background: var(--setf-red);
+  border-radius: 2px 2px 0 0;
+}
+
+/* Footer */
+.setf-site-root .footer {
+  background: var(--setf-footer-bg);
+  color: #fff;
+  margin-top: auto;
+}
+
+.setf-site-root .footer__wrapper {
+  display: grid;
+  gap: 2rem;
+  padding: 2.5rem 1.25rem 2rem;
+}
+
+@media (min-width: 768px) {
+  .setf-site-root .footer__wrapper {
+    grid-template-columns: 220px 1fr;
+    align-items: start;
+  }
+}
+
+.setf-site-root .footer-logo__image {
+  height: 36px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.setf-site-root .footer-links-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .setf-site-root .footer-links-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.setf-site-root .footer-links__heading {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem;
+  text-transform: none;
+}
+
+.setf-site-root .footer-links__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.setf-site-root .footer-links__item {
+  margin-bottom: 0.5rem;
+}
+
+.setf-site-root .footer-link {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+.setf-site-root .footer-link:hover {
+  text-decoration: underline;
+}
+
+.setf-site-root .footer-copy {
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 1rem 1.25rem 1.5rem;
+}
+
+.setf-site-root .footer-disclaimer {
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Homepage-style hero band (cta-with-bg-image) */
+.setf-site-root .cta-with-bg-image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  min-height: 280px;
+}
+
+.setf-site-root .cta-with-bg-image__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.setf-site-root .cta-with-bg-image__cta {
+  position: relative;
+  z-index: 1;
+  max-width: var(--setf-container);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem;
+}
+
+.setf-site-root .cta-with-bg-image__heading {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 600;
+  color: var(--setf-navy);
+  margin: 0 0 0.5rem;
+}
+
+.setf-site-root .cta-with-bg-image__rtf {
+  max-width: 32rem;
+  color: #4b5563;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.setf-site-root .nav-trigger {
+  display: flex;
+  padding: 0.5rem;
+  background: none;
+  border: none;
+}
+
+@media (min-width: 1024px) {
+  .setf-site-root .nav-trigger {
+    display: none;
+  }
+}
+
+.setf-site-root .nav-trigger__icon {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--setf-navy);
+  box-shadow:
+    0 6px 0 var(--setf-navy),
+    0 -6px 0 var(--setf-navy);
+}
+
+.setf-site-root .portal-body {
+  display: flex;
+  flex: 1;
+  background: #eceef2;
+  min-height: 0;
+}

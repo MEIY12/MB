@@ -1,64 +1,60 @@
-/**
- * Site Layout
- *
- * Nav, announcements, main, and footer for normal pages.
- * Route group `(site)` does not appear in the URL — `/[locale]/blog/...` still works.
- * Component preview lives outside this group so it never mounts site chrome.
- *
- * Layout: /[locale]/* (except /component/*)
- */
 import { draftMode } from "next/headers";
 
-import { Footer } from "@/components/footer";
-import { NavBar } from "@/components/nav-bar";
-import { ComponentResolver } from "@/components/rendering";
-import { DEFAULT_SETTINGS_NAME, getSettingsByName } from "@/lib/contentful";
-import type { TypeGlobalSettings } from "@/types/contentful";
+import { GlobalSettingsProvider } from "@/components/global-settings";
+import { MacroPageShell } from "@/components/macro-site/macro-page-shell";
+import { ChannelHotkeys } from "@/components/mobile";
+import { OptimizationProvider } from "@/components/optimization";
+import {
+  DEFAULT_SETTINGS_NAME,
+  getMicrocopy,
+  getOptimizationPreviewEntries,
+  getP13nClientId,
+  getP13nEnvironmentId,
+  getSettingsByName,
+  isP13nEnabled,
+} from "@/lib/contentful";
+import { getTimelineFromRequest } from "@/lib/contentful/timeline";
+import type { TypeGlobalSettings, TypeMicrocopy } from "@/types/contentful";
 
-import layoutStyles from "../locale-layout.module.css";
-
-// =============================================================================
-// Types
-// =============================================================================
+export const dynamic = "force-dynamic";
 
 type SiteLayoutProps = {
   children: React.ReactNode;
   params: Promise<{ locale: string }>;
 };
 
-// =============================================================================
-// Layout Component
-// =============================================================================
-
-/**
- * Renders the shared page chrome (announcements, nav, footer) around every
- * `(site)` route.
- */
-export default async function SiteLayout({ children, params }: SiteLayoutProps) {
-  // 1. Extract route params
+/** Contentful-driven marketing/CMS routes only (not the account portal). */
+export default async function CmsSiteLayout({ children, params }: SiteLayoutProps) {
   const { locale } = await params;
-
-  // 2. Check if we're in preview mode
   const { isEnabled } = await draftMode();
 
-  // 3. Fetch settings — same query as the parent locale layout, React cache() returns the same result
-  const settings = await getSettingsByName(DEFAULT_SETTINGS_NAME, locale, isEnabled);
+  const p13nEnabled = isP13nEnabled();
+  const showPreviewPanel = p13nEnabled && isEnabled;
+  const timeline = await getTimelineFromRequest();
+  const [settings, microcopy, previewEntries] = await Promise.all([
+    getSettingsByName(DEFAULT_SETTINGS_NAME, locale, isEnabled, timeline),
+    getMicrocopy(locale, isEnabled, timeline),
+    showPreviewPanel ? getOptimizationPreviewEntries(isEnabled) : Promise.resolve(null),
+  ]);
+
   const typedSettings = settings as TypeGlobalSettings<undefined, string> | null;
 
-  // 4. Render announcement (if any), nav, main, footer
   return (
-    <>
-      {typedSettings?.fields.announcement?.length &&
-        typedSettings?.fields.announcement?.length > 0 && (
-          <div className="container" style={{ paddingTop: "0.5rem", paddingBottom: "0.5rem" }}>
-            {typedSettings.fields.announcement.map((item) => (
-              <ComponentResolver key={item.sys.id} data={item} />
-            ))}
-          </div>
-        )}
-      <NavBar settings={typedSettings} />
-      <main className={layoutStyles.main}>{children}</main>
-      <Footer settings={typedSettings} />
-    </>
+    <OptimizationProvider
+      locale={locale}
+      isEnabled={p13nEnabled}
+      spaceId={getP13nClientId()}
+      environmentId={getP13nEnvironmentId()}
+      showPreviewPanel={showPreviewPanel}
+      previewEntries={previewEntries}
+    >
+      <GlobalSettingsProvider
+        settings={typedSettings}
+        microcopy={microcopy as TypeMicrocopy<undefined, string>[]}
+      >
+        <ChannelHotkeys />
+        <MacroPageShell>{children}</MacroPageShell>
+      </GlobalSettingsProvider>
+    </OptimizationProvider>
   );
 }

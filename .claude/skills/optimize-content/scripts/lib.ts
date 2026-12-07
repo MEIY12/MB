@@ -57,7 +57,7 @@ export async function resolveTarget(): Promise<Target> {
   }
   const locales = await cma<{ items: { code: string; default: boolean }[] }>(
     { spaceId, environmentId, locale: "" },
-    "/locales",
+    "/locales"
   );
   const locale = locales.items.find((l) => l.default)?.code ?? "en-US";
   return { spaceId, environmentId, locale };
@@ -67,7 +67,7 @@ export async function resolveTarget(): Promise<Target> {
 export async function cma<T = unknown>(
   t: Target,
   path: string,
-  init: RequestInit & { contentType?: string; version?: number } = {},
+  init: RequestInit & { contentType?: string; version?: number } = {}
 ): Promise<T> {
   const { contentType, version, ...rest } = init;
   const request = () =>
@@ -88,7 +88,9 @@ export async function cma<T = unknown>(
     response = await request();
   }
   if (!response.ok) {
-    throw new Error(`${rest.method ?? "GET"} ${path} → ${response.status}: ${await response.text()}`);
+    throw new Error(
+      `${rest.method ?? "GET"} ${path} → ${response.status}: ${await response.text()}`
+    );
   }
   return response.status === 204 ? (undefined as T) : ((await response.json()) as T);
 }
@@ -141,7 +143,7 @@ export function buildConfig(
   type: "nt_personalization" | "nt_experiment",
   baselineId: string,
   variantIds: string[],
-  traffic = 1,
+  traffic = 1
 ) {
   const components = [
     {

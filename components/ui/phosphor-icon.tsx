@@ -69,13 +69,10 @@ export function PhosphorIcon({
     "aria-hidden"?: boolean;
     "aria-label"?: string;
   }> | null>(null);
-  const [isLoaded, setIsLoaded] = useState(false);
-
   useEffect(() => {
     let mounted = true;
 
     import("@phosphor-icons/react").then((mod) => {
-      // Access the icon by name from the module
       const IconComponent = mod[name as keyof typeof mod] as
         | ComponentType<{
             weight?: IconWeight;
@@ -88,10 +85,6 @@ export function PhosphorIcon({
 
       if (mounted && IconComponent) {
         setIcon(() => IconComponent);
-        // Small delay to allow the icon to render before fading in
-        requestAnimationFrame(() => {
-          if (mounted) setIsLoaded(true);
-        });
       }
     });
 
@@ -115,11 +108,7 @@ export function PhosphorIcon({
     <Icon
       weight={weight}
       size={size}
-      className={cn(
-        "transition-opacity duration-150",
-        isLoaded ? "opacity-100" : "opacity-0",
-        className
-      )}
+      className={cn(className)}
       aria-hidden={!label}
       aria-label={label}
     />

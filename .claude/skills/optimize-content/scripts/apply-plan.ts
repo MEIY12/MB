@@ -68,7 +68,13 @@ type Plan = {
 type RunLog = {
   target: Target;
   created: { id: string; contentType: string; published: boolean }[];
-  baseline?: { id: string; linkId: string; hadPublished: boolean; published: boolean; before?: Link[] };
+  baseline?: {
+    id: string;
+    linkId: string;
+    hadPublished: boolean;
+    published: boolean;
+    before?: Link[];
+  };
 };
 
 const SKILL_DIR = resolve(import.meta.dir, "..");
@@ -86,7 +92,8 @@ async function rollback(logPath: string) {
     const b = await getEntry(t, log.baseline.id);
     // Restore the list exactly as it was before this run (older logs lack `before`: just drop our link).
     const links =
-      log.baseline.before ?? (val<Link[]>(b, "nt_experiences", L) ?? []).filter((l) => l.sys.id !== log.baseline!.linkId);
+      log.baseline.before ??
+      (val<Link[]>(b, "nt_experiences", L) ?? []).filter((l) => l.sys.id !== log.baseline!.linkId);
     const fields = { ...b.fields };
     if (links.length) fields.nt_experiences = { [L]: links };
     else delete fields.nt_experiences;
@@ -96,7 +103,10 @@ async function rollback(logPath: string) {
       body: JSON.stringify({ fields }),
     });
     if (log.baseline.published) {
-      await cma(t, `/entries/${b.sys.id}/published`, { method: "PUT", version: updated.sys.version });
+      await cma(t, `/entries/${b.sys.id}/published`, {
+        method: "PUT",
+        version: updated.sys.version,
+      });
     }
     console.log(`↩ unlinked experience from baseline ${b.sys.id}`);
   }
@@ -124,7 +134,8 @@ if (rollbackPath) {
 }
 
 const planPath = process.argv[2];
-if (!planPath || planPath.startsWith("--")) fail("Usage: apply-plan.ts <plan.json> [--dry-run] [--draft-only]");
+if (!planPath || planPath.startsWith("--"))
+  fail("Usage: apply-plan.ts <plan.json> [--dry-run] [--draft-only]");
 const plan = JSON.parse(readFileSync(planPath, "utf8")) as Plan;
 const dryRun = flag("dry-run") === "true";
 const draftOnly = flag("draft-only") === "true";
@@ -141,13 +152,19 @@ const baselineType = baseline.sys.contentType.sys.id;
 const ct = await cma<{ fields: { id: string }[] }>(t, `/content_types/${baselineType}`);
 const ctFields = ct.fields.map((f) => f.id);
 if (ctFields.includes("slug")) {
-  fail(`"${baselineType}" has a slug field, so it is a page. Optimize a component placed on the page instead.`);
+  fail(
+    `"${baselineType}" has a slug field, so it is a page. Optimize a component placed on the page instead.`
+  );
 }
 if (!ctFields.includes("nt_experiences")) {
-  fail(`"${baselineType}" has no nt_experiences field. Add it to the content type first (the skill offers this).`);
+  fail(
+    `"${baselineType}" has no nt_experiences field. Add it to the content type first (the skill offers this).`
+  );
 }
 if (baseline.sys.version !== (baseline.sys.publishedVersion ?? -1) + 1) {
-  fail("Baseline has unpublished changes (or was never published). Publishing it would ship someone's unfinished edits — publish or discard them first.");
+  fail(
+    "Baseline has unpublished changes (or was never published). Publishing it would ship someone's unfinished edits — publish or discard them first."
+  );
 }
 if (plan.experience.type === "nt_personalization" && plan.variants.length !== 1) {
   fail("nt_personalization takes exactly one variant. Use nt_experiment for more.");
@@ -156,22 +173,28 @@ if (!plan.variants.length) fail("Plan has no variants");
 
 const sameName = await cma<{ items: unknown[] }>(
   t,
-  `/entries?content_type=nt_experience&fields.nt_name.${L}=${encodeURIComponent(plan.experience.name)}`,
+  `/entries?content_type=nt_experience&fields.nt_name.${L}=${encodeURIComponent(plan.experience.name)}`
 );
-if (sameName.items.length) fail(`An experience named "${plan.experience.name}" already exists (nt_name must be unique)`);
+if (sameName.items.length)
+  fail(`An experience named "${plan.experience.name}" already exists (nt_name must be unique)`);
 
 for (const v of plan.variants) {
   if ("existingId" in v) {
     const e = await findEntry(t, v.existingId);
     if (!e) fail(`Variant entry ${v.existingId} not found`);
-    if (e.fields.nt_experiences) fail(`Variant ${v.existingId} has nt_experiences; variants must not carry it`);
-    if (!isPublished(e)) fail(`Variant ${v.existingId} is not published (or has unpublished edits) — publish it first`);
+    if (e.fields.nt_experiences)
+      fail(`Variant ${v.existingId} has nt_experiences; variants must not carry it`);
+    if (!isPublished(e))
+      fail(
+        `Variant ${v.existingId} is not published (or has unpublished edits) — publish it first`
+      );
   }
 }
 if ("existingId" in plan.audience) {
   const a = await findEntry(t, plan.audience.existingId);
   if (!a) fail(`Audience ${plan.audience.existingId} not found`);
-  if (!isPublished(a)) fail(`Audience ${plan.audience.existingId} is not published — publish it first`);
+  if (!isPublished(a))
+    fail(`Audience ${plan.audience.existingId} is not published — publish it first`);
 }
 
 // --- build the operations --------------------------------------------------------
@@ -197,7 +220,7 @@ if ("existingId" in plan.audience) {
         nt_audience_id: audienceId, // always the entry's own sys.id
         nt_metadata: { type: "origin" },
       },
-      L,
+      L
     ),
   });
 }
@@ -213,7 +236,10 @@ for (const l of plan.linkEntries ?? []) {
   ops.push({
     id,
     contentType: "link",
-    fields: localize({ internalName: l.internalName, label: l.label, internalTarget: link(l.targetId) }, L),
+    fields: localize(
+      { internalName: l.internalName, label: l.label, internalTarget: link(l.targetId) },
+      L
+    ),
   });
 }
 
@@ -252,7 +278,12 @@ for (const v of plan.variants) {
 }
 
 const experienceId = newId();
-const config = buildConfig(plan.experience.type, baseline.sys.id, variantIds, plan.experience.traffic);
+const config = buildConfig(
+  plan.experience.type,
+  baseline.sys.id,
+  variantIds,
+  plan.experience.traffic
+);
 ops.push({
   id: experienceId,
   contentType: "nt_experience",
@@ -267,18 +298,21 @@ ops.push({
       nt_experience_id: experienceId, // always the entry's own sys.id
       nt_metadata: { type: "origin" },
     },
-    L,
+    L
   ),
 });
 
 if (dryRun) {
   console.log(`Dry run — target ${t.spaceId}/${t.environmentId} (${L}). Nothing written.\n`);
-  for (const op of ops) console.log(`create ${op.contentType} ${op.id}\n${JSON.stringify(op.fields, null, 2)}\n`);
+  for (const op of ops)
+    console.log(`create ${op.contentType} ${op.id}\n${JSON.stringify(op.fields, null, 2)}\n`);
   console.log(
-    `link ${experienceId} into ${baselineType} ${baseline.sys.id} nt_experiences (${plan.priority ?? "last"}; first match wins)`,
+    `link ${experienceId} into ${baselineType} ${baseline.sys.id} nt_experiences (${plan.priority ?? "last"}; first match wins)`
   );
   const current = val<Link[]>(baseline, "nt_experiences", L) ?? [];
-  console.log(`baseline's existing experiences: ${current.map((l) => l.sys.id).join(", ") || "none"}`);
+  console.log(
+    `baseline's existing experiences: ${current.map((l) => l.sys.id).join(", ") || "none"}`
+  );
   process.exit(0);
 }
 
@@ -312,12 +346,21 @@ try {
       fields: {
         ...fresh.fields,
         nt_experiences: {
-          [L]: plan.priority === "first" ? [link(experienceId), ...existing] : [...existing, link(experienceId)],
+          [L]:
+            plan.priority === "first"
+              ? [link(experienceId), ...existing]
+              : [...existing, link(experienceId)],
         },
       },
     }),
   });
-  log.baseline = { id: fresh.sys.id, linkId: experienceId, hadPublished: true, published: false, before: existing };
+  log.baseline = {
+    id: fresh.sys.id,
+    linkId: experienceId,
+    hadPublished: true,
+    published: false,
+    before: existing,
+  };
   save();
   console.log(`+ linked experience into baseline ${fresh.sys.id}`);
 
@@ -347,6 +390,8 @@ try {
   console.log(`\n✔ Done. Experience ${experienceId}. Run log: ${logPath}`);
 } catch (e) {
   save();
-  console.error(`\n✖ ${e instanceof Error ? e.message : e}\nUndo this run with: --rollback ${logPath}`);
+  console.error(
+    `\n✖ ${e instanceof Error ? e.message : e}\nUndo this run with: --rollback ${logPath}`
+  );
   process.exit(1);
 }

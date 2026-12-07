@@ -18,6 +18,10 @@ export default function contentfulImageLoader({
   quality?: number;
   width: number;
 }) {
+  // Only transform Contentful CDN URLs — SETF / local assets pass through unchanged.
+  if (!src.includes("ctfassets.net")) {
+    return src;
+  }
   const url = new URL(src);
   url.searchParams.set("fm", "webp");
   url.searchParams.set("w", width.toString());

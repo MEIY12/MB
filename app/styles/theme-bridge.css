@@ -22,7 +22,7 @@
  */
 @theme inline {
   /* Typography - fonts injected by Next.js (see app/layout.tsx) */
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-macro-body), "Titillium Web", sans-serif;
   --font-mono: var(--font-geist-mono);
 
   /* Core colors */

@@ -30,7 +30,13 @@ export {
   DYNAMIC_CONTENT_TYPE_MAP,
   ITEMS_PER_PAGE,
 } from "./config";
-export { getP13nClientId, getP13nEnvironmentId, isP13nEnabled } from "./env";
+export {
+  getEnvironment,
+  getP13nClientId,
+  getP13nEnvironmentId,
+  getSpaceId,
+  isP13nEnabled,
+} from "./env";
 
 // =============================================================================
 // Queries

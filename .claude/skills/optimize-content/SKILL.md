@@ -13,7 +13,7 @@ For SDK/provider/code problems, hand off to the plugin's `contentful-personaliza
 
 ## Hard rules
 
-1. **Never personalize a page.** Only components placed in a page. Refuse any baseline whose content type has a `slug` field and explain: optimization swaps what renders *inside* a page; swapping a page breaks routing, metadata and URLs. Suggest the banner/CTA/collection on that page instead.
+1. **Never personalize a page.** Only components placed in a page. Refuse any baseline whose content type has a `slug` field and explain: optimization swaps what renders _inside_ a page; swapping a page breaks routing, metadata and URLs. Suggest the banner/CTA/collection on that page instead.
 2. The baseline's content type needs an `nt_experiences` field. If a slug-less type lacks it, offer to add it (see data-model.md) and wait for a yes. Never add it silently, never to a type with a slug.
 3. **Always recommend "All Visitors."** Find it by its rules (`references/rules-all-visitors.json`: the page-any-URL and/or track-any rule), not by name. List audiences with the MCP and compare `nt_rules`. If none exists, recommend creating it as part of the plan. Default for A/B tests.
 4. IDs: `nt_experience_id` = the experience's own `sys.id`; `nt_audience_id` = the audience's own `sys.id`. The script sets both. Never hand-type them.

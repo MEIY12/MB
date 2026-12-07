@@ -5,7 +5,7 @@
  * Supports both uniquePage and contentHub content types, with uniquePage taking priority.
  * Supports nested slugs like "products/featured" via parent chain traversal.
  *
- * Route: /[locale]/[[...slug]]
+ * Route: /[locale]/[...slug]
  */
 import type { Metadata } from "next";
 import { draftMode } from "next/headers";
@@ -28,17 +28,21 @@ import {
 // Not re-exported from the barrel — it reads next/headers, which the barrel's
 // client-reachable exports (ComponentResolver) can't carry.
 import { getTimelineFromRequest } from "@/lib/contentful/timeline";
+import { MACRO_HOME_SLUG } from "@/lib/macro-home/content";
 import type { TypeContentHub } from "@/types/contentful";
 import type { TypeDisclaimerSkeleton } from "@/types/contentful/TypeDisclaimer";
 import type { TypeDynamicCollectionSkeleton } from "@/types/contentful/TypeDynamicCollection";
 
 type PageProps = {
-  params: Promise<{ locale: string; slug?: string[] }>;
+  params: Promise<{ locale: string; slug: string[] }>;
 };
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const pathSegments = slug && slug.length > 0 ? slug : ["home"];
+  const pathSegments = slug;
+  if (pathSegments.join("/") === MACRO_HOME_SLUG) {
+    return { title: "Banco Macro", description: "Banco Macro — Inicio" };
+  }
   const { isEnabled } = await draftMode();
   const timeline = await getTimelineFromRequest();
   return buildPageByPathMetadata(pathSegments, locale, isEnabled, {}, timeline);
@@ -51,7 +55,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function PageRoute({ params }: PageProps) {
   // 1. Extract route params
   const { locale, slug } = await params;
-  const pathSegments = slug && slug.length > 0 ? slug : ["home"];
+  const pathSegments = slug;
 
   // 2. Check if we're in preview mode
   const { isEnabled: isPreview } = await draftMode();
@@ -65,6 +69,11 @@ export default async function PageRoute({ params }: PageProps) {
   }
 
   const { entry, contentType } = result;
+
+  if (contentType === "uniquePage" && pathSegments.join("/") === MACRO_HOME_SLUG) {
+    const { redirect } = await import("next/navigation");
+    redirect(`/${locale}/home-page`);
+  }
 
   // 4. For contentHub entries, fetch the first page of content
   let extraProps: Record<string, unknown> = {};

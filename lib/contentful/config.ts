@@ -12,7 +12,7 @@
 export const DEFAULT_LOCALE = "en-US";
 
 /** Internal name of the globalSettings entry used for site-wide configuration. */
-export const DEFAULT_SETTINGS_NAME = "Contentful Jumpstart";
+export const DEFAULT_SETTINGS_NAME = "Banco Macro";
 
 // =============================================================================
 // Content Type Configuration

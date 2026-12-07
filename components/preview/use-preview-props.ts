@@ -16,18 +16,14 @@
  *
  * Rules for new components: tag every element that renders a text, rich text,
  * or media field. See `docs/contentful/content-preview.md#inspector-mode`.
- *
- * Removal checklist (when source maps are supported again):
- * 1. Set `includeContentSourceMaps: true` in `lib/contentful/client.ts`.
- * 2. `grep -rn "REMOVE WHEN SOURCE MAPS RETURN"` and delete every tag + this file.
- * 3. Delete the "Inspector mode tagging" rules in `AGENTS.md` and the docs.
  */
 
 "use client";
 
 import { ContentfulLivePreview } from "@contentful/live-preview";
+import { useCallback } from "react";
 
-import { useDraftMode } from "./live-preview-provider";
+import { useDraftMode, useLivePreviewConfig } from "./live-preview-provider";
 
 // =============================================================================
 // Types
@@ -43,38 +39,40 @@ type TaggableEntry = {
 };
 
 /** `data-contentful-*` attributes to spread onto an element, or `{}` when inactive. */
-type PreviewProps = ReturnType<typeof ContentfulLivePreview.getProps> | Record<string, never>;
+type PreviewProps = Record<string, string>;
 
 // =============================================================================
 // Hook
 // =============================================================================
 
+const EMPTY_PROPS: PreviewProps = {};
+
 /**
  * Returns a `getProps(fieldId)` function that produces inspector-mode
  * attributes for one entry.
- *
- * - Returns `{}` outside draft mode so production HTML never contains entry,
- *   space, or environment IDs. (The SDK alone would emit them until its
- *   provider initializes.)
- * - Passes `space` and `environment` from `entry.sys` so edits route to the
- *   correct space if content from another space is mixed in later.
- * - Always safe to spread: never returns `null`.
  */
 export function usePreviewProps(entry?: TaggableEntry | null) {
   const isDraftMode = useDraftMode();
+  const { locale, space: defaultSpace, environment: defaultEnvironment } = useLivePreviewConfig();
 
-  const getProps = (fieldId: string): PreviewProps => {
-    if (!isDraftMode || !entry?.sys?.id) return {};
+  const entryId = entry?.sys?.id;
+  const space = entry?.sys?.space?.sys?.id ?? defaultSpace;
+  const environment = entry?.sys?.environment?.sys?.id ?? defaultEnvironment;
 
-    return (
-      ContentfulLivePreview.getProps({
-        entryId: entry.sys.id,
+  const getProps = useCallback(
+    (fieldId: string): PreviewProps => {
+      if (!isDraftMode || !entryId) return EMPTY_PROPS;
+
+      return (ContentfulLivePreview.getProps({
+        entryId,
         fieldId,
-        space: entry.sys.space?.sys?.id,
-        environment: entry.sys.environment?.sys?.id,
-      }) ?? {}
-    );
-  };
+        locale,
+        space,
+        environment,
+      }) ?? EMPTY_PROPS) as PreviewProps;
+    },
+    [isDraftMode, entryId, locale, space, environment]
+  );
 
   return { getProps };
 }

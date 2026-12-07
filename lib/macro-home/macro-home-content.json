@@ -1,0 +1,964 @@
+{
+  "chrome": {
+    "top": [],
+    "topRaw": "",
+    "nav": [
+      {
+        "label": "Para vos",
+        "href": "https://hacetecliente.macro.com.ar/"
+      },
+      {
+        "label": "Para tu Negocio",
+        "href": "https://hacetecliente.macro.com.ar/empresas"
+      },
+      {
+        "label": "Personas",
+        "href": "https://www.macro.com.ar/personas"
+      },
+      {
+        "label": "Plan Sueldo",
+        "href": "https://www.macro.com.ar/cuenta-sueldo"
+      },
+      {
+        "label": "Selecta",
+        "href": "https://www.macro.com.ar/selecta"
+      },
+      {
+        "label": "Empresas",
+        "href": "https://www.macro.com.ar/empresas"
+      },
+      {
+        "label": "Negocios y Profesionales",
+        "href": "https://www.macro.com.ar/negyprof"
+      },
+      {
+        "label": "Agro",
+        "href": "https://www.macro.com.ar/agro"
+      },
+      {
+        "label": "Gobierno",
+        "href": "https://www.macro.com.ar/banca-gobierno"
+      },
+      {
+        "label": "Conocenos",
+        "href": "https://www.macro.com.ar/conocenos"
+      }
+    ],
+    "bi": "<a class=\"dropdown-item\" href=\"/personas/tarjeta-de-debito+\">Tarjeta de Débito Macro</a>",
+    "appBar": [
+      {
+        "label": "",
+        "href": "https://apps.apple.com/us/app/nueva-app-macro/id6651860993",
+        "cls": "mc-svg mc-appstore__icon"
+      },
+      {
+        "label": "",
+        "href": "https://play.google.com/store/apps/details?id=com.macro.banco.ar&hl=en",
+        "cls": "mc-svg mc-playstore__icon"
+      },
+      {
+        "label": "Cajeros y sucursales",
+        "href": "https://www.macro.com.ar/conocenos/canales-de-atencion/buscador-de-cajeros-y-sucursales",
+        "cls": "mc-social-networks__sucursales mc-svg mc-map__icon"
+      },
+      {
+        "label": "",
+        "href": "https://www.tiktok.com/@bancomacro",
+        "cls": "mc-svg mc-tiktok__icon"
+      },
+      {
+        "label": "",
+        "href": "https://www.facebook.com/bancomacro",
+        "cls": "mc-svg mc-facebook__icon"
+      },
+      {
+        "label": "",
+        "href": "https://www.youtube.com/user/macrooficial",
+        "cls": "mc-svg mc-youtube__icon"
+      },
+      {
+        "label": "",
+        "href": "https://www.instagram.com/bancomacro",
+        "cls": "mc-svg mc-instagram__icon"
+      }
+    ],
+    "subfooter": [
+      {
+        "label": "Canales de Atención",
+        "href": "https://www.macro.com.ar/#"
+      },
+      {
+        "label": "Proveedores del Banco",
+        "href": "https://www.macro.com.ar/proveedores"
+      },
+      {
+        "label": "Libro de quejas online",
+        "href": "https://www.macro.com.ar/libro-de-quejas-online"
+      },
+      {
+        "label": "Botón de Arrepentimiento",
+        "href": "https://www.macro.com.ar/boton-de-arrepentimiento"
+      },
+      {
+        "label": "Hacé un reclamo en Defensa del Consumidor/a aquí",
+        "href": "https://www.macro.com.ar/ventanilla-unica-universal"
+      }
+    ],
+    "columns": [
+      {
+        "title": "INFORMACIÓN AL USUARIO DE SERVICIOS FINANCIEROS",
+        "links": [
+          {
+            "label": "INFORMACIÓN AL USUARIO DE SERVICIOS FINANCIEROS",
+            "href": "https://www.macro.com.ar/#"
+          },
+          {
+            "label": "Atención al usuario de Servicios Financieros",
+            "href": "https://www.macro.com.ar/conocenos/informacion-usuario-servicios-financieros/atencion-usuario-servicios-financieros"
+          },
+          {
+            "label": "Tasas de Préstamos y Descubiertos en Cuenta Corriente",
+            "href": "https://www.macro.com.ar/1517351591909/tasas-de-prestamos-y-descubiertos-en-cuenta-corriente.pdf"
+          },
+          {
+            "label": "Comparación de comisiones de otros bancos",
+            "href": "https://www.macro.com.ar/comparacion-de-comisiones"
+          },
+          {
+            "label": "Tasas de plazo fijo en pesos y dólares",
+            "href": "https://www.macro.com.ar/tasas-plazo-fijo"
+          },
+          {
+            "label": "CONTRATOS DE ADHESIÓN – Ley 24.240 DE DEFENSA DEL CONSUMIDOR",
+            "href": "https://www.macro.com.ar/formularios-contratacion"
+          },
+          {
+            "label": "SEGUROS",
+            "href": "https://www.macro.com.ar/footer-seguros"
+          },
+          {
+            "label": "Tasas por financiamiento de Tarjetas de Crédito",
+            "href": "https://www.macro.com.ar/tasas-por-financiamiento-de-tarjetas-de-credito"
+          },
+          {
+            "label": "Tasas Servicio Pago Expreso de Cupones",
+            "href": "https://www.macro.com.ar/1580941136932"
+          },
+          {
+            "label": "Cuenta Gratuita Universal",
+            "href": "https://www.macro.com.ar/cuenta-gratuita-universal_estructura"
+          },
+          {
+            "label": "Proconsumer - Seguro de cajero",
+            "href": "https://www.macro.com.ar/proconsumer-seguro-de-cajero"
+          },
+          {
+            "label": "Usuarios y Consumidores unidos - IFE",
+            "href": "https://www.macro.com.ar/usuariosconsumidoresunidos-ife"
+          },
+          {
+            "label": "ADUC c/BIA - INTERSUCURSAL",
+            "href": "https://www.macro.com.ar/aduc-intersucursal"
+          },
+          {
+            "label": "UCU C/ BANCO MACRO - GASTOS DE OTORGAMIENTO",
+            "href": "https://www.macro.com.ar/gastosdeotorgamiento"
+          },
+          {
+            "label": "ADUC C/ BANCO ITAU - ENVÍO DE RESUMEN DIGITAL",
+            "href": "https://www.macro.com.ar/envioderesumendigital"
+          },
+          {
+            "label": "ADUC C/ MACRO – OPCIONALIDAD SVSD",
+            "href": "https://www.macro.com.ar/aduc-opcionalidad-svsd"
+          },
+          {
+            "label": "ADUC C/ BANCO MACRO – PLAZO FIJO CON RENOVACIÓN AUTOMÁTICA",
+            "href": "https://www.macro.com.ar/aduc-plazo-fijo-renovacion-automatica"
+          },
+          {
+            "label": "ADUC C/ BIA – OPCIONALIDAD SVSD",
+            "href": "https://www.macro.com.ar/aduc-bia-opcionalidad-svsd"
+          },
+          {
+            "label": "PAC C/ BANCO MACRO – RESUMEN DE CUENTA MENSUAL",
+            "href": "https://www.macro.com.ar/resumendecuentamensual"
+          },
+          {
+            "label": "CONSUMIDORES DAMNIFICADOS C/ MACRO – INTERESES GASTOS DE OTORGAMIENTO",
+            "href": "https://www.macro.com.ar/consumidoresdamnificados"
+          },
+          {
+            "label": "ADUC C/ BIA – DOLAR TARJETA",
+            "href": "https://www.macro.com.ar/aduc-dolartarjeta"
+          },
+          {
+            "label": "INFRACCIÓN LEY DEFENSA DEL CONSUMIDOR",
+            "href": "https://www.macro.com.ar/infraccion-ley-defensa-consumidor"
+          },
+          {
+            "label": "TASAS Y DETALLE DE CUOTAS RED EMPRESAS",
+            "href": "https://www.macro.com.ar/1580944412951"
+          }
+        ]
+      },
+      {
+        "title": "INFORMACIÓN IMPORTANTE",
+        "links": [
+          {
+            "label": "INFORMACIÓN IMPORTANTE",
+            "href": "https://www.macro.com.ar/#"
+          },
+          {
+            "label": "Mapa del Sitio",
+            "href": "https://www.macro.com.ar/mapa"
+          },
+          {
+            "label": "Transparencia",
+            "href": "https://www.macro.com.ar/conocenos/informacion-usuario-servicios-financieros/transparencia"
+          },
+          {
+            "label": "Comisiones - cargos",
+            "href": "https://www.macro.com.ar/tarifario_b"
+          },
+          {
+            "label": "Materiales de exposición obligatoria",
+            "href": "https://www.macro.com.ar/bcra_obligatorios"
+          },
+          {
+            "label": "Otras regulaciones",
+            "href": "https://www.macro.com.ar/conocenos/informacion-usuario-servicios-financieros/otras-regulaciones"
+          },
+          {
+            "label": "Nuestros Términos y Condiciones",
+            "href": "https://www.macro.com.ar/conocenos/informacion-usuario-servicios-financieros/nuestros-terminos-condiciones"
+          },
+          {
+            "label": "Política de Privacidad de App Macro",
+            "href": "https://www.macro.com.ar/conocenos/informacion-usuario-servicios-financieros/politica-privacidad"
+          },
+          {
+            "label": "Política de Privacidad de App Macro Empresas",
+            "href": "https://www.macro.com.ar/conocenos/informacion-usuario-servicios-financieros/politica-privacidad-empresas"
+          },
+          {
+            "label": "Política de privacidad de APP Ultima Milla",
+            "href": "https://www.macro.com.ar/conocenos/macrosoluciones/ultimamilla"
+          },
+          {
+            "label": "Comisiones Banca Empresas",
+            "href": "https://www.macro.com.ar/comisiones-banca-empresas"
+          },
+          {
+            "label": "Comisiones Negocios y Profesionales",
+            "href": "https://www.macro.com.ar/comisiones-nyp"
+          },
+          {
+            "label": "www.usuariosfinancieros.gob.ar",
+            "href": "https://www.macro.com.ar/usuarios-financieros"
+          },
+          {
+            "label": "Revisión cuota Préstamos Hipotecarios UVA",
+            "href": "https://www.macro.com.ar/revision-cuota-prestamos-hipotecarios-uva"
+          },
+          {
+            "label": "UCU c/ Banco Macro s/ Ordinario – IFE",
+            "href": "https://www.macro.com.ar/notificacion-ife-macro"
+          },
+          {
+            "label": "Pagá deuda en mora - Macro Click",
+            "href": "https://www.macro.com.ar/macroclick"
+          },
+          {
+            "label": "Situación Impositiva",
+            "href": "https://www.macro.com.ar/situacion-impositiva"
+          },
+          {
+            "label": "POLITICA AMBIENTAL BANCO MACRO S.A",
+            "href": "https://www.macro.com.ar/1580936338592"
+          },
+          {
+            "label": "Codigo de Conducta",
+            "href": "https://www.macro.com.ar/1580943455059"
+          },
+          {
+            "label": "Politica de Seguridad de la Información",
+            "href": "https://www.macro.com.ar/1580943591480"
+          },
+          {
+            "label": "TNA CLICK DE PAGO",
+            "href": "https://www.macro.com.ar/1580941907388"
+          },
+          {
+            "label": "Términos y Condiciones MacroChat",
+            "href": "https://www.macro.com.ar/1580938571038"
+          }
+        ]
+      }
+    ],
+    "copyright": "© Copyright 2026 Banco Macro S.A. Todos los derechos reservados - ALyC y AN Integral, registrado bajo el Nro. 27 de la CNV. AC registrado bajo el Nro. 8 de la CNV",
+    "copyImg": "https://www.bcra.gob.ar/herramientas-conocimientos/",
+    "copyBg": "url(\"http://localhost:4000/imagen/usuariosfinancieros_2.png\")"
+  },
+  "slides": [
+    {
+      "boxBg": "rgb(0, 57, 227)",
+      "boxClass": "custom--slider--box custom--slider--text--right text-slider-align",
+      "boxStyle": "background-color: #0039E3!important",
+      "titleHtml": "<strong style=\"color:#FFFFFF; font-size:32px;\">Elegirnos nos hace más <span style=\"color:#FF7DCB; font-size:32px; font-weight: 700;\">grandes,</span><span style=\"color:#FFFFFF; font-size:32px; font-weight: 700;\"> pensá en Macro</span></strong>",
+      "title": "Elegirnos nos hace más grandes, pensá en Macro",
+      "paragraphs": ["Un vínculo de ida y vuelta para acercarte a eso que querés."],
+      "paragraphColor": "rgb(255, 255, 255)",
+      "ctas": [
+        {
+          "label": "Conocer más",
+          "href": "https://www.pensaenmacro.com.ar/",
+          "cls": "redirect btn cta cta-secundario cta-medium",
+          "bg": "rgb(255, 255, 255)",
+          "color": "rgb(0, 57, 227)",
+          "border": "1px solid rgb(0, 57, 227)"
+        }
+      ],
+      "cta": {
+        "label": "Conocer más",
+        "href": "https://www.pensaenmacro.com.ar/",
+        "cls": " redirect btn cta cta-secundario cta-medium ",
+        "bg": "rgb(255, 255, 255)",
+        "color": "rgb(0, 57, 227)",
+        "border": "1px solid rgb(0, 57, 227)"
+      },
+      "desktop": "https://www.macro.com.ar/imagen/slider1desktop_elegirnos_nos_hace_grandes/banner_desktop_pensaenmacro.png",
+      "mobile": "https://www.macro.com.ar/imagen/slider2mobile_elegirnos_nos_hace_grandes/banner_mobile_pensaenmacro.png",
+      "boxRect": {
+        "x": 850,
+        "y": 46,
+        "w": 518,
+        "h": 218
+      }
+    },
+    {
+      "boxBg": "rgb(255, 255, 255)",
+      "boxClass": "custom--slider--box custom--slider--text--right text-slider-align",
+      "boxStyle": "background-color: #fff!important",
+      "titleHtml": "<p style=\"font-size: 42px; font-weight: 700; color:#0039E3; line-height: 40px;\">Hacete cliente</p>",
+      "title": "Hacete cliente",
+      "paragraphs": ["Sacá tu Tarjeta de Crédito y disfrutá de muchos beneficios"],
+      "paragraphColor": "rgb(52, 63, 73)",
+      "ctas": [
+        {
+          "label": "Abrir cuenta",
+          "href": "https://hacetecliente.macro.com.ar/app-nueva",
+          "cls": "redirect btn cta cta-large cta-primario",
+          "bg": "rgb(0, 57, 227)",
+          "color": "rgb(255, 255, 255)",
+          "border": "1px solid rgb(0, 57, 227)"
+        },
+        {
+          "label": "Conocer más",
+          "href": "https://hacetecliente.macro.com.ar/",
+          "cls": "redirect btn cta cta-large cta-primario",
+          "bg": "rgb(0, 57, 227)",
+          "color": "rgb(255, 255, 255)",
+          "border": "1px solid rgb(0, 57, 227)"
+        }
+      ],
+      "cta": {
+        "label": "Abrir cuenta",
+        "href": "https://hacetecliente.macro.com.ar/app-nueva",
+        "cls": " redirect btn cta cta-large cta-primario ",
+        "bg": "rgb(0, 57, 227)",
+        "color": "rgb(255, 255, 255)",
+        "border": "1px solid rgb(0, 57, 227)"
+      },
+      "desktop": "https://www.macro.com.ar/imagen/img_slider_hacete_cliente_desktop_/hacetecluiente123313223.webp",
+      "mobile": "https://www.macro.com.ar/imagen/img_slider_hacete_cliente_moobile/gemini_generated_image_xvaa4yxvaa4yxvaa.jfif",
+      "boxRect": {
+        "x": 850,
+        "y": 46,
+        "w": 518,
+        "h": 196
+      }
+    },
+    {
+      "boxBg": "rgb(255, 255, 255)",
+      "boxClass": "custom--slider--box custom--slider--text--right text-slider-align",
+      "boxStyle": "background-color: #fff!important",
+      "titleHtml": "<p style=\"font-size: 42px; font-weight: 700; color:#0039E3; line-height: 40px;\">Pensá en eso que te mueve</p>",
+      "title": "Pensá en eso que te mueve",
+      "paragraphs": ["Te acercamos los show y experiencias que más te gustan"],
+      "paragraphColor": "rgb(52, 63, 73)",
+      "ctas": [
+        {
+          "label": "Solicitar tarjeta",
+          "href": "https://hacetecliente.macro.com.ar/app-nueva",
+          "cls": "redirect btn cta cta-large cta-primario",
+          "bg": "rgb(0, 57, 227)",
+          "color": "rgb(255, 255, 255)",
+          "border": "1px solid rgb(0, 57, 227)"
+        },
+        {
+          "label": "Conocer más",
+          "href": "https://www.macro.com.ar/experiencias",
+          "cls": "redirect btn cta cta-large cta-primario",
+          "bg": "rgb(0, 57, 227)",
+          "color": "rgb(255, 255, 255)",
+          "border": "1px solid rgb(0, 57, 227)"
+        }
+      ],
+      "cta": {
+        "label": "Solicitar tarjeta",
+        "href": "https://hacetecliente.macro.com.ar/app-nueva",
+        "cls": " redirect btn cta cta-large cta-primario ",
+        "bg": "rgb(0, 57, 227)",
+        "color": "rgb(255, 255, 255)",
+        "border": "1px solid rgb(0, 57, 227)"
+      },
+      "desktop": "https://www.macro.com.ar/imagen/img_slider_experiencias___desktop_/experiencias1323123.webp",
+      "mobile": "https://www.macro.com.ar/imagen/img_slider_experiencias___mobile/expereicniasd1321232.webp",
+      "boxRect": {
+        "x": 850,
+        "y": 46,
+        "w": 518,
+        "h": 236
+      }
+    },
+    {
+      "boxBg": "rgba(0, 0, 0, 0)",
+      "boxClass": "custom--slider--box custom--slider--text--right text-slider-align",
+      "boxStyle": "background-color: transparent; box-shadow: unset; -webkit-box-shadow: none;!important",
+      "titleHtml": "<strong style=\"color:#000000; font-size:32px;\">Llegó una nueva experiencia:<br> <span style=\"color:#846742; font-size:32px; font-weight: 700;\">Niveles y Recompensas</span></strong>",
+      "title": "Llegó una nueva experiencia: Niveles y Recompensas",
+      "paragraphs": [
+        "Sumá puntos con tus compras, pagos e inversiones y subí de nivel para acceder a beneficios exclusivos."
+      ],
+      "paragraphColor": "rgb(52, 63, 73)",
+      "ctas": [
+        {
+          "label": "Conocer más",
+          "href": "https://www.macro.com.ar/cadapasocuenta/recompensas",
+          "cls": "redirect btn color-bg-dorado-selecta color-txt-neutro-negro color-txt-selecta-gris:hover",
+          "bg": "rgb(201, 183, 135)",
+          "color": "rgb(7, 19, 25)",
+          "border": "1px solid rgba(0, 0, 0, 0)"
+        }
+      ],
+      "cta": {
+        "label": "Conocer más",
+        "href": "https://www.macro.com.ar/cadapasocuenta/recompensas",
+        "cls": " redirect btn color-bg-dorado-selecta color-txt-neutro-negro color-txt-selecta-gris:hover ",
+        "bg": "rgb(201, 183, 135)",
+        "color": "rgb(7, 19, 25)",
+        "border": "1px solid rgba(0, 0, 0, 0)"
+      },
+      "desktop": "https://www.macro.com.ar/imagen/slider1selectadesktop/4b_banner_secundario.jpg",
+      "mobile": "https://www.macro.com.ar/imagen/slider2selectamobile/4c_banner_secundario_grande_desktop_mobile_copia_4x_100.jpg",
+      "boxRect": {
+        "x": 850,
+        "y": 46,
+        "w": 518,
+        "h": 237
+      }
+    },
+    {
+      "boxBg": "rgba(0, 0, 0, 0)",
+      "boxClass": "custom--slider--box custom--slider--text--right text-slider-align",
+      "boxStyle": "background-color: transparent; box-shadow: unset; -webkit-box-shadow: none;!important!important",
+      "titleHtml": "<strong style=\"color:#203ae9; font-size:32px;\">Más tiempo para tu negocio,<span style=\"color:#053575; font-size:32px; font-weight: 700;\"> menos trámites </span></strong>",
+      "title": "Más tiempo para tu negocio, menos trámites",
+      "paragraphs": ["Abrí tu Cuenta Empresa 100% online y 1 año gratis."],
+      "paragraphColor": "rgb(0, 0, 0)",
+      "ctas": [
+        {
+          "label": "Abrir cuenta",
+          "href": "https://onboardingempresas.macro.com.ar/",
+          "cls": "redirect btn cta cta-large cta-primario",
+          "bg": "rgb(0, 57, 227)",
+          "color": "rgb(255, 255, 255)",
+          "border": "1px solid rgb(0, 57, 227)"
+        }
+      ],
+      "cta": {
+        "label": "Abrir cuenta",
+        "href": "https://onboardingempresas.macro.com.ar/",
+        "cls": " redirect btn cta cta-large cta-primario ",
+        "bg": "rgb(0, 57, 227)",
+        "color": "rgb(255, 255, 255)",
+        "border": "1px solid rgb(0, 57, 227)"
+      },
+      "desktop": "https://www.macro.com.ar/imagen/imgdesktop_empresas_onb/home_empresas_01.jpg",
+      "mobile": "https://www.macro.com.ar/imagen/imgmobile_empresas_onb/home_empresas_02.jpg",
+      "boxRect": {
+        "x": 850,
+        "y": 46,
+        "w": 518,
+        "h": 218
+      }
+    }
+  ],
+  "cards": [
+    {
+      "title": "Pedí tu tarjeta",
+      "body": "Pedila gratis y aprovechá nuestros beneficios.",
+      "cta": {
+        "label": "Pedir tarjeta",
+        "href": "https://hacetecliente.macro.com.ar/sacatutarjeta"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_home_card_01_tarjeta/tarjeta3.png"
+    },
+    {
+      "title": "Abrí tu cuenta",
+      "body": "Abrí tu caja de ahorro en pesos y en dólares.",
+      "cta": {
+        "label": "Abrir cuenta",
+        "href": "https://hacetecliente.macro.com.ar/abritucuenta"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_home_card_03_cuenta/cuenta3.png"
+    },
+    {
+      "title": "Traé tu sueldo",
+      "body": "Cobrá tu sueldo y obtené beneficios exclusivos.",
+      "cta": {
+        "label": "Traer sueldo",
+        "href": "https://hacetecliente.macro.com.ar/cobratusueldo"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_home_card_02_sueldo/sueldo3.png"
+    },
+    {
+      "title": "Sacá tu préstamo",
+      "body": "Solicitalo 100% online y en minutos.",
+      "cta": {
+        "label": "Solicitar préstamo",
+        "href": "https://hacetecliente.macro.com.ar/sacatuprestamo"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_home_card_04_prestamo/prestamo3.png"
+    }
+  ],
+  "bannerDuo": [
+    {
+      "bg": "https://www.macro.com.ar/imagen/img_banner_duo_home_selecta/home_banner_selecta.png",
+      "title": "Selecta",
+      "titleColor": "rgb(132, 103, 66)",
+      "body": "Accedé a beneficios y experiencias únicas pensadas para vos",
+      "bodyColor": "rgb(3, 3, 3)",
+      "cta": {
+        "label": "Conocer más",
+        "href": "https://www.macro.com.ar/selecta",
+        "bg": "rgb(168, 140, 81)",
+        "color": "rgb(17, 17, 17)"
+      }
+    },
+    {
+      "bg": "https://www.macro.com.ar/imagen/_img_banner_duo_home_jubilados/jub.png",
+      "title": "Jubilados",
+      "titleColor": "rgb(0, 57, 227)",
+      "body": "Conocé todo lo que necesitas saber, en un solo lugar",
+      "bodyColor": "rgb(3, 3, 3)",
+      "cta": {
+        "label": "Conocer más",
+        "href": "https://www.macro.com.ar/jubilados",
+        "bg": "rgb(0, 57, 227)",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "bg": "https://www.macro.com.ar/imagen/img_banner_agrupado_izq_payway/terminal.png",
+      "title": "Tu terminal Payway",
+      "titleColor": "rgb(32, 58, 233)",
+      "body": "Bonificada 100% por 12 meses, ofrecé cuotas y retiro de efectivo.",
+      "bodyColor": "rgb(12, 32, 56)",
+      "cta": {
+        "label": "Pedir terminal",
+        "href": "https://www.macro.com.ar/comercio/contacto",
+        "bg": "rgb(0, 57, 227)",
+        "color": "rgb(255, 255, 255)"
+      }
+    },
+    {
+      "bg": "https://www.macro.com.ar/imagen/img_banner_agrupado_der_qr/qr.png",
+      "title": "Usá QR Macro",
+      "titleColor": "rgb(32, 58, 233)",
+      "body": "Aceptá pagos con transferencia desde cualquier billetera virtual",
+      "bodyColor": "rgb(12, 32, 56)",
+      "cta": {
+        "label": "Obtener QR",
+        "href": "https://www.macro.com.ar/comercio/qrmacro",
+        "bg": "rgb(0, 57, 227)",
+        "color": "rgb(255, 255, 255)"
+      }
+    }
+  ],
+  "accesos": [
+    {
+      "label": "Hacete cliente",
+      "href": "https://hacetecliente.macro.com.ar/",
+      "icon": "https://www.macro.com.ar/imagen/icon_nuevo_hacete_cliente_persona/abri__tu_cuenta.svg"
+    },
+    {
+      "label": "MacroChat",
+      "href": "https://www.macro.com.ar/conocenos/canales-de-atencion/macrochat",
+      "icon": "https://www.macro.com.ar/imagen/icon_macrochat/macrochat.svg"
+    },
+    {
+      "label": "App Macro",
+      "href": "https://www.macro.com.ar/nueva-app-macro",
+      "icon": "https://www.macro.com.ar/imagen/icon_nuevo_descarg_app_macro/app_macro.svg"
+    },
+    {
+      "label": "Seguros",
+      "href": "https://www.macro.com.ar/personas/seguros",
+      "icon": "https://www.macro.com.ar/imagen/icon_nuevo_conoc_nuestros_seguros/conoce__nuestros_seguros_v1___1.svg"
+    },
+    {
+      "label": "Inversiones",
+      "href": "https://www.macro.com.ar/personas/inversiones",
+      "icon": "https://www.macro.com.ar/imagen/icon_nuevo_inversiones/inversiones.svg"
+    },
+    {
+      "label": "Turnos online",
+      "href": "https://agenda.macro.com.ar/",
+      "icon": "https://www.macro.com.ar/imagen/icono_header_agenda/icon_turnos.svg"
+    },
+    {
+      "label": "Macro Beneficios",
+      "href": "https://www.macro.com.ar/macrobeneficios",
+      "icon": "https://www.macro.com.ar/imagen/icon_nuevo_pagos_digitales/descarga__app_macro_v1___2.svg"
+    },
+    {
+      "label": "Cajeros y sucursales",
+      "href": "https://www.macro.com.ar/conocenos/canales-de-atencion/buscador-de-cajeros-y-sucursales",
+      "icon": "https://www.macro.com.ar/imagen/icoubicanos/icono_mapa1_bm.svg"
+    },
+    {
+      "label": "Activá tu Token",
+      "href": "https://www.macro.com.ar/personas/banca-internet/token",
+      "icon": "https://www.macro.com.ar/imagen/icon_nuevo_cmo_activar_tu_token/activa__tu_token_v2___1.svg"
+    },
+    {
+      "label": "e-Resumen",
+      "href": "https://www.macro.com.ar/personas/cuentas/e-resumen",
+      "icon": "https://www.macro.com.ar/imagen/icon_nuevo_adherite_a_eresumen/adherite_a_e_resumen_v1___1.svg"
+    }
+  ],
+  "bm": [
+    {
+      "title": "Supermercados",
+      "body": "Hasta 30% de ahorro",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=1"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_supermercados/home_personas_ok_09.png"
+    },
+    {
+      "title": "Indumentaria",
+      "body": "Hasta 30% de ahorro",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=3"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_indumentaria/home_personas_ok_240x182px_10.png"
+    },
+    {
+      "title": "Combustible",
+      "body": "Hasta 6 cuotas sin interés",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=5"
+      },
+      "image": "https://www.macro.com.ar/imagen/_img_combustible/home_personas_ok_240x182px_16.png"
+    },
+    {
+      "title": "Turismo",
+      "body": "Hasta 6 cuotas sin interés",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=14"
+      },
+      "image": "https://www.macro.com.ar/imagen/_img_turismo/home_personas_ok_240x182px_17.png"
+    },
+    {
+      "title": "Alianzas con Instituciones",
+      "body": "Pagá la cuota del club, colegio y más",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/alianzas?d=Any"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_alianzas_con_instituciones/home_personas_ok_240x182px_18.png"
+    },
+    {
+      "title": "Supermercados",
+      "body": "Hasta 30% de ahorro",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=1"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_supermercados/home_personas_ok_09.png"
+    },
+    {
+      "title": "Indumentaria",
+      "body": "Hasta 30% de ahorro",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=3"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_indumentaria/home_personas_ok_240x182px_10.png"
+    },
+    {
+      "title": "Combustible",
+      "body": "Hasta 6 cuotas sin interés",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=5"
+      },
+      "image": "https://www.macro.com.ar/imagen/_img_combustible/home_personas_ok_240x182px_16.png"
+    },
+    {
+      "title": "Turismo",
+      "body": "Hasta 6 cuotas sin interés",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=14"
+      },
+      "image": "https://www.macro.com.ar/imagen/_img_turismo/home_personas_ok_240x182px_17.png"
+    },
+    {
+      "title": "Alianzas con Instituciones",
+      "body": "Pagá la cuota del club, colegio y más",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/alianzas?d=Any"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_alianzas_con_instituciones/home_personas_ok_240x182px_18.png"
+    },
+    {
+      "title": "Supermercados",
+      "body": "Hasta 30% de ahorro",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=1"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_supermercados/home_personas_ok_09.png"
+    },
+    {
+      "title": "Indumentaria",
+      "body": "Hasta 30% de ahorro",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=3"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_indumentaria/home_personas_ok_240x182px_10.png"
+    },
+    {
+      "title": "Combustible",
+      "body": "Hasta 6 cuotas sin interés",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=5"
+      },
+      "image": "https://www.macro.com.ar/imagen/_img_combustible/home_personas_ok_240x182px_16.png"
+    },
+    {
+      "title": "Turismo",
+      "body": "Hasta 6 cuotas sin interés",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/beneficios?categoria=14"
+      },
+      "image": "https://www.macro.com.ar/imagen/_img_turismo/home_personas_ok_240x182px_17.png"
+    },
+    {
+      "title": "Alianzas con Instituciones",
+      "body": "Pagá la cuota del club, colegio y más",
+      "cta": {
+        "label": "Conocer Más",
+        "href": "https://www.macro.com.ar/alianzas?d=Any"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_alianzas_con_instituciones/home_personas_ok_240x182px_18.png"
+    }
+  ],
+  "modules": [
+    {
+      "cls": "container_module img_left",
+      "image": "https://www.macro.com.ar/imagen/img_home_empresas/queremos_acompan_ar_a_tu_negocio.png",
+      "lines": [
+        {
+          "tag": "H3",
+          "text": "",
+          "href": ""
+        },
+        {
+          "tag": "H3",
+          "text": "Queremos acompañar a tu negocio",
+          "href": ""
+        },
+        {
+          "tag": "P",
+          "text": "",
+          "href": ""
+        },
+        {
+          "tag": "P",
+          "text": "Consultá tus fechas de cobro, beneficios exclusivos y realizá tus trámites de forma simple y segura. Conocer más .container_module { height: auto; }",
+          "href": ""
+        },
+        {
+          "tag": "A",
+          "text": "Conocer más",
+          "href": "https://www.macro.com.ar/empresas"
+        }
+      ],
+      "html": "<h3 class=\"title_module\"> </h3><h3 style=\"font-size:32px; font-weight: 600; color: #FFF;\">Queremos acompañar a tu negocio</h3> <p class=\"info_module\"> </p><p style=\"font-size: 16px; color: #FFF; font-weight: 400;\">Consultá tus fechas de cobro, beneficios exclusivos y realizá tus trámites de forma simple y segura. <br> <br> <a href=\"/empresas\" class=\"cta cta-medium cta-secundario\">Conocer más</a> <style> .container_module { height: auto; } </style> </p>"
+    },
+    {
+      "cls": "container_module img_right",
+      "image": "https://www.macro.com.ar/imagen/img_muestra_arte_diorama/nandu123123.png",
+      "lines": [
+        {
+          "tag": "H3",
+          "text": "",
+          "href": ""
+        },
+        {
+          "tag": "P",
+          "text": "",
+          "href": ""
+        },
+        {
+          "tag": "P",
+          "text": "DIORAMA* de Gaspar Libedinsky *Representación artificial de un ecosistema natural Visitá la exposición de lunes a viernes de 10 a 18 h Hasta el 26 de febrero Entrada libre y gratuita Torre Macro - Av. Madero 1172, CABA",
+          "href": ""
+        },
+        {
+          "tag": "SPAN",
+          "text": "DIORAMA* de Gaspar Libedinsky",
+          "href": ""
+        },
+        {
+          "tag": "SPAN",
+          "text": "*Representación artificial de un ecosistema natural",
+          "href": ""
+        }
+      ],
+      "html": "<h3 class=\"title_module\"> </h3> <p class=\"info_module\"> </p><p style=\"line-height: 1.4;\"> <span style=\"color:#0039e3; font-size:24px; display: inline-block; margin-bottom: 8px;\"><strong>DIORAMA* de Gaspar Libedinsky</strong></span><br> <span style=\"color:#0039e3;\">*Representación artificial de un ecosistema natural</span><br> Visitá la exposición de lunes a viernes de 10 a 18 h<br> Hasta el 26 de febrero<br> Entrada libre y gratuita<br> Torre Macro - Av. Madero 1172, CABA </p>"
+    }
+  ],
+  "vcards": [
+    {
+      "title": "Banca Internet Empresas",
+      "body": "La mejor solución digital para tus negocios.",
+      "cta": {
+        "label": "Conocé más",
+        "href": "https://www.macro.com.ar/acceso-banca-internet-empresas"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_card_2_banca_internet_empresas/frame_114__4_.png"
+    },
+    {
+      "title": "",
+      "body": "",
+      "cta": {
+        "label": "Ir a Empresas",
+        "href": "https://www.macro.com.ar/acceso-banca-internet-empresas"
+      },
+      "image": "https://www.macro.com.ar/imagen/plan_sueldo_delivery_back/ima_beneficio_delivery_back.png"
+    },
+    {
+      "title": "Tu campo simple",
+      "body": "Estamos cerca de tu negocio con la mejor propuesta integral.",
+      "cta": {
+        "label": "Conocé más",
+        "href": "https://www.macro.com.ar/agro"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_card_1_agronegocios/tu_campo_simple.png"
+    },
+    {
+      "title": "",
+      "body": "",
+      "cta": {
+        "label": "",
+        "href": ""
+      },
+      "image": "https://www.macro.com.ar/"
+    },
+    {
+      "title": "Tu Pyme grande",
+      "body": "Pensá en hacer grande tu negocio, con las mejores soluciones digitales.",
+      "cta": {
+        "label": "Conocé más",
+        "href": "https://www.macro.com.ar/cuenta-pymes"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_comercio_card_1_seguro_integral_de_comercial/frame_114__5_.png"
+    },
+    {
+      "title": "",
+      "body": "",
+      "cta": {
+        "label": "",
+        "href": ""
+      },
+      "image": "https://www.macro.com.ar/"
+    },
+    {
+      "title": "Tu comercio más digital",
+      "body": "Potencia tus ventas con nuestras soluciones.",
+      "cta": {
+        "label": "Conocé más",
+        "href": "https://www.macro.com.ar/cuenta-comercios"
+      },
+      "image": "https://www.macro.com.ar/imagen/img_card_4_comercios/frame_114__6_.png"
+    },
+    {
+      "title": "",
+      "body": "",
+      "cta": {
+        "label": "",
+        "href": ""
+      },
+      "image": "https://www.macro.com.ar/"
+    }
+  ],
+  "banner2": [
+    {
+      "bg": "rgb(255, 255, 255)",
+      "image": "https://www.macro.com.ar/imagen/img_banner_agrupado_grande_nyp/banner_negocio.png",
+      "title": "Tenemos la solución para vos y tu negocio.",
+      "body": "Mantené el balance entre lo personal y tu actividad comercial.",
+      "cta": {
+        "label": "Conocé más",
+        "href": "https://www.macro.com.ar/negocios-y-profesionales/contacto"
+      }
+    },
+    {
+      "bg": "rgb(233, 243, 255)",
+      "image": "https://www.macro.com.ar/imagen/img_banner_seguridad_home/seg.png",
+      "title": "Tu seguridad es nuestra prioridad",
+      "body": "Las estafas bancarias crecen todos los días, conocé como prevenirlas.",
+      "cta": {
+        "label": "Conocé más",
+        "href": "https://www.macro.com.ar/seguridad"
+      }
+    }
+  ],
+  "h2s": [
+    {
+      "text": "Todo lo que Macro tiene para vos",
+      "color": "rgb(32, 58, 233)"
+    },
+    {
+      "text": "Beneficios pensados para vos",
+      "color": "rgb(0, 57, 227)"
+    },
+    {
+      "text": "Potenciamos tu empresa con las mejores herramientas",
+      "color": "rgb(255, 255, 255)"
+    },
+    {
+      "text": "Operá siempre con seguridad",
+      "color": "rgb(0, 57, 227)"
+    },
+    {
+      "text": "Acercate a disfrutar del arte y la cultura",
+      "color": "rgb(0, 57, 227)"
+    }
+  ],
+  "slideDotsRow": 5
+}

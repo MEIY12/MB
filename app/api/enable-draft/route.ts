@@ -124,8 +124,10 @@ export async function GET(request: Request) {
     ? `/component/${path}`
     : contentType === "uniquePage"
       ? path === "home"
-        ? ""
-        : `/${path}`
+        ? "/home-page"
+        : path === "home-page"
+          ? "/home-page"
+          : `/${path}`
       : `${pathPrefix}/${path}`;
   // channel=mobile → same page inside the phone preview (only when a mobile twin exists)
   const channelPath =

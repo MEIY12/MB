@@ -18,20 +18,10 @@
  */
 import Image from "next/image";
 import Link from "next/link";
-import { NavigationMenu as NavigationMenuPrimitive } from "radix-ui";
 import { useState } from "react";
 
-import {
-  NavigationMenu,
-  NavigationMenuContent,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-  navigationMenuTriggerStyle,
-} from "@/components/ui/navigation-menu";
-import { PhosphorIcon } from "@/components/ui/phosphor-icon";
-import { extractAssetData, filterValidEntries, getNavItemData } from "@/lib/contentful";
-import { cn } from "@/lib/utils";
+import { NavigationMenu, NavigationMenuList } from "@/components/ui/navigation-menu";
+import { extractAssetData, filterValidEntries } from "@/lib/contentful";
 
 import { DesktopNavItem } from "./desktop-nav";
 import { MobileMenu, MobileMenuButton } from "./mobile-nav";
@@ -106,58 +96,6 @@ export function NavBar({ settings }: NavBarProps) {
               {validNavEntries.map((entry, index) => (
                 <DesktopNavItem key={`nav-primary-${entry.sys.id}-${index}`} entry={entry} />
               ))}
-            </NavigationMenuList>
-          </NavigationMenu>
-        )}
-
-        {/* Desktop Secondary Navigation - gear icon with dropdown */}
-        {validSecondaryNavEntries.length > 0 && (
-          <NavigationMenu viewport={false} className="hidden md:flex">
-            <NavigationMenuList>
-              <NavigationMenuItem>
-                <NavigationMenuPrimitive.Trigger
-                  className={cn(navigationMenuTriggerStyle(), "cursor-pointer")}
-                >
-                  <PhosphorIcon name="Gear" size={20} />
-                  <span className="sr-only">Settings</span>
-                </NavigationMenuPrimitive.Trigger>
-                <NavigationMenuContent className="right-0 left-auto">
-                  <ul className="w-[200px] p-2">
-                    {validSecondaryNavEntries.map((entry, index) => {
-                      const { label, href, icon } = getNavItemData(entry);
-                      if (!label || !href) return null;
-                      return (
-                        <li key={`nav-secondary-${entry.sys.id}-${index}`}>
-                          <NavigationMenuLink asChild>
-                            <Link
-                              href={href}
-                              className="hover:bg-accent hover:text-accent-foreground block rounded-md px-3 py-2 text-sm transition-colors"
-                            >
-                              <span className="flex items-center gap-2">
-                                {icon?.position === "start" && (
-                                  <PhosphorIcon
-                                    name={icon.componentName}
-                                    weight={icon.weight}
-                                    size={16}
-                                  />
-                                )}
-                                <span>{label}</span>
-                                {icon?.position === "end" && (
-                                  <PhosphorIcon
-                                    name={icon.componentName}
-                                    weight={icon.weight}
-                                    size={16}
-                                  />
-                                )}
-                              </span>
-                            </Link>
-                          </NavigationMenuLink>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </NavigationMenuContent>
-              </NavigationMenuItem>
             </NavigationMenuList>
           </NavigationMenu>
         )}

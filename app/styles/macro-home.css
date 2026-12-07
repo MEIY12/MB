@@ -1,0 +1,923 @@
+/* Banco Macro home — scoped under .macro-site-root (measurements from macro.com.ar/home-page @ 1440) */
+
+.macro-site-root {
+  --macro-blue: #0039e3;
+  --macro-navy: #00237c;
+  --macro-navy-deep: #092f57;
+  --macro-ink: #343f49;
+  --macro-benefit-bg: #ebeefa;
+  --macro-dot-active: #ff4351;
+  --macro-container: 1440px;
+  --macro-font: var(--font-macro-body), "Titillium Web", sans-serif;
+  --macro-font-nav: var(--font-macro-nav), "Public Sans", sans-serif;
+  color: #000;
+  font-family: var(--macro-font);
+  font-size: 16px;
+  background: #fff;
+}
+
+.macro-site-root .macro-container {
+  width: 100%;
+  max-width: var(--macro-container);
+  margin-inline: auto;
+  padding-inline: 24px;
+  box-sizing: border-box;
+}
+
+.macro-site-root main.macro-main {
+  margin: 0;
+  padding: 0;
+}
+
+.macro-site-root .macro-home {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.macro-site-root .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* Header */
+.macro-header-macro {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.macro-header__utility {
+  background: linear-gradient(90deg, #081425, #122c4e);
+  color: #fff;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  font-family: var(--macro-font-nav);
+  font-size: 14px;
+}
+
+.macro-header__utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.macro-header__pills {
+  display: flex;
+  gap: 8px;
+}
+
+.macro-pill {
+  padding: 6px 16px;
+  border-radius: 20px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.macro-pill--active {
+  background: #2d5fff;
+}
+
+.macro-header__utility-links a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.macro-header__sep {
+  margin: 0 8px;
+  opacity: 0.6;
+}
+
+.macro-header__main {
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  min-height: 87px;
+  display: flex;
+  align-items: center;
+}
+
+.macro-header__main-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.macro-header__logo img {
+  display: block;
+  height: 38px;
+  width: auto;
+  max-width: min(172px, 40vw);
+}
+
+.macro-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  font-family: var(--macro-font-nav);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.macro-header__nav-link {
+  color: var(--macro-blue);
+  text-decoration: none;
+}
+
+.macro-header__banca {
+  background: #fff;
+}
+
+.macro-banca-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 0;
+  min-height: 28px;
+}
+
+.macro-banca-tabs__tab {
+  background: #2d5fff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 8px 20px;
+  border-radius: 0 0 10px 10px;
+}
+
+.macro-banca-tabs__link {
+  padding: 8px 16px;
+  color: var(--macro-blue);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Hero — full-bleed stage; copy panel aligns to 1440px band */
+.macro-hero {
+  position: relative;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  height: 380px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.macro-hero__stage {
+  position: absolute;
+  inset: 0;
+}
+
+.macro-hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.macro-hero__slide[data-active="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.macro-hero__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.macro-hero__content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  max-width: var(--macro-container);
+  margin-inline: auto;
+  pointer-events: none;
+}
+
+.macro-hero__bg--mobile {
+  display: none;
+}
+
+.macro-hero__panel {
+  position: absolute;
+  right: 72px;
+  top: 46px;
+  width: 518px;
+  max-width: calc(100% - 96px);
+  padding: 28px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  pointer-events: auto;
+}
+
+.macro-hero__panel-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #203ae9;
+}
+
+.macro-hero__panel-title--rich {
+  color: inherit;
+  font-weight: inherit;
+}
+
+.macro-hero__panel-title--rich strong,
+.macro-hero__panel-title--rich p {
+  margin: 0;
+  font: inherit;
+}
+
+.macro-hero__lede {
+  margin: 12px 0 16px;
+  line-height: 1.4;
+}
+
+.macro-hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.macro-hero__arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}
+
+.macro-hero__arrow::before {
+  content: "";
+  display: block;
+  width: 14px;
+  height: 14px;
+  border-left: 3px solid currentColor;
+  border-bottom: 3px solid currentColor;
+  box-sizing: border-box;
+}
+
+.macro-hero__arrow:hover {
+  opacity: 0.85;
+}
+
+.macro-hero__arrow:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.macro-hero__arrow--prev {
+  left: 16px;
+}
+
+.macro-hero__arrow--prev::before {
+  transform: rotate(45deg);
+  margin-left: 5px;
+}
+
+.macro-hero__arrow--next {
+  right: 16px;
+}
+
+.macro-hero__arrow--next::before {
+  transform: rotate(-135deg);
+  margin-right: 5px;
+}
+
+.macro-hero__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+
+.macro-hero__dot {
+  width: 97px;
+  max-width: 18vw;
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+  padding: 0;
+}
+
+.macro-hero__dot[data-active="true"] {
+  background: var(--macro-dot-active);
+}
+
+/* CTAs */
+.macro-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  border-radius: 0 20px 20px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 16px;
+  border: 1px solid transparent;
+  box-sizing: border-box;
+}
+
+.macro-cta--primary {
+  background: var(--macro-blue);
+  color: #fff;
+}
+
+.macro-cta--navy {
+  background: #131a45;
+  color: #fff;
+}
+
+.macro-cta--link {
+  color: var(--macro-blue);
+  background: transparent;
+  padding-inline: 0;
+}
+
+/* Sections */
+.macro-section {
+  padding: 48px 0;
+}
+
+.macro-section--cards,
+.macro-section--duo {
+  background: var(--macro-benefit-bg);
+}
+
+.macro-section--cards {
+  padding-bottom: 32px;
+}
+
+.macro-section--duo {
+  padding-top: 0;
+}
+
+.macro-section--navy {
+  background: var(--macro-navy);
+  color: #fff;
+}
+
+.macro-section--navy .macro-offer-card {
+  color: var(--macro-ink);
+}
+
+.macro-h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin: 0 0 32px;
+  line-height: 1.2;
+}
+
+.macro-h2--on-navy {
+  color: #fff !important;
+}
+
+.macro-h2--center {
+  text-align: center;
+}
+
+.macro-section--accesos {
+  background: var(--macro-benefit-bg);
+}
+
+.macro-offer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.macro-offer-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 228px;
+  height: 400px;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+.macro-offer-card__copy {
+  position: relative;
+  flex: 0 0 40%;
+  min-height: 40%;
+  padding: 25px 15px 0;
+  box-sizing: border-box;
+}
+
+.macro-offer-card h3 {
+  margin: 0 20px 8px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 26px;
+  color: #203ae9;
+}
+
+.macro-offer-card__lede {
+  margin: 0 20px;
+  font-size: 16px;
+  line-height: 1.35;
+  color: var(--macro-ink);
+}
+
+.macro-offer-card__btn {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 45px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 150px;
+  background: #203ae9;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
+  text-decoration: none;
+  border: 1px solid transparent;
+  box-shadow: 0 0.1rem 0.1rem 0.2rem rgba(0, 0, 0, 0.5);
+  transition:
+    transform 0.5s,
+    background 0.5s;
+}
+
+.macro-offer-card__btn:hover {
+  background: #4457d2;
+  transform: scale(0.96);
+}
+
+.macro-offer-card__btn--navy {
+  background: #131a45;
+  box-shadow: 0 0.1rem 0.1rem 0.2rem rgba(0, 0, 0, 0.35);
+}
+
+.macro-offer-card__btn--navy:hover {
+  background: #1c255c;
+}
+
+.macro-offer-card__media {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: var(--macro-benefit-bg);
+  overflow: hidden;
+}
+
+.macro-offer-card__media img {
+  width: 100%;
+  height: 240px;
+  object-fit: contain;
+  object-position: center bottom;
+  border-radius: 0 0 10px 10px;
+}
+
+.macro-offer-card--on-navy .macro-offer-card__media {
+  background: #e8ecf8;
+}
+
+.macro-banner-duo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.macro-segment-banner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  width: 100%;
+  min-height: 208px;
+  max-height: 100%;
+  padding: 24px;
+  margin: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background-color: #fff;
+  background-size: cover;
+  background-position: center;
+  box-sizing: border-box;
+  box-shadow: 0 2px 16px rgba(0, 35, 124, 0.06);
+}
+
+.macro-segment-banner--compact {
+  min-height: 200px;
+}
+
+.macro-segment-banner__pic {
+  flex: 0 0 41.666%;
+  align-self: stretch;
+  min-height: 120px;
+}
+
+.macro-segment-banner__copy {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  padding: 0 4px 0 12px;
+}
+
+.macro-segment-banner__copy h3 {
+  margin: 0 0 12px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.macro-segment-banner__copy p {
+  margin: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.4;
+  overflow-wrap: break-word;
+}
+
+.macro-segment-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border-radius: 150px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease;
+}
+
+.macro-segment-banner__cta:hover {
+  transform: scale(0.98);
+}
+
+.macro-scroll__track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+
+.macro-scroll__track::-webkit-scrollbar {
+  display: none;
+}
+
+.macro-scroll__arrow {
+  display: none;
+}
+
+.macro-scroll__track--marquee {
+  scroll-snap-type: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.macro-accesos-carousel {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%);
+}
+
+.macro-acceso-tile-wrap {
+  flex: 0 0 210px;
+  scroll-snap-align: start;
+}
+
+.macro-acceso-tile-wrap .macro-acceso-tile {
+  width: 100%;
+  height: 100%;
+}
+
+.macro-acceso-tile {
+  flex: 0 0 210px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: #fff;
+  border-radius: 16px;
+  min-height: 184px;
+  padding: 24px 16px;
+  text-align: center;
+  text-decoration: none;
+  color: #203ae9;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.macro-acceso-tile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 57, 227, 0.12);
+}
+
+.macro-acceso-tile img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .macro-accesos-carousel {
+    mask-image: none;
+  }
+
+  .macro-scroll__track--marquee {
+    flex-wrap: wrap;
+    justify-content: center;
+    overflow-x: visible;
+  }
+
+  .macro-acceso-tile {
+    flex: 0 0 210px;
+  }
+}
+
+.macro-section--benefits {
+  background: var(--macro-benefit-bg);
+  padding-bottom: 32px;
+}
+
+.macro-section--empresas-heading {
+  background: var(--macro-navy);
+  padding-top: 24px;
+  padding-bottom: 16px;
+}
+
+.macro-section--empresas-heading .macro-h2 {
+  margin-bottom: 0;
+}
+
+.macro-section--empresas-heading + .macro-section--module {
+  padding-top: 0;
+}
+
+.macro-benefit-card {
+  flex: 0 0 602px;
+  scroll-snap-align: start;
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 20px;
+  background: #fff;
+  border: 1px solid #bdc9f0;
+  border-radius: 16px;
+  padding: 16px;
+  align-items: center;
+}
+
+.macro-benefit-card h3 {
+  color: var(--macro-blue);
+  margin: 0 0 8px;
+  font-size: 22px;
+}
+
+.macro-module {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.macro-module--right img {
+  order: 2;
+}
+
+.macro-section--navy .macro-module__title {
+  font-size: 32px;
+  font-weight: 600;
+  color: #fff;
+  margin: 0 0 12px;
+}
+
+.macro-section--navy .macro-module__body {
+  font-size: 16px;
+  color: #fff;
+  line-height: 1.5;
+}
+
+.macro-module__copy a {
+  color: #fff;
+  background: transparent;
+  border: 1px solid #fff;
+  border-radius: 0 20px 20px;
+  padding: 10px 20px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 12px;
+}
+
+.macro-wide-banner {
+  border-radius: 40px;
+  min-height: 330px;
+  padding: 40px 48px;
+  background-size: cover;
+  background-position: right center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.macro-wide-banner h3 {
+  font-size: 28px;
+  color: var(--macro-blue);
+  margin: 0 0 12px;
+}
+
+.macro-vcard {
+  flex: 0 0 280px;
+  scroll-snap-align: start;
+  background: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  color: var(--macro-ink);
+}
+
+/* Footer */
+.macro-footer {
+  background: var(--macro-navy-deep);
+  color: #fff;
+  font-size: 14px;
+  padding-top: 32px;
+}
+
+.macro-footer a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.macro-footer__sub {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.macro-footer__sub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.macro-footer__columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  padding: 32px 24px;
+}
+
+.macro-footer__col summary {
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.macro-footer__col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.macro-footer__col li {
+  margin-bottom: 8px;
+  color: #939598;
+}
+
+.macro-footer__copy {
+  padding: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: #939598;
+}
+
+.macro-footer__bcra {
+  display: inline-block;
+  width: 200px;
+  height: 48px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 1024px) {
+  .macro-banner-duo,
+  .macro-module {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .macro-offer-grid {
+    gap: 20px;
+  }
+
+  .macro-offer-card {
+    width: min(228px, calc(50% - 12px));
+    height: auto;
+    min-height: 380px;
+  }
+
+  .macro-offer-card__copy {
+    flex: 1 1 auto;
+    padding-bottom: 88px;
+  }
+
+  .macro-offer-card__btn {
+    font-size: 14px;
+    bottom: 32px;
+  }
+
+  .macro-segment-banner {
+    flex-direction: column;
+    min-height: 200px;
+    text-align: center;
+  }
+
+  .macro-segment-banner__pic {
+    display: none;
+  }
+
+  .macro-segment-banner__copy {
+    text-align: left;
+    width: 100%;
+    padding: 0;
+  }
+
+  .macro-header__nav {
+    display: none;
+  }
+
+  .macro-hero__bg--desktop {
+    display: none;
+  }
+
+  .macro-hero__bg--mobile {
+    display: block;
+  }
+
+  .macro-hero__content {
+    max-width: none;
+  }
+
+  .macro-hero__panel {
+    right: 16px;
+    left: 16px;
+    width: auto;
+    top: auto;
+    bottom: 48px;
+  }
+
+  .macro-benefit-card {
+    flex: 0 0 85vw;
+    grid-template-columns: 1fr;
+  }
+}

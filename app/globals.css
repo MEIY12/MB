@@ -82,9 +82,10 @@ html {
   --popover-foreground: var(--neutral-dark);
 
   /* Primary brand color (buttons, links, focus rings) */
-  --primary: #1770e5;
-  --primary-hover: #125dc0;
-  --primary-foreground: oklch(0.97 0.014 254.604);
+  --primary: #0039e3;
+  --primary-hover: #00299c;
+  --setf-navy: #002c5f;
+  --primary-foreground: oklch(0.99 0.01 17);
 
   /* Secondary actions */
   --secondary: oklch(0.967 0.001 286.375);

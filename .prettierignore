@@ -2,4 +2,5 @@
 .agents/
 pnpm-lock.yaml
 setup/content-setup.json
+public/setf/
 

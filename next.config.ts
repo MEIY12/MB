@@ -5,13 +5,31 @@
  * See docs/patterns/image-handling.md for usage in components.
  */
 import type { NextConfig } from "next";
+import path from "path";
+import { fileURLToPath } from "url";
+
+const projectRoot = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig: NextConfig = {
+  // Keeps Turbopack from walking up to ~/ and picking stray lockfiles (dev overlay noise).
+  turbopack: {
+    root: projectRoot,
+  },
   images: {
     remotePatterns: [
       {
         protocol: "https",
         hostname: "images.ctfassets.net",
+      },
+      {
+        protocol: "https",
+        hostname: "www.macro.com.ar",
+        pathname: "/imagen/**",
+      },
+      {
+        protocol: "https",
+        hostname: "uytmxqkbzorxznluvhpe.supabase.co",
+        pathname: "/storage/v1/object/public/**",
       },
     ],
     loader: "custom",
