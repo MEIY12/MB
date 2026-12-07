@@ -7,10 +7,10 @@
  */
 import { MACRO_HOME_SLUG } from "../lib/macro-home/content";
 
-const base =
-  process.argv.find((arg) => arg.startsWith("--base="))?.slice("--base=".length) ??
-  process.argv[process.argv.indexOf("--base") + 1] ??
-  "http://localhost:3000";
+const baseEq = process.argv.find((arg) => arg.startsWith("--base="))?.slice("--base=".length);
+const baseFlagIndex = process.argv.indexOf("--base");
+const baseFromFlag = baseFlagIndex >= 0 ? process.argv[baseFlagIndex + 1] : undefined;
+const base = baseEq ?? baseFromFlag ?? "http://localhost:3000";
 
 const secret = process.env.CONTENTFUL_PREVIEW_SECRET;
 
