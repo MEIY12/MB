@@ -17,16 +17,14 @@ type Props = {
 
 function MacroHeroSlideImages({
   slide,
-  page,
   index,
   isActive,
 }: {
   slide: Slide;
-  page: Entry | null;
   index: number;
   isActive: boolean;
 }) {
-  const { getProps } = useMacroInspect(slide.preview, page);
+  const { getProps } = useMacroInspect(slide.preview);
   return (
     <div
       className="macro-hero__slide"
@@ -75,7 +73,7 @@ export function MacroHeroCarousel({ slides, page }: Props) {
   }, [go]);
 
   const slide = slides[index] ?? slides[0];
-  const { getProps } = useMacroInspect(slide?.preview, page);
+  const { getProps } = useMacroInspect(slide?.preview);
 
   const stageBg =
     slide?.boxBg === "rgba(0, 0, 0, 0)" || slide?.boxBg === "transparent"
@@ -96,7 +94,6 @@ export function MacroHeroCarousel({ slides, page }: Props) {
           <MacroHeroSlideImages
             key={s.preview?.sys.id ?? s.title}
             slide={s}
-            page={page}
             index={i}
             isActive={i === index}
           />
@@ -149,7 +146,6 @@ export function MacroHeroCarousel({ slides, page }: Props) {
                 key={`${cta.label}-${cta.href}`}
                 parentPreview={slide.preview}
                 cta={cta}
-                page={page}
                 className="macro-cta"
                 style={{
                   backgroundColor: cta.bg,

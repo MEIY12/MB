@@ -8,8 +8,6 @@ import { useGlobalSettings } from "@/components/global-settings";
 import { NavBar } from "@/components/nav-bar";
 import { isMacroHomePath } from "@/lib/macro-home/content";
 
-import { MacroSiteShell } from "./macro-site-shell";
-
 type Props = {
   children: ReactNode;
 };
@@ -22,7 +20,7 @@ export function MacroPageShell({ children }: Props) {
   const { settings } = useGlobalSettings();
 
   if (isMacroHomePath(pathname)) {
-    return <MacroSiteShell>{children}</MacroSiteShell>;
+    return <>{children}</>;
   }
 
   return (

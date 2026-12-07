@@ -24,6 +24,7 @@ import { MacroAccesosCarousel } from "./macro-accesos-carousel";
 import { MacroCtaAnchor } from "./macro-cta-anchor";
 import { MacroHeroCarousel } from "./macro-hero-carousel";
 import { MacroHorizontalScroll } from "./macro-horizontal-scroll";
+import { MacroPreviewProvider } from "./macro-preview-context";
 import { useMacroInspect } from "./macro-use-inspect";
 import { useMacroLivePage } from "./use-macro-live-page";
 
@@ -38,7 +39,7 @@ function MacroOfferCard({
   page,
   onNavy,
 }: { card: MacroHomeCardView; onNavy?: boolean } & MacroPageProps) {
-  const { getProps } = useMacroInspect(card.preview, page);
+  const { getProps } = useMacroInspect(card.preview);
   return (
     <article className={`macro-offer-card${onNavy ? "macro-offer-card--on-navy" : ""}`}>
       <div className="macro-offer-card__copy">
@@ -49,7 +50,6 @@ function MacroOfferCard({
         <MacroCtaAnchor
           parentPreview={card.preview}
           cta={card.cta}
-          page={page}
           className={`macro-offer-card__btn${onNavy ? "macro-offer-card__btn--navy" : ""}`}
         />
       </div>
@@ -62,7 +62,7 @@ function MacroOfferCard({
 }
 
 function MacroSegmentBanner({ banner, page }: { banner: MacroHomeBannerDuoView } & MacroPageProps) {
-  const { getProps } = useMacroInspect(banner.preview, page);
+  const { getProps } = useMacroInspect(banner.preview);
   return (
     <article
       className="macro-segment-banner"
@@ -80,7 +80,6 @@ function MacroSegmentBanner({ banner, page }: { banner: MacroHomeBannerDuoView }
         <MacroCtaAnchor
           parentPreview={banner.preview}
           cta={banner.cta}
-          page={page}
           className="macro-segment-banner__cta"
           style={{ backgroundColor: banner.cta.bg, color: banner.cta.color }}
         />
@@ -90,7 +89,7 @@ function MacroSegmentBanner({ banner, page }: { banner: MacroHomeBannerDuoView }
 }
 
 function MacroBenefitCard({ benefit, page }: { benefit: MacroHomeBenefitView } & MacroPageProps) {
-  const { getProps } = useMacroInspect(benefit.preview, page);
+  const { getProps } = useMacroInspect(benefit.preview);
   return (
     <article className="macro-benefit-card">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -101,7 +100,6 @@ function MacroBenefitCard({ benefit, page }: { benefit: MacroHomeBenefitView } &
         <MacroCtaAnchor
           parentPreview={benefit.preview}
           cta={benefit.cta}
-          page={page}
           className="macro-cta macro-cta--link"
         />
       </div>
@@ -110,7 +108,7 @@ function MacroBenefitCard({ benefit, page }: { benefit: MacroHomeBenefitView } &
 }
 
 function MacroModuleBlock({ module, page }: { module: MacroHomeModuleView } & MacroPageProps) {
-  const { getProps } = useMacroInspect(module.preview, page);
+  const { getProps } = useMacroInspect(module.preview);
   const isLeft = module.align === "left";
   return (
     <div className={`macro-container macro-module macro-module--${isLeft ? "left" : "right"}`}>
@@ -137,7 +135,6 @@ function MacroModuleBlock({ module, page }: { module: MacroHomeModuleView } & Ma
           <MacroCtaAnchor
             parentPreview={module.preview}
             cta={module.cta}
-            page={page}
             className="macro-cta macro-cta--link"
           />
         ) : null}
@@ -151,7 +148,7 @@ function MacroWideBanner({
   page,
   security,
 }: { banner: MacroHomeWideBannerView; security?: boolean } & MacroPageProps) {
-  const { getProps } = useMacroInspect(banner.preview, page);
+  const { getProps } = useMacroInspect(banner.preview);
   return (
     <article
       className={`macro-wide-banner${security ? "macro-wide-banner--security" : ""}`}
@@ -166,7 +163,6 @@ function MacroWideBanner({
       <MacroCtaAnchor
         parentPreview={banner.preview}
         cta={banner.cta}
-        page={page}
         className="macro-cta macro-cta--primary"
       />
     </article>
@@ -174,7 +170,7 @@ function MacroWideBanner({
 }
 
 function MacroVcard({ card, page }: { card: MacroHomeVcardView } & MacroPageProps) {
-  const { getProps } = useMacroInspect(card.preview, page);
+  const { getProps } = useMacroInspect(card.preview);
   return (
     <article className="macro-vcard">
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -185,7 +181,6 @@ function MacroVcard({ card, page }: { card: MacroHomeVcardView } & MacroPageProp
         <MacroCtaAnchor
           parentPreview={card.preview}
           cta={card.cta}
-          page={page}
           className="macro-cta macro-cta--link"
         />
       ) : null}
@@ -197,7 +192,7 @@ function MacroOffersSection({
   section,
   page,
 }: { section: Extract<MacroHomeContentSection, { kind: "offers" }> } & MacroPageProps) {
-  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection, page);
+  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection);
   return (
     <section className="macro-section macro-section--cards">
       <div className="macro-container">
@@ -223,7 +218,7 @@ function MacroSegmentSection({
   section: Extract<MacroHomeContentSection, { kind: "segment" }>;
   onNavy?: boolean;
 } & MacroPageProps) {
-  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection, page);
+  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection);
   return (
     <section className={`macro-section macro-section--duo${onNavy ? "macro-section--navy" : ""}`}>
       <div className="macro-container macro-banner-duo" {...getProps("items")}>
@@ -239,7 +234,7 @@ function MacroAccesosSection({
   section,
   page,
 }: { section: Extract<MacroHomeContentSection, { kind: "accesos" }> } & MacroPageProps) {
-  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection, page);
+  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection);
   return (
     <section className="macro-section macro-section--accesos">
       <div className="macro-container">
@@ -265,7 +260,7 @@ function MacroBenefitsSection({
   section,
   page,
 }: { section: Extract<MacroHomeContentSection, { kind: "benefits" }> } & MacroPageProps) {
-  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection, page);
+  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection);
   return (
     <section className="macro-section macro-section--benefits">
       <div className="macro-container">
@@ -294,7 +289,7 @@ function MacroEmpresaSection({
   section,
   page,
 }: { section: Extract<MacroHomeContentSection, { kind: "empresa" }> } & MacroPageProps) {
-  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection, page);
+  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection);
   return (
     <>
       <section className="macro-section macro-section--empresas-heading macro-section--navy">
@@ -336,7 +331,7 @@ function MacroHeadingSection({
   section,
   page,
 }: { section: Extract<MacroHomeContentSection, { kind: "heading" }> } & MacroPageProps) {
-  const { getProps } = useMacroInspect(section.preview, page);
+  const { getProps } = useMacroInspect(section.preview);
   return (
     <section className="macro-section">
       <div className="macro-container">
@@ -379,7 +374,7 @@ function MacroVcardsSection({
   section,
   page,
 }: { section: Extract<MacroHomeContentSection, { kind: "vcards" }> } & MacroPageProps) {
-  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection, page);
+  const { getProps } = useMacroInspect(section.collectionEntry ?? section.collection);
   return (
     <section className="macro-section macro-section--vcards macro-section--navy">
       <div className="macro-container">
@@ -398,7 +393,7 @@ function MacroVcardsSection({
 }
 
 function MacroAccesoTile({ item, page }: { item: MacroHomeAccesoView } & MacroPageProps) {
-  const { getProps } = useMacroInspect(item.preview, page);
+  const { getProps } = useMacroInspect(item.preview);
   return (
     <a href={item.href} className="macro-acceso-tile" {...getProps("link")}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -431,7 +426,7 @@ function MacroContentSection({
       resolveCollectionOnPage(page, collectionId) ??
       ("collectionEntry" in section ? section.collectionEntry : null)
     );
-  }, [collectionId, section, revisionFingerprint, page]);
+  }, [collectionId, section, revisionFingerprint]);
 
   const standaloneEntry = useMemo(() => {
     if (!standaloneId || !page) {
@@ -445,7 +440,7 @@ function MacroContentSection({
       return resolveEntryOnPage(page, standaloneId) ?? section.entry;
     }
     return null;
-  }, [standaloneId, section, revisionFingerprint, page]);
+  }, [standaloneId, section, revisionFingerprint]);
 
   const resolvedSection = useMemo(() => {
     if (collectionEntry && "collectionEntry" in section) {
@@ -462,7 +457,7 @@ function MacroContentSection({
       return refreshStandaloneSection(section, standaloneEntry, macroHomeContent);
     }
     return section;
-  }, [collectionEntry, standaloneEntry, section, revisionFingerprint, page]);
+  }, [collectionEntry, standaloneEntry, section, revisionFingerprint]);
 
   switch (resolvedSection.kind) {
     case "offers":
@@ -505,12 +500,33 @@ function sectionReactKey(section: MacroHomeContentSection): string {
 export function MacroHomePageClient({ pageEntry }: Props) {
   const { page, layoutFingerprint, revisionFingerprint } = useMacroLivePage(pageEntry);
 
+  return (
+    <MacroPreviewProvider page={page} revisionFingerprint={revisionFingerprint}>
+      <MacroHomePageView
+        page={page}
+        layoutFingerprint={layoutFingerprint}
+        revisionFingerprint={revisionFingerprint}
+      />
+    </MacroPreviewProvider>
+  );
+}
+
+function MacroHomePageView({
+  page,
+  layoutFingerprint,
+  revisionFingerprint,
+}: {
+  page: Entry | null;
+  layoutFingerprint: string;
+  revisionFingerprint: string;
+}) {
   const vm = useMemo(
     () => mapMacroHomePage(page, macroHomeContent),
-    [page, layoutFingerprint, revisionFingerprint]
+    [layoutFingerprint, revisionFingerprint, page]
   );
 
-  const { getProps: pagePreview } = useMacroInspect(page ? { sys: page.sys } : vm.page, page);
+  const pagePreviewEntry = page?.sys?.id ? { sys: { id: page.sys.id } } : vm.page;
+  const { getProps: pagePreview } = useMacroInspect(pagePreviewEntry);
   const pageFields =
     page?.fields && typeof page.fields === "object"
       ? (page.fields as { title?: string; internalName?: string })

@@ -4,39 +4,18 @@ import type { Entry } from "contentful";
 import { useMemo } from "react";
 
 import { usePreviewProps } from "@/components/preview";
-import { type MacroPreviewEntry, resolveEntryOnPage } from "@/lib/macro-home/contentful-map";
+import type { MacroPreviewEntry } from "@/lib/macro-home/contentful-map";
 
 type InspectSource = MacroPreviewEntry | Entry | null | undefined;
 
-function inspectorEntry(
-  source: InspectSource
-): {
-  sys: { id: string; space?: { sys?: { id?: string } }; environment?: { sys?: { id?: string } } };
-} | null {
-  if (!source?.sys?.id) return null;
-  return {
-    sys: {
-      id: source.sys.id,
-      space: source.sys.space,
-      environment: source.sys.environment,
-    },
-  };
-}
-
 /**
- * Prefer resolved CPA entries on the page tree so inspector gets full `sys`.
+ * Manual inspector tags for a Contentful entry (field ids passed to `getProps`).
+ * Uses entry id only so tags stay stable across CPA object identity churn.
  */
-export function useMacroInspect(preview: InspectSource, page: Entry | null) {
-  const previewId = preview?.sys?.id;
+export function useMacroInspect(preview: InspectSource) {
+  const entryId = preview?.sys?.id;
 
-  const taggable = useMemo(() => {
-    if (previewId && page) {
-      const resolved = resolveEntryOnPage(page, previewId);
-      const fromResolved = inspectorEntry(resolved);
-      if (fromResolved) return fromResolved;
-    }
-    return inspectorEntry(preview);
-  }, [previewId, page, preview]);
+  const taggable = useMemo(() => (entryId ? { sys: { id: entryId } } : null), [entryId]);
 
   return usePreviewProps(taggable);
 }

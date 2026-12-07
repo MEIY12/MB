@@ -189,6 +189,18 @@ http://localhost:3000/api/enable-draft?ctype={entry.sys.contentType.sys.id}&slug
 
 Configure multiple preview environments in Contentful (local, staging, production).
 
+Run `bun run scripts/print-preview-urls.ts` to print ready-to-paste URLs using `CONTENTFUL_PREVIEW_SECRET` from `.env`.
+
+### Banco Macro home (`uniquePage` slug `home-page`)
+
+Marketing home is **`/[locale]/home-page`** (not `/home`). Preview URL:
+
+```
+https://YOUR-DOMAIN/api/enable-draft?ctype=uniquePage&slug=home-page&locale={locale}&secret=YOUR-SECRET&timeline={timeline}
+```
+
+Live updates: single subscription in `components/macro-site/use-macro-live-page.ts`. Inspector: manual tags via `useMacroInspect` / `usePreviewProps` in `components/macro-site/*` and `components/preview/*`.
+
 ## Draft Mode in Pages
 
 Pages pass the draft flag into queries:

@@ -9,7 +9,7 @@
 "use client";
 
 import { ContentfulLivePreviewProvider } from "@contentful/live-preview/react";
-import { createContext, useContext } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 
 // =============================================================================
 // Draft Mode Context
@@ -45,6 +45,17 @@ export function useDraftMode() {
   return useContext(DraftModeContext);
 }
 
+/** Bumps when the Contentful editor toggles inspector mode (re-apply manual tags). */
+const InspectorSyncContext = createContext(0);
+
+export function useInspectorSyncGeneration() {
+  return useContext(InspectorSyncContext);
+}
+
+function isLivePreviewEditorMessage(data: unknown): data is { source?: string; method?: string } {
+  return typeof data === "object" && data !== null && "source" in data;
+}
+
 // =============================================================================
 // Types
 // =============================================================================
@@ -76,20 +87,38 @@ export function LivePreviewProvider({
   // init in useEffect re-toggled inspector flags and caused flicker in the iframe.
 
   const config = { locale, space, environment };
+  const [inspectorSyncGeneration, setInspectorSyncGeneration] = useState(0);
+
+  useEffect(() => {
+    if (!isEnabled || typeof window === "undefined") return;
+
+    const onMessage = (event: MessageEvent) => {
+      const data = event.data;
+      if (!isLivePreviewEditorMessage(data) || data.source !== "live-preview-editor") return;
+      if (data.method === "INSPECTOR_MODE_CHANGED") {
+        setInspectorSyncGeneration((n) => n + 1);
+      }
+    };
+
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
+  }, [isEnabled]);
 
   return (
     <DraftModeContext.Provider value={isEnabled}>
-      <LivePreviewConfigContext.Provider value={config}>
-        <ContentfulLivePreviewProvider
-          locale={locale}
-          space={space}
-          environment={environment}
-          enableInspectorMode={isEnabled}
-          enableLiveUpdates={isEnabled}
-        >
-          {children}
-        </ContentfulLivePreviewProvider>
-      </LivePreviewConfigContext.Provider>
+      <InspectorSyncContext.Provider value={inspectorSyncGeneration}>
+        <LivePreviewConfigContext.Provider value={config}>
+          <ContentfulLivePreviewProvider
+            locale={locale}
+            space={space}
+            environment={environment}
+            enableInspectorMode={isEnabled}
+            enableLiveUpdates={isEnabled}
+          >
+            {children}
+          </ContentfulLivePreviewProvider>
+        </LivePreviewConfigContext.Provider>
+      </InspectorSyncContext.Provider>
     </DraftModeContext.Provider>
   );
 }
