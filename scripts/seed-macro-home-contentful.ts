@@ -25,7 +25,6 @@ import {
   MACRO_CTA_CULTURA_MODULE,
   MACRO_CTA_SECURITY_BANNER,
   MACRO_FF_CULTURA_HEADING,
-  MACRO_FF_SECURITY_HEADING,
   MACRO_PAGE_ENTRY_ID,
   MACRO_PAGE_INTERNAL_NAME,
 } from "../lib/macro-home/contentful-constants";
@@ -249,12 +248,6 @@ async function main() {
     );
   }
 
-  await upsertEntry("xh-macro-ff-security", "flexFragment", {
-    internalName: MACRO_FF_SECURITY_HEADING,
-    heading: content.h2s[3]?.text ?? "Operá siempre con seguridad",
-    body: doc(" "),
-  });
-
   await upsertEntry("xh-macro-ff-cultura", "flexFragment", {
     internalName: MACRO_FF_CULTURA_HEADING,
     heading: content.h2s[4]?.text ?? "Acercate a disfrutar del arte y la cultura",
@@ -288,6 +281,7 @@ async function main() {
     items: refs(vcardItems.map((_, i) => `xh-macro-vcard-${i + 1}`)),
   });
 
+  await removeEntry("xh-macro-ff-security");
   await removeEntry("xh-macro-wide-negocio");
   await removeEntry("xh-macro-home-page");
 
@@ -300,7 +294,6 @@ async function main() {
       "xh-macro-col-benefits",
       "xh-macro-col-empresa",
       "xh-macro-col-empresa-segments",
-      "xh-macro-ff-security",
       "xh-macro-wide-security",
       "xh-macro-ff-cultura",
       "xh-macro-cultura-module",

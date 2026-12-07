@@ -98,12 +98,24 @@ Rules (same as kernel `docs/contentful/content-preview.md`):
 
 - Field id = Contentful **field API id** (`heading`, `body`, `media`, `items`, `link`, …).
 - Tag the DOM node that shows the value.
-- One `media` tag per field (hero: desktop image only).
+- Button copy is on linked **`link`** entries (`label`); use `MacroCtaAnchor` or `useMacroInspect(cta.linkPreview)` for labels.
+- `media` tags the entry’s single `media` field (hero uses it on desktop and mobile `<img>`).
 - Draft only: `usePreviewProps` returns `{}` when draft mode is off.
 
 Stable tags: `components/preview/stable-inspector-props.ts` + inspector toggle sync in `live-preview-provider.tsx`.
 
-## 6. Verify locally
+## 6. Seed Marco space content (all entries on `uniquePage`)
+
+The marketing home must be wired in Contentful — not static JSON — for CPA preview and inspector.
+
+```bash
+bun run scripts/ensure-macro-home-assets.ts   # import images → mediaWrapper entries
+bun run scripts/seed-macro-home-contentful.ts # banners, CTAs, collections, page refs
+bun run scripts/audit-macro-home-contentful.ts
+bun run scripts/audit-macro-home-inspector.ts
+```
+
+## 7. Verify locally
 
 1. `bun run dev`
 2. Open smoke URL (from `print-preview-urls.ts`) or Contentful preview on the home entry.
@@ -111,7 +123,7 @@ Stable tags: `components/preview/stable-inspector-props.ts` + inspector toggle s
 4. Enable **Inspector** in the preview UI; click a hero title or card — editor focuses the field.
 5. DevTools in iframe: `data-contentful-entry-id` + `data-contentful-field-id` on tagged nodes.
 
-## 7. Troubleshooting
+## 8. Troubleshooting
 
 | Issue                        | Fix                                                                           |
 | ---------------------------- | ----------------------------------------------------------------------------- |

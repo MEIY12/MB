@@ -63,6 +63,7 @@ export type MacroHomeBannerDuoView = Omit<MacroHomeContent["bannerDuo"][number],
 
 export type MacroHomeAccesoView = MacroHomeContent["accesos"][number] & {
   preview?: MacroPreviewEntry;
+  cta: MacroHomeInspectableCta;
 };
 
 export type MacroHomeBenefitView = Omit<MacroHomeContent["bm"][number], "cta"> & {
@@ -429,7 +430,7 @@ function buildContentSections(
           items:
             items.length > 0
               ? items.map((e) => mapCtaToAcceso(e, accesoIdx++))
-              : staticFallback.accesos,
+              : staticFallback.accesos.map((a, i) => accesoFromStatic(a, i)),
         });
         break;
       case MACRO_COLLECTION_BENEFITS:
@@ -573,7 +574,7 @@ function defaultUpperContentSections(staticFallback: MacroHomeContent): MacroHom
       collectionEntry: null,
       heading: staticFallback.h2s[0]?.text ?? "",
       headingColor: staticFallback.h2s[0]?.color ?? "",
-      items: staticFallback.accesos,
+      items: staticFallback.accesos.map((a, i) => accesoFromStatic(a, i)),
     },
     {
       kind: "benefits",
@@ -603,13 +604,6 @@ function defaultLowerContentSections(staticFallback: MacroHomeContent): MacroHom
       collectionEntry: null,
       onNavy: true,
       banners: staticFallback.bannerDuo.slice(2, 4),
-    },
-    {
-      kind: "heading",
-      preview: null,
-      entry: null,
-      text: staticFallback.h2s[3]?.text ?? "",
-      color: staticFallback.h2s[3]?.color ?? "",
     },
     {
       kind: "wide-banner",
@@ -905,6 +899,24 @@ function mapCtaToSegmentBanner(cta: Entry, index: number): MacroHomeBannerDuoVie
   };
 }
 
+function accesoFromStatic(
+  item: MacroHomeContent["accesos"][number],
+  index: number
+): MacroHomeAccesoView {
+  const fallback = fallbackContent.accesos[index] ?? item;
+  return {
+    ...fallback,
+    cta: mapInspectableCta(undefined, {
+      label: fallback.label,
+      href: fallback.href,
+      cls: "",
+      bg: "",
+      color: "",
+      border: "",
+    }),
+  };
+}
+
 function mapCtaToAcceso(cta: Entry, index: number): MacroHomeAccesoView {
   const fields = fieldsOf<{
     heading?: string;
@@ -914,11 +926,21 @@ function mapCtaToAcceso(cta: Entry, index: number): MacroHomeAccesoView {
   const fallback = fallbackContent.accesos[index] ?? fallbackContent.accesos[0];
   const buttons = extractClickThroughButtons(fields.link);
 
+  const inspectableCta = mapInspectableCta(fields.link, {
+    label: fallback.label,
+    href: fallback.href,
+    cls: "",
+    bg: "",
+    color: "",
+    border: "",
+  });
+
   return {
     preview: previewField(cta),
     label: fields.heading ?? fallback.label,
-    href: buttons[0]?.href ?? fallback.href,
+    href: inspectableCta.href,
     icon: extractMediaWrapperImageUrl(fields.media) ?? fallback.icon,
+    cta: inspectableCta,
   };
 }
 
@@ -1074,7 +1096,9 @@ export function mapMacroHomePage(
 
   const accesoCtas = resolvedCollectionItems(accesosCol, page);
   const accesos =
-    accesoCtas.length > 0 ? accesoCtas.map((c, i) => mapCtaToAcceso(c, i)) : staticFallback.accesos;
+    accesoCtas.length > 0
+      ? accesoCtas.map((c, i) => mapCtaToAcceso(c, i))
+      : staticFallback.accesos.map((a, i) => accesoFromStatic(a, i));
 
   const benefitCtas = resolvedCollectionItems(benefitsCol, page);
   const benefits =

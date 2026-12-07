@@ -49,6 +49,7 @@ function MacroHeroSlideImages({
         width={390}
         height={380}
         fetchPriority={index === 0 ? "high" : "low"}
+        {...getProps("media")}
       />
     </div>
   );

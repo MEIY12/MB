@@ -246,7 +246,7 @@ function MacroAccesosSection({
         <div {...getProps("items")}>
           <MacroAccesosCarousel
             items={section.items}
-            renderTile={(item, key) => <MacroAccesoTile key={key} item={item} page={page} />}
+            renderTile={(item, key) => <MacroAccesoTile key={key} item={item} />}
           />
         </div>
       </div>
@@ -390,13 +390,18 @@ function MacroVcardsSection({
   );
 }
 
-function MacroAccesoTile({ item, page }: { item: MacroHomeAccesoView } & MacroPageProps) {
+function MacroAccesoTile({ item }: { item: MacroHomeAccesoView }) {
   const { getProps } = useMacroInspect(item.preview);
+  const { getProps: linkLabelProps } = useMacroInspect(item.cta.linkPreview);
   return (
-    <a href={item.href} className="macro-acceso-tile" {...getProps("link")}>
+    <a href={item.href} className="macro-acceso-tile">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img {...getProps("media")} src={item.icon} alt="" width={48} height={48} />
-      <span {...getProps("heading")}>{item.label}</span>
+      {item.cta.linkPreview?.sys?.id ? (
+        <span {...linkLabelProps("label")}>{item.label}</span>
+      ) : (
+        <span {...getProps("heading")}>{item.label}</span>
+      )}
     </a>
   );
 }

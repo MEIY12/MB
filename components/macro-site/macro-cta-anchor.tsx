@@ -27,8 +27,8 @@ export function MacroCtaAnchor({ parentPreview, cta, className, style }: Props) 
   }
 
   return (
-    <a href={cta.href} className={className} style={style} {...parentProps("link")}>
-      {cta.label}
+    <a href={cta.href} className={className} style={style}>
+      <span {...parentProps("heading")}>{cta.label}</span>
     </a>
   );
 }
