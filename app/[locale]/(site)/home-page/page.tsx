@@ -16,7 +16,10 @@ type PageProps = {
   params: Promise<{ locale: string }>;
 };
 
-/** Macro marketing home — Contentful `uniquePage` + live preview. */
+/**
+ * Macro marketing home — Contentful `uniquePage` + live preview.
+ * @see docs/contentful/banco-macro-live-preview.md
+ */
 export default async function MacroHomeRoute({ params }: PageProps) {
   const { locale } = await params;
   const { isEnabled: isPreview } = await draftMode();

@@ -201,6 +201,8 @@ https://YOUR-DOMAIN/api/enable-draft?ctype=uniquePage&slug=home-page&locale={loc
 
 Live updates: single subscription in `components/macro-site/use-macro-live-page.ts`. Inspector: manual tags via `useMacroInspect` / `usePreviewProps` in `components/macro-site/*` and `components/preview/*`.
 
+**Full Macro setup (from scratch):** [banco-macro-live-preview.md](./banco-macro-live-preview.md)
+
 ## Draft Mode in Pages
 
 Pages pass the draft flag into queries:

@@ -24,9 +24,7 @@ import { MacroAccesosCarousel } from "./macro-accesos-carousel";
 import { MacroCtaAnchor } from "./macro-cta-anchor";
 import { MacroHeroCarousel } from "./macro-hero-carousel";
 import { MacroHorizontalScroll } from "./macro-horizontal-scroll";
-import { MacroPreviewProvider } from "./macro-preview-context";
-import { useMacroInspect } from "./macro-use-inspect";
-import { useMacroLivePage } from "./use-macro-live-page";
+import { MacroLivePreviewShell, useMacroInspect } from "./preview";
 
 type Props = {
   pageEntry: Entry | null;
@@ -498,16 +496,10 @@ function sectionReactKey(section: MacroHomeContentSection): string {
 }
 
 export function MacroHomePageClient({ pageEntry }: Props) {
-  const { page, layoutFingerprint, revisionFingerprint } = useMacroLivePage(pageEntry);
-
   return (
-    <MacroPreviewProvider page={page} revisionFingerprint={revisionFingerprint}>
-      <MacroHomePageView
-        page={page}
-        layoutFingerprint={layoutFingerprint}
-        revisionFingerprint={revisionFingerprint}
-      />
-    </MacroPreviewProvider>
+    <MacroLivePreviewShell pageEntry={pageEntry}>
+      {(ctx) => <MacroHomePageView {...ctx} />}
+    </MacroLivePreviewShell>
   );
 }
 
